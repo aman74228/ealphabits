@@ -1,0 +1,112 @@
+// WAI-ARIA tabs (automatic activation) with a shared sliding indicator and
+// animated panel swaps. All panels exist in the HTML; JS only toggles [hidden].
+import { gsap, ScrollTrigger, prefersReducedMotion } from './motion.js';
+
+const registry = new Map(); // id -> controller
+
+export function getTabs(id) { return registry.get(id); }
+
+export function initAllTabs(scope = document) {
+  scope.querySelectorAll('[data-tabs]').forEach((el) => initTabs(el));
+}
+
+export function initTabs(root) {
+  if (root._tabs) return root._tabs;
+  const list = root.querySelector('[role="tablist"]');
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const panelsWrap = root.querySelector('.tabs__panels');
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const indicator = list.querySelector('.tabs__indicator');
+  let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+  let busy = null;
+
+  // Initial state (JS takes over from the no-JS stacked layout)
+  tabs.forEach((t, i) => {
+    const on = i === current;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    panels[i].hidden = !on;
+  });
+  root.classList.add('is-ready');
+
+  const placeIndicator = (animate) => {
+    if (!indicator) return;
+    const tab = tabs[current];
+    const vars = { x: tab.offsetLeft - 4, width: tab.offsetWidth };
+    if (animate && !prefersReducedMotion()) gsap.to(indicator, { ...vars, duration: 0.45, ease: 'power3.inOut' });
+    else gsap.set(indicator, vars);
+  };
+  placeIndicator(false);
+  new ResizeObserver(() => placeIndicator(false)).observe(list);
+
+  const items = (panel) => {
+    const marked = panel.querySelectorAll('[data-tab-item]');
+    return marked.length ? [...marked] : [...panel.children];
+  };
+
+  function activate(indexOrKey, { focus = false, animate = true } = {}) {
+    const next = typeof indexOrKey === 'number'
+      ? indexOrKey
+      : tabs.findIndex((t) => t.dataset.tabKey === indexOrKey);
+    if (next < 0) return;
+    if (focus) tabs[next].focus();
+    if (next === current) return;
+
+    const prev = current;
+    current = next;
+    tabs.forEach((t, i) => {
+      const on = i === next;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    placeIndicator(animate);
+
+    const outPanel = panels[prev];
+    const inPanel = panels[next];
+    busy?.progress(1).kill();
+
+    const done = () => {
+      ScrollTrigger.refresh();
+      root.dispatchEvent(new CustomEvent('tabs:change', { bubbles: true, detail: { key: tabs[next].dataset.tabKey, index: next, panel: inPanel } }));
+    };
+
+    if (!animate || prefersReducedMotion()) {
+      outPanel.hidden = true; inPanel.hidden = false;
+      done();
+      return;
+    }
+
+    const startH = panelsWrap.offsetHeight;
+    const tl = gsap.timeline({ onComplete: () => { gsap.set(panelsWrap, { clearProps: 'height,overflow' }); done(); } });
+    busy = tl;
+    tl.to(items(outPanel), { autoAlpha: 0, y: 16, duration: 0.3, stagger: 0.06, ease: 'power2.in' })
+      .add(() => {
+        outPanel.hidden = true;
+        gsap.set(items(outPanel), { clearProps: 'all' });
+        inPanel.hidden = false;
+        const endH = inPanel.offsetHeight;
+        gsap.fromTo(panelsWrap, { height: startH, overflow: 'hidden' }, { height: endH, duration: 0.45, ease: 'power3.inOut' });
+        tl.add(gsap.fromTo(items(inPanel), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.06, clearProps: 'opacity,visibility,transform' }), tl.time());
+      });
+  }
+
+  list.addEventListener('click', (e) => {
+    const tab = e.target.closest('[role="tab"]');
+    if (tab) activate(tabs.indexOf(tab));
+  });
+  list.addEventListener('keydown', (e) => {
+    const map = { ArrowRight: 1, ArrowLeft: -1 };
+    let idx = null;
+    if (e.key in map) idx = (current + map[e.key] + tabs.length) % tabs.length;
+    else if (e.key === 'Home') idx = 0;
+    else if (e.key === 'End') idx = tabs.length - 1;
+    if (idx === null) return;
+    e.preventDefault();
+    activate(idx, { focus: true });
+  });
+
+  const ctrl = { root, activate, get key() { return tabs[current].dataset.tabKey; } };
+  root._tabs = ctrl;
+  if (root.id) registry.set(root.id, ctrl);
+  return ctrl;
+}

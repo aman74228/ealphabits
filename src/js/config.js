@@ -1,0 +1,29 @@
+// Single place for client-supplied values (BUILD_SPEC §7).
+export const CONFIG = {
+  // TODO(client): real WhatsApp number in international format, digits only (e.g. '9198XXXXXXXX'). §7 item 6.
+  WHATSAPP_NUMBER: '',
+  WHATSAPP_MESSAGE: 'Hi E-Alphabits, I would like to talk to your team.',
+
+  // TODO(client): real social URLs (all '#' on the live site). §7 item 6.
+  SOCIAL: { linkedin: '#', instagram: '#', youtube: '#', x: '#' },
+
+  // TODO(client): demo video embed URL (YouTube/Vimeo embed or .mp4). §7 item 8.
+  DEMO_VIDEO_URL: '',
+
+  // Booking rules (§5). TODO(client): confirm calendar backend, slot rules and holidays. §7 item 7.
+  BOOKING: {
+    timeZone: 'Asia/Kolkata',
+    tzLabel: 'IST',
+    utcOffsetMinutes: 330,  // IST has no DST
+    daysAhead: 30,
+    startHour: 10,          // 10:00 IST
+    endHour: 18,            // last slot ends 18:00 IST
+    slotMinutes: 30,
+    minLeadMinutes: 120,    // don't offer slots starting within the next 2 hours
+  },
+};
+
+export const whatsappHref = () =>
+  CONFIG.WHATSAPP_NUMBER
+    ? `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(CONFIG.WHATSAPP_MESSAGE)}`
+    : '#';

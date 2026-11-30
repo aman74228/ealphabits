@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Design tokens — extracted from the live Webflow site (BUILD_SPEC §2).
+   Do not introduce colours or fonts outside this file.
+   ========================================================================== */
+@font-face {
+  font-family: 'Neue Einstellung';
+  src: url('/fonts/NeueEinstellung-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Neue Einstellung';
+  src: url('/fonts/NeueEinstellung-Medium.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Neue Einstellung';
+  src: url('/fonts/NeueEinstellung-SemiBold.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Neue Einstellung';
+  src: url('/fonts/NeueEinstellung-Bold.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* Colour */
+  --bg-cream:    #EFEDEB;
+  --bg-white:    #FFFFFF;
+  --bg-soft:     #F3F4F2;
+  --ink:         #131313;
+  --ink-2:       #1B1B1B;
+  --text:        #4E4E4E;
+  --text-muted:  #5F6166;
+  --text-light:  #AFAFAF;
+  --orange:      #E8622A;
+  --orange-tint: rgba(232, 98, 42, 0.15);
+  --border:      #D7D7D7;
+  --border-soft: rgba(0, 0, 0, 0.08);
+  --whatsapp:    #49F43D;
+  --on-dark:     #FFFFFF;
+  --danger:      #B42318; /* form errors only (AA on white) */
+
+  /* Type */
+  --font-display: 'Neue Einstellung', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --fs-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);     /* 40 → 68 */
+  --lh-h1: 1.235;                                        /* 84/68 */
+  --fs-h2: clamp(2.125rem, 1.45rem + 2.7vw, 3.75rem);   /* 34 → 60 */
+  --lh-h2: 1.2;                                          /* 72/60 */
+  --fs-h3-lg: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem); /* 26 → 36 */
+  --lh-h3-lg: 1.222;
+  --fs-h3-sm: 1.25rem;                                   /* 20 */
+  --lh-h3-sm: 1.2;
+  --fs-stat: clamp(4rem, 2.8rem + 4.8vw, 7rem);          /* 64 → 112 */
+  --fs-eyebrow: 1.125rem;
+  --fs-body: 1rem;
+  --lh-body: 1.5;
+  --fs-small: 0.875rem;
+
+  /* Shape */
+  --radius-btn: 12px;
+  --radius-card: 20px;
+  --radius-sm: 8px;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 20px;
+  --section-y: 72px;
+  --header-h: 112px; /* top bar + nav, updated by JS */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* ≈ power3.out */
+  --dur-ui: 250ms;
+
+  /* Layers */
+  --z-header: 50;
+  --z-float: 60;
+  --z-modal: 100;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 24px; --section-y: 96px; }
+}
+@media (min-width: 992px) {
+  :root { --section-y: 120px; }
+}
