@@ -1,5 +1,7 @@
 # E-Alphabits — Homepage rebuild
 
+**v1.0 handover:** see [`deliverables/HANDOVER.md`](deliverables/HANDOVER.md) and [`deliverables/CLIENT_REQUESTS.md`](deliverables/CLIENT_REQUESTS.md).
+
 Vite + plain HTML/CSS/vanilla JS, GSAP 3 + ScrollTrigger, Lenis. Spec: `BUILD_SPEC.md`.
 
 ```bash

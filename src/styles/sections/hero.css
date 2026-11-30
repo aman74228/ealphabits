@@ -131,6 +131,9 @@
 }
 .hero__visual { position: absolute; inset: 0; }
 .hero__visual:not(.is-active) { visibility: hidden; opacity: 0; }
+/* Until the page has loaded, inactive visuals are display:none so their lazy images
+   don't compete with the LCP text and fonts; .is-warm (set on window load) lets them preload. */
+.hero:not(.is-warm) .hero__visual:not(.is-active) { display: none; }
 .hero__visual img, .hv-bg img { width: 100%; height: 100%; object-fit: cover; }
 .hv-bg { position: absolute; inset: 0; }
 
@@ -163,7 +166,7 @@
   position: absolute; left: 47.5%; top: 53%;
   transform: translateY(-100%);
   padding: 0.45em 0.7em; border-radius: 4px;
-  background: var(--orange); color: #fff;
+  background: var(--orange-deep); color: #fff;
   font: 700 clamp(10px, 2cqi, 13px)/1 var(--font-body); letter-spacing: .06em; white-space: nowrap;
 }
 .hv-toast {
@@ -261,7 +264,7 @@
 .hv-flow__status { position: relative; display: grid; font-weight: 700; font-size: .85em; }
 .hv-flow__status > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 4px; padding: .35em .7em; border-radius: 99px; white-space: nowrap; }
 .hv-flow__status-pending { background: var(--bg-soft); color: var(--text-muted); }
-.hv-flow__status-done { background: var(--orange); color: #fff; opacity: 0; }
+.hv-flow__status-done { background: var(--orange-deep); color: #fff; opacity: 0; }
 .hv-flow__field { display: grid; gap: 0.5em; padding-bottom: 0.9em; border-bottom: 1px solid var(--border-soft); }
 .hv-bar--label { height: 0.45em; background: #D9D5D0; }
 .hv-flow__value { display: flex; align-items: center; gap: 8px; }
@@ -278,3 +281,5 @@
   .hv-flow__ws { padding: 5% 4%; gap: 3%; }
   .hv-flow__btn:not(.hv-flow__btn--accept) { display: none; }
 }
+/* Tablet (single column): keep the visual from dominating the fold */
+@media (min-width: 600px) and (max-width: 991px) { .hero__stage { max-width: 620px; } }

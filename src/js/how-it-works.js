@@ -31,5 +31,8 @@ export function initHowItWorksLinks() {
     if (m && KEYS.includes(m[1])) go(m[1], { push: false, immediate: true });
   };
   window.addEventListener('popstate', fromHash);
-  if (location.hash) window.addEventListener('load', fromHash, { once: true });
+  if (location.hash) {
+    if (document.readyState === 'complete') fromHash();
+    else window.addEventListener('load', fromHash, { once: true });
+  }
 }

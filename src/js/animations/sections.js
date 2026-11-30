@@ -7,18 +7,35 @@ import { initBeforeAfter } from '../before-after.js';
 gsap.registerPlugin(SplitText);
 
 const ONCE = { start: 'top 80%', once: true };
+// One reveal rhythm for the whole page (§6): same ease, distance, duration and stagger.
+const EASE = 'power3.out';
+// opacity (not autoAlpha/visibility): content waiting to reveal must stay keyboard-focusable.
+const RISE = { y: 28, opacity: 0, duration: 0.7, stagger: 0.1, ease: EASE, clearProps: 'transform,opacity,visibility' };
+const DRAW = { duration: 0.8, stagger: 0.1, ease: 'power2.inOut' };
+
+// Triggers created while a parent still carries its reveal offset start 28px late;
+// re-measure once reveals settle (debounced so it never runs mid-scroll more than once).
+let refreshTimer;
+function refreshSoon() { clearTimeout(refreshTimer); refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 250); }
 
 /** Standard reveal: H2 lines rise (masked), body fades up, then items stagger. */
 function revealSections() {
   document.querySelectorAll('[data-reveal]').forEach((section) => {
     const h2 = section.querySelector('[data-split]');
     const items = [...section.querySelectorAll(':scope [data-reveal-item]')].filter((el) => !el.closest('[hidden]'));
-    const tl = gsap.timeline({ scrollTrigger: { trigger: section, ...ONCE } });
-    if (h2) {
-      const split = SplitText.create(h2, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
-      tl.from(split.lines, { yPercent: 100, duration: 0.8, stagger: 0.08, ease: 'power3.out' });
-    }
-    if (items.length) tl.from(items, { y: 28, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }, h2 ? '-=0.5' : 0);
+    if (items.length) gsap.set(items, { y: RISE.y, opacity: 0 });
+    ScrollTrigger.create({
+      trigger: section, ...ONCE,
+      onEnter: () => {
+        const tl = gsap.timeline({ onComplete: refreshSoon });
+        if (h2) {
+          // Split only now (not at load): keeps the layout work off the critical path.
+          const split = SplitText.create(h2, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
+          tl.from(split.lines, { yPercent: 100, duration: 0.8, stagger: 0.1, ease: EASE });
+        }
+        if (items.length) tl.to(items, { y: 0, opacity: 1, duration: RISE.duration, stagger: RISE.stagger, ease: EASE, clearProps: RISE.clearProps }, h2 ? '-=0.5' : 0);
+      },
+    });
   });
 }
 
@@ -26,7 +43,7 @@ function revealSections() {
 function drawRules(scope, delay = 0) {
   const rules = scope.querySelectorAll('.rule-top');
   if (!rules.length) return;
-  gsap.fromTo(rules, { '--rule': 0 }, { '--rule': 1, duration: 0.8, stagger: 0.12, delay, ease: 'power2.inOut' });
+  gsap.fromTo(rules, { '--rule': 0 }, { '--rule': 1, ...DRAW, delay });
 }
 
 /** Count-ups for spec tiles ("50+" up, "0" counts down from data-from). */
@@ -87,12 +104,12 @@ function setupHowItWorks(hiw) {
   steps.forEach((step, i) => {
     const mock = step.querySelector('.phone, .pipe');
     const num = step.querySelector('.hiw__num');
-    gsap.set([mock, num], { autoAlpha: 0, y: 30 });
+    gsap.set([mock, num], { autoAlpha: 0, y: RISE.y });
     triggers.push(ScrollTrigger.create({
       trigger: desktop ? hiw.querySelector('.hiw__track') : step,
       start: desktop ? `top ${75 - i * 11}%` : 'top 78%',
       once: true,
-      onEnter: () => gsap.to([num, mock], { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' }),
+      onEnter: () => gsap.to([num, mock], { autoAlpha: 1, y: 0, duration: RISE.duration, stagger: RISE.stagger, ease: EASE }),
     }));
   });
   hiwTriggers.set(hiw, triggers);
@@ -111,6 +128,18 @@ export function initSections() {
   }
 
   revealSections();
+  // Every refresh measures with pending reveal offsets removed, so triggers nested inside
+  // not-yet-revealed elements start at the right place; offsets are restored afterwards.
+  let parked = [];
+  ScrollTrigger.addEventListener('refreshInit', () => {
+    parked = gsap.utils.toArray('[data-reveal-item], [data-team-card], [data-blog-card], [data-cert], [data-fit-col]')
+      .map((el) => [el, gsap.getProperty(el, 'y')]).filter(([, y]) => y !== 0);
+    parked.forEach(([el]) => gsap.set(el, { y: 0 }));
+  });
+  ScrollTrigger.addEventListener('refresh', () => {
+    parked.forEach(([el, y]) => gsap.set(el, { y }));
+    parked = [];
+  });
 
   // Problem: rules draw on reveal (active panel) and on every tab switch
   const problem = document.querySelector('#problem');
@@ -133,15 +162,15 @@ export function initSections() {
 
   // Certifications: subtle stagger
   const certs = document.querySelectorAll('[data-cert]');
-  if (certs.length) gsap.from(certs, { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: '.certs__grid', ...ONCE } });
+  if (certs.length) gsap.from(certs, { ...RISE, scrollTrigger: { trigger: '.certs__grid', ...ONCE } });
 
   // Result: tiles stagger + count-ups on reveal
   const result = document.querySelector('#result');
   if (result) {
     const first = result.querySelector('.tabs__panel:not([hidden])');
-    gsap.set(result.querySelectorAll('.tile'), { autoAlpha: 0, y: 16 });
+    gsap.set(result.querySelectorAll('.tile'), { opacity: 0, y: RISE.y });
     ScrollTrigger.create({ trigger: result.querySelector('.tabs__panels'), ...ONCE, onEnter: () => {
-      gsap.to(first.querySelectorAll('.tile'), { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out' });
+      gsap.to(first.querySelectorAll('.tile'), { opacity: 1, y: 0, duration: RISE.duration, stagger: 0.05, ease: EASE });
       countUp(first);
     } });
     result.querySelectorAll('[data-hiw]').forEach((hiw) => { if (!hiw.closest('[hidden]')) setupHowItWorks(hiw); });
@@ -155,7 +184,7 @@ export function initSections() {
     });
   });
   const teamCards = document.querySelectorAll('[data-team-card]');
-  if (teamCards.length) gsap.from(teamCards, { y: 32, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: '.team-cards', ...ONCE } });
+  if (teamCards.length) gsap.from(teamCards, { ...RISE, scrollTrigger: { trigger: '.team-cards', ...ONCE } });
 
   // 4.9 Fit check: columns rise, orange rules draw, ticks draw in one by one
   const fitCols = document.querySelectorAll('[data-fit-col]');
@@ -164,14 +193,14 @@ export function initSections() {
     gsap.set(ticks, { '--draw': 1 });
     gsap.set(fitCols, { '--rule': 0 });
     gsap.timeline({ scrollTrigger: { trigger: '.fit-cols', ...ONCE } })
-      .from(fitCols, { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity,visibility' })
-      .to(fitCols, { '--rule': 1, duration: 0.8, stagger: 0.12, ease: 'power2.inOut' }, 0.1)
-      .to(ticks, { '--draw': 0, duration: 0.45, stagger: 0.12, ease: 'power2.out' }, 0.4);
+      .from(fitCols, RISE)
+      .to(fitCols, { '--rule': 1, ...DRAW }, 0.1)
+      .to(ticks, { '--draw': 0, duration: 0.45, stagger: DRAW.stagger, ease: 'power2.out' }, 0.4);
   }
 
   // 4.11 Insights: cards stagger
   const blogCards = document.querySelectorAll('[data-blog-card]');
-  if (blogCards.length) gsap.from(blogCards, { y: 32, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: '.blog-cards', ...ONCE } });
+  if (blogCards.length) gsap.from(blogCards, { ...RISE, scrollTrigger: { trigger: '.blog-cards', ...ONCE } });
 
   // Tab switches: run the incoming panel's details
   document.addEventListener('tabs:show', (e) => {
@@ -182,7 +211,7 @@ export function initSections() {
     if (section.id === 'solution') { drawRules(panel, 0.3); drawSolutionBox(panel); }
     if (section.id === 'what-we-do') popOverlays(panel, 0.4);
     if (section.id === 'result') {
-      gsap.fromTo(panel.querySelectorAll('.tile'), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.05, delay: 0.2, ease: 'power3.out' });
+      gsap.fromTo(panel.querySelectorAll('.tile'), { autoAlpha: 0, y: RISE.y }, { autoAlpha: 1, y: 0, duration: RISE.duration, stagger: 0.05, delay: 0.2, ease: EASE });
       countUp(panel);
     }
   });
@@ -192,6 +221,9 @@ export function initSections() {
     panel.querySelectorAll('[data-hiw]').forEach(setupHowItWorks);
     ScrollTrigger.refresh();
   });
+
+  // Triggers are created at idle (after load), so measure once now with reveal offsets parked.
+  ScrollTrigger.refresh();
 
   let lastDesktop = window.matchMedia('(min-width: 992px)').matches;
   window.matchMedia('(min-width: 992px)').addEventListener('change', (m) => {

@@ -1,8 +1,4 @@
 // Entry point. Content is all in index.html; JS only adds behaviour and motion.
-import '@fontsource/open-sans/latin-400.css';
-import '@fontsource/open-sans/latin-500.css';
-import '@fontsource/open-sans/latin-600.css';
-import '@fontsource/open-sans/latin-700.css';
 
 import { gsap, ScrollTrigger } from './motion.js';
 import { initLenis } from './lenis.js';
@@ -13,7 +9,6 @@ import { initVideoModal } from './modal-video.js';
 import { initMagnetic } from './animations/magnetic.js';
 import { initHero } from './hero-rotator.js';
 import { initLogoMarquee } from './animations/logo-marquee.js';
-import { initSections } from './animations/sections.js';
 import { initHowItWorksLinks } from './how-it-works.js';
 import { initFaq } from './faq.js';
 import { CONFIG, whatsappHref } from './config.js';
@@ -50,28 +45,37 @@ function initNewsletter() {
   });
 }
 
+// Run below-the-fold work when the browser is idle, one chunk per callback so no
+// single long task blocks input (Safari has no requestIdleCallback → setTimeout).
+const idle = (fn) => ('requestIdleCallback' in window
+  ? requestIdleCallback(fn, { timeout: 1500 })
+  : setTimeout(fn, 120));
+const chain = (...fns) => fns.reduceRight((next, fn) => () => idle(() => { fn(); next?.(); }), null)();
+
 function init() {
+  // Critical: above the fold + global controls that must respond to the first click.
   applyConfig();
   initLenis();
   initHeader();
   initHero();
-  initLogoMarquee();
-  initFaq();
-  initAllTabs();
-  initSections();
-  initHowItWorksLinks();
   initBookingModal();
   initVideoModal();
   initNewsletter();
 
-  // One matchMedia for motion tiers (§6)
-  const mm = gsap.matchMedia();
-  mm.add(
-    { desktop: '(min-width: 768px) and (hover: hover) and (pointer: fine)', motionOK: '(prefers-reduced-motion: no-preference)' },
-    (ctx) => {
-      const { desktop, motionOK } = ctx.conditions;
-      if (desktop && motionOK) return initMagnetic();
-      return undefined;
+  // Deferred: everything below the fold. Inactive panels / closed answers are already
+  // hidden by CSS, so these inits cause no layout shift.
+  chain(
+    initAllTabs,
+    initFaq,
+    initLogoMarquee,
+    // Section motion (incl. SplitText) ships as a separate chunk, loaded only here.
+    () => import('./animations/sections.js').then((m) => { m.initSections(); initHowItWorksLinks(); }),
+    () => {
+      // One matchMedia for motion tiers (§6)
+      gsap.matchMedia().add(
+        { desktop: '(min-width: 768px) and (hover: hover) and (pointer: fine)', motionOK: '(prefers-reduced-motion: no-preference)' },
+        (ctx) => (ctx.conditions.desktop && ctx.conditions.motionOK ? initMagnetic() : undefined),
+      );
     },
   );
 
@@ -80,3 +84,6 @@ function init() {
 }
 
 init();
+
+// Dev-only hook for QA scripts (stripped from production builds).
+if (import.meta.env.DEV) window.__ST = ScrollTrigger;

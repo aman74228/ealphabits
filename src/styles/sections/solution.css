@@ -32,7 +32,7 @@
   font-size: clamp(10px, 1.7cqi, 12px); font-weight: 700; letter-spacing: .04em; color: #fff;
 }
 .ba__tag--before { left: 3cqi; background: rgba(19,19,19,.75); }
-.ba__tag--after { right: 3cqi; background: var(--orange); }
+.ba__tag--after { right: 3cqi; background: var(--orange-deep); }
 .ba__handle {
   position: absolute; top: 0; bottom: 0; left: var(--pos); z-index: 3; width: 44px; margin-left: -22px;
   display: grid; place-items: center; cursor: ew-resize; outline: none;

@@ -67,7 +67,7 @@ export function initBookingModal() {
 
   const modal = createModal(dialog, {
     initialFocus: () => (step === 1 ? form.elements.name : step === 2 ? grid.querySelector('[tabindex="0"]') : steps[2]),
-    onOpen: () => { if (completed) reset(); },
+    onOpen: () => { if (completed) reset(); else if (!grid.children.length) buildCalendarRange(); },
   });
 
   // Open from any CTA ----------------------------------------------------
@@ -330,5 +330,5 @@ export function initBookingModal() {
 
   steps[0].classList.add('is-active');
   setProgress(1);
-  buildCalendarRange();
+  // Calendar is built on first open (keeps ~40 DOM nodes off the critical path).
 }

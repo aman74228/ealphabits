@@ -19,3 +19,4 @@
 .faq-item__a p { padding: 0 56px 24px 0; max-width: 72ch; line-height: 1.7; }
 /* JS collapses closed items; without JS every answer is visible */
 .faq-item__a[hidden] { display: none; }
+html.js .faq-item:not(.is-open) .faq-item__a { display: none; } /* before faq.js runs */

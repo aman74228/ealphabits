@@ -168,6 +168,9 @@ export function initHero() {
 
   vtl[0]?.restart(true);
   startTimer();
+  // After load, let the other slides' images preload before their first appearance.
+  const warm = () => root.classList.add('is-warm');
+  if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm, { once: true });
 
   return { show, pause: () => setUserPaused(true), play: () => setUserPaused(false), get index() { return index; } };
 }

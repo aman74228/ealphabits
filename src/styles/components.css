@@ -125,6 +125,9 @@
    Once JS runs, inactive panels get the [hidden] attribute. */
 .tabs:not(.is-ready) .tabs__panel + .tabs__panel { margin-top: 56px; }
 .tabs__panel[hidden] { display: none; }
+/* JS on but tabs not initialised yet (init runs at idle): show only the first panel so nothing shifts */
+html.js .tabs:not(.is-ready) .tabs__panel + .tabs__panel { display: none; }
+html.js .tabs:not(.is-ready) .tabs__panel { margin-top: 0; }
 
 /* Mobile (<768): tabs become a horizontally scrollable pill row — no wrapping,
    equal heights, active tab scrolled into view by tabs.js. */
@@ -175,7 +178,7 @@
 /* Spec / feature tiles */
 .tile { padding: 16px 18px; border-radius: 12px; background: var(--bg-soft); color: var(--ink); font-weight: 600; font-size: .9375rem; line-height: 1.45; }
 .section--cream .tile { background: var(--bg-white); }
-.tile__num { color: var(--orange); font-variant-numeric: tabular-nums; }
+.tile__num { color: var(--orange-deep); font-variant-numeric: tabular-nums; }
 
 /* Step card (white, orange top rule) */
 .step-card { background: var(--bg-white); border-radius: 0 0 14px 14px; padding: 24px 22px 26px; }
@@ -197,7 +200,7 @@
 .ov-box::after { right: -5px; bottom: -5px; border-left: 0; border-top: 0; }
 .ov-box__label, .ov-tag {
   position: absolute; left: -2px; bottom: calc(100% + 4px);
-  padding: .4em .6em; border-radius: 3px; background: var(--orange); color: #fff;
+  padding: .4em .6em; border-radius: 3px; background: var(--orange-deep); color: #fff;
   font: 700 clamp(9px, 3.4cqi, 12px)/1 var(--font-body); letter-spacing: .06em; white-space: nowrap;
 }
 .ov-tag { bottom: auto; transform: translateY(-100%); }
@@ -225,7 +228,7 @@
   padding: .45em .8em .45em .45em; border-radius: 10px; background: var(--ink); color: #fff;
   font-size: clamp(10px, 3.6cqi, 13px); font-weight: 600;
 }
-.ov-keybadge span { padding: .25em .5em; border-radius: 6px; background: var(--orange); font-weight: 700; letter-spacing: .06em; font-size: .85em; }
+.ov-keybadge span { padding: .25em .5em; border-radius: 6px; background: var(--orange-deep); font-weight: 700; letter-spacing: .06em; font-size: .85em; }
 .ov-readout {
   position: absolute; right: 4cqi; top: 4cqi; display: grid; gap: 2px;
   padding: .6em .8em; border-radius: 10px; background: rgba(19,19,19,.86); color: #fff;
@@ -251,13 +254,13 @@
   font-size: clamp(10px, 3.5cqi, 13px); color: var(--ink);
 }
 .ov-code { left: 5cqi; bottom: 5cqi; }
-.ov-code__tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; color: var(--orange); }
+.ov-code__tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; color: var(--orange-deep); }
 .ov-code__src { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
 .ov-fields { right: 5cqi; top: 50%; transform: translateY(-50%); width: 46cqi; }
 .ov-fields__row { display: grid; gap: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border-soft); }
 .ov-fields__row i, .ov-fields__row b { display: block; height: .45em; width: var(--w); border-radius: 99px; background: #D9D5D0; }
 .ov-fields__row b { height: .65em; background: #2B2B2B; }
-.ov-fields__ok { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--orange); }
+.ov-fields__ok { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--orange-deep); }
 .ov-clause { left: 5cqi; right: 5cqi; bottom: 5cqi; grid-template-columns: 1fr auto; align-items: center; }
 .ov-clause__hl { display: grid; gap: 5px; padding: .5em .6em; border-left: 3px solid var(--orange); background: rgba(232,98,42,.14); border-radius: 4px; }
 .ov-clause__hl i { display: block; height: .45em; width: var(--w); border-radius: 99px; background: rgba(19,19,19,.35); }
