@@ -48,6 +48,15 @@ export function initTabs(root) {
   };
   revealTab(false);
 
+  // Right-edge fade while more tabs are hidden off to the right (mobile pill row).
+  const updateFade = () => {
+    const more = list.scrollWidth - list.clientWidth - list.scrollLeft > 2;
+    list.classList.toggle('has-more-right', more);
+  };
+  list.addEventListener('scroll', updateFade, { passive: true });
+  new ResizeObserver(updateFade).observe(list);
+  updateFade();
+
   const items = (panel) => {
     const marked = panel.querySelectorAll('[data-tab-item]');
     return marked.length ? [...marked] : [...panel.children];

@@ -1,14 +1,14 @@
 /* 4.6 Trusted. Certified. Recognised. — kept as on the live site */
 .certs__title { text-align: center; }
-ul.certs__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
-@media (min-width: 768px) { .certs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 992px) { .certs__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; } }
+/* Flex so incomplete rows centre: desktop 5 in a row, tablet 3 + 2, mobile 2 + 2 + 1 */
+ul.certs__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 48px; }
+.certs__grid > .cert { flex: 0 0 calc((100% - 16px) / 2); }
+@media (min-width: 768px) { .certs__grid > .cert { flex-basis: calc((100% - 32px) / 3); } }
+@media (min-width: 992px) { ul.certs__grid { gap: 20px; flex-wrap: nowrap; } .certs__grid > .cert { flex: 1 1 0; min-width: 0; } }
 .cert {
   display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center;
   padding: 32px 16px 28px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--bg-white);
 }
-.certs__grid > .cert:last-child:nth-child(odd) { grid-column: 1 / -1; }
-@media (min-width: 768px) { .certs__grid > .cert:last-child:nth-child(odd) { grid-column: auto; } }
 .cert__logo { display: grid; place-items: center; height: 64px; margin-bottom: 14px; }
 .cert__logo img { max-height: 64px; max-width: 120px; width: auto; height: auto; object-fit: contain; }
 .cert__name { font-family: var(--font-display); font-size: 1.125rem; font-weight: 500; color: var(--ink); }

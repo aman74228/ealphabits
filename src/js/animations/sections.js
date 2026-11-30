@@ -2,6 +2,7 @@
 // Content is fully visible without JS; initial "from" states are only applied here.
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../motion.js';
 import { SplitText } from 'gsap/SplitText';
+import { initBeforeAfter } from '../before-after.js';
 
 gsap.registerPlugin(SplitText);
 
@@ -39,12 +40,27 @@ function countUp(scope) {
   });
 }
 
-/** Solution "After" frame: detection box draws in. */
+/** Solution Camera AI: before/after slider sweeps once when first shown. */
+let sliders = [];
 function drawSolutionBox(scope) {
-  const box = scope.querySelector('.cam-frame__box');
-  if (!box) return;
-  gsap.fromTo(box, { clipPath: 'inset(0 100% 100% 0)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power2.inOut', delay: 0.3, clearProps: 'clipPath' });
-  gsap.fromTo(box.querySelector('.ov-box__label'), { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.4, delay: 1.1 });
+  sliders.filter((sl) => scope.contains(sl.el)).forEach((sl) => sl.autoSweep());
+}
+
+/** How it works rail runs from the first to the last number circle (never past step 4). */
+export function sizeRails() {
+  document.querySelectorAll('[data-hiw]').forEach((hiw) => {
+    if (hiw.closest('[hidden]')) return;
+    const nums = hiw.querySelectorAll('.hiw__num');
+    const rail = hiw.querySelector('.hiw__rail');
+    if (nums.length < 2 || !rail) return;
+    // Layout positions (offset*), so entrance transforms on the numbers don't skew the length.
+    const pos = (n) => ({ x: n.parentElement.offsetLeft + n.offsetLeft + n.offsetWidth / 2, y: n.parentElement.offsetTop + n.offsetTop + n.offsetHeight / 2 });
+    const a = pos(nums[0]);
+    const b = pos(nums[nums.length - 1]);
+    const horizontal = Math.abs(b.y - a.y) < 4;
+    const len = horizontal ? b.x - a.x : b.y - a.y;
+    rail.style.setProperty('--rail-len', `${Math.max(0, Math.round(len))}px`);
+  });
 }
 
 /** Card overlays (boxes/chips) pop in after the card. */
@@ -83,8 +99,14 @@ function setupHowItWorks(hiw) {
 }
 
 export function initSections() {
+  sliders = initBeforeAfter();
+  sizeRails();
+  document.fonts?.ready.then(sizeRails);
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(sizeRails, 100); });
+  document.addEventListener('tabs:change', sizeRails);
+
   if (prefersReducedMotion()) {
-    // Static: rules drawn, numbers final, rails full.
+    // Static: rules drawn, numbers final, rails full, slider at its settled position.
     return;
   }
 
@@ -140,6 +162,7 @@ export function initSections() {
   });
   document.addEventListener('tabs:change', (e) => {
     const { panel } = e.detail;
+    sizeRails();
     panel.querySelectorAll('[data-hiw]').forEach(setupHowItWorks);
     ScrollTrigger.refresh();
   });

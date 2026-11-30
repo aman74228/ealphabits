@@ -33,6 +33,7 @@
   --text:        #4E4E4E;
   --text-muted:  #5F6166;
   --text-light:  #AFAFAF;
+  --ui-muted:    #808080;  /* non-text UI on cream: 3.38:1 on #EFEDEB, 3.12:1 on hero ring tint (WCAG 1.4.11 >= 3:1) */
   --orange:      #E8622A;
   --orange-tint: rgba(232, 98, 42, 0.15);
   --border:      #D7D7D7;

@@ -136,6 +136,10 @@
     border-radius: 999px;
   }
   .tabs__list::-webkit-scrollbar { display: none; }
+  .tabs__list.has-more-right {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+  }
   .tabs__tab { flex: none; white-space: nowrap; padding: 8px 18px; border-radius: 999px; scroll-snap-align: start; height: 44px; }
   .tabs__indicator { width: auto; border-radius: 999px; }
 }

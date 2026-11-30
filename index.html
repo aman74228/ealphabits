@@ -663,18 +663,25 @@
           <div class="tabs__panels">
             <div class="tabs__panel" role="tabpanel" id="sol-panel-camera-ai" aria-labelledby="sol-tab-camera-ai" tabindex="0">
             <h3 class="h3-lg panel-lead" data-tab-item>Your existing cameras, now powered by AI. They understand what they see.</h3>
-            <div class="sol-visual sol-cam" data-tab-item aria-hidden="true">
-              <figure class="cam-frame">
-                <picture class="cam-frame__img"><source srcset="images/industry.avif" type="image/avif" /><img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" style="object-position:0% 50%" /></picture>
-                <span class="cam-frame__hud"><i></i>CAM 04 · LIVE</span>
-                <span class="cam-frame__tag">Before</span>
-              </figure>
-              <figure class="cam-frame cam-frame--after">
-                <picture class="cam-frame__img"><source srcset="images/industry.avif" type="image/avif" /><img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" style="object-position:0% 50%" /></picture>
-                <span class="cam-frame__hud"><i></i>CAM 04 · LIVE</span>
-                <span class="cam-frame__tag cam-frame__tag--on">After</span>
-                <span class="ov-box cam-frame__box" style="left:27.5%;top:40%;width:9.5%;height:39%"><span class="ov-box__label">NO HELMET</span></span>
-              </figure>
+            <div class="sol-visual sol-cam" data-tab-item>
+              <!-- Before/after comparison: drag the handle or use arrow keys. Before = plain feed, After = AI detection. -->
+              <div class="ba" data-ba style="--pos:58%">
+                <div class="ba__after" aria-hidden="true">
+                  <div class="ba__layer">
+                    <img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" />
+                    <span class="ov-box ov-box--r ba__box" style="left:90.4%;top:44%;width:4.8%;height:42%"><span class="ov-box__label">NO HELMET</span></span>
+                  </div>
+                </div>
+                <div class="ba__before" aria-hidden="true">
+                  <div class="ba__layer"><img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" /></div>
+                </div>
+                <span class="ba__hud" aria-hidden="true"><i></i>CAM 04 · LIVE</span>
+                <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
+                <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+                <div class="ba__handle" role="slider" tabindex="0" aria-label="Before and after comparison: plain camera feed versus AI detection" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="58% before, 42% after" aria-orientation="horizontal">
+                  <span class="ba__knob" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
             </div>
             <ol class="step-cards" role="list">
               <li class="step-card rule-top" data-tab-item>
@@ -833,7 +840,7 @@
               </div>
               <ul class="spec-tiles" role="list" data-tab-item>
                 <li class="tile"><span class="tile__num" data-count="50" data-suffix="+">50+</span> AI algorithms</li>
-                <li class="tile"><span class="tile__num" data-count="0" data-from="12">0</span> cameras replaced</li>
+                <li class="tile"><strong class="tile__num tile__num--static">0</strong> cameras replaced</li>
                 <li class="tile">All inference on the device</li>
                 <li class="tile">Industrial-grade, passively cooled (no fan, no noise)</li>
                 <li class="tile">Gigabit Ethernet · 2× USB-A · HDMI out · Wi-Fi / BLE · DC12V</li>
