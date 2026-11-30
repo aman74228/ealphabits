@@ -41,6 +41,62 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Shared SVG symbols (positioned off-screen, not display:none, so gradients/filters render) -->
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+                  <linearGradient id="rigSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6cdc4"/><stop offset=".55" stop-color="#ebe5de"/><stop offset="1" stop-color="#cfc6bc"/></linearGradient>
+                  <linearGradient id="rigDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5751"/><stop offset="1" stop-color="#2f2b28"/></linearGradient>
+                  <linearGradient id="rigPipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a544e"/><stop offset=".35" stop-color="#a59d95"/><stop offset=".6" stop-color="#7d756e"/><stop offset="1" stop-color="#4a4540"/></linearGradient>
+                  <linearGradient id="rigSuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4d61"/><stop offset="1" stop-color="#2a3847"/></linearGradient>
+                  <radialGradient id="rigVig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+                  <filter id="rigMute" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.62"/><feComponentTransfer><feFuncR type="linear" slope=".92" intercept=".05"/><feFuncG type="linear" slope=".92" intercept=".05"/><feFuncB type="linear" slope=".92" intercept=".05"/></feComponentTransfer></filter>
+                  <pattern id="rigScan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".07"/></pattern>
+                </defs>
+    <symbol id="rig-scene" viewBox="0 0 640 480">
+      <g filter="url(#rigMute)">
+                <rect width="640" height="480" fill="url(#rigSky)"/>
+                <!-- background plant -->
+                <g fill="#bdb3a9">
+                  <rect x="18" y="232" width="86" height="128" rx="6"/><rect x="112" y="262" width="58" height="98" rx="6"/>
+                  <rect x="500" y="246" width="74" height="114" rx="6"/><rect x="580" y="214" width="48" height="146" rx="4"/>
+                </g>
+                <g stroke="#a99f95" stroke-width="3"><path d="M0 300h210M440 300h200M0 322h210M440 322h200"/></g>
+                <!-- derrick -->
+                <g stroke="#3a3531" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M206 360 290 18M434 360 350 18M290 18h60"/>
+                  <path d="M211 340h218M223 290h194M235 240h170M248 190h144M260 140h120M272 90h96M283 46h74" stroke-width="3"/>
+                  <path d="M211 340 417 290M223 290 405 240M235 240 392 190M248 190 380 140M260 140 368 90M272 90 357 46" stroke-width="2.5" opacity=".85"/>
+                </g>
+                <rect x="309" y="30" width="22" height="10" fill="#2b2724"/>
+                <path d="M320 40v86" stroke="#4a4540" stroke-width="2"/>
+                <rect x="302" y="126" width="36" height="52" rx="5" fill="#2b2724"/><rect x="302" y="146" width="36" height="6" fill="#e8622a"/>
+                <!-- deck -->
+                <rect y="360" width="640" height="120" fill="url(#rigDeck)"/>
+                <path d="M0 360h640" stroke="#777069" stroke-width="2"/>
+                <g stroke="#8e867e" stroke-width="3"><path d="M0 338h196M444 338h196"/><path d="M40 338v22M100 338v22M160 338v22M480 338v22M540 338v22M600 338v22" stroke-width="2"/></g>
+                <ellipse cx="320" cy="440" rx="120" ry="22" fill="#24211f" opacity=".55"/>
+                <!-- drill string (foreground) -->
+                <rect x="296" y="178" width="46" height="302" fill="url(#rigPipe)"/>
+                <rect x="290" y="262" width="58" height="22" rx="3" fill="url(#rigPipe)"/>
+                <!-- worker -->
+                <g>
+                  <rect x="376" y="368" width="27" height="92" rx="8" fill="#2a3847"/><rect x="408" y="368" width="27" height="92" rx="8" fill="#26323f"/>
+                  <rect x="370" y="452" width="36" height="18" rx="6" fill="#1b1a19"/><rect x="405" y="452" width="36" height="18" rx="6" fill="#1b1a19"/>
+                  <rect x="366" y="252" width="76" height="126" rx="22" fill="url(#rigSuit)"/>
+                  <rect x="366" y="318" width="76" height="9" fill="#cfc9c1" opacity=".9"/><rect x="366" y="334" width="76" height="9" fill="#cfc9c1" opacity=".9"/>
+                  <path d="M378 276 C356 284 344 288 338 292" stroke="#33475a" stroke-width="20" stroke-linecap="round" fill="none"/>
+                  <path d="M382 304 C362 318 350 326 338 330" stroke="#2f4155" stroke-width="20" stroke-linecap="round" fill="none"/>
+                  <!-- bare hands (no gloves) -->
+                  <ellipse cx="333" cy="292" rx="11" ry="9" fill="#c4977a"/><ellipse cx="333" cy="331" rx="11" ry="9" fill="#b98b6e"/>
+                  <rect x="396" y="236" width="20" height="20" fill="#b98b6e"/>
+                  <circle cx="406" cy="222" r="21" fill="#c4977a"/>
+                  <path d="M383 220a23 23 0 0 1 46 0z" fill="#f4f1ec"/><rect x="378" y="216" width="56" height="7" rx="3.5" fill="#e6e1da"/>
+                  <path d="M404 197v20" stroke="#d8d2ca" stroke-width="3"/>
+                </g>
+                </g>
+    </symbol>
+  </svg>
+
   <!-- ============================== HEADER (§4.0) ============================== -->
   <header class="site-header" data-header>
     <div class="topbar">
@@ -196,56 +252,7 @@
             <!-- Visual 1: detections — coded camera feed. TODO(client): supply a real EVIRA deployment still (rig floor) to replace this SVG. -->
             <div class="hero__visual hv-rig is-active" data-index="0" data-visual="rig" role="img" aria-label="Drilling-rig camera frame with an orange detection box labelled NO SAFETY GLOVES">
               <svg class="hv-rig__scene" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="rigSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6cdc4"/><stop offset=".55" stop-color="#ebe5de"/><stop offset="1" stop-color="#cfc6bc"/></linearGradient>
-                  <linearGradient id="rigDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5751"/><stop offset="1" stop-color="#2f2b28"/></linearGradient>
-                  <linearGradient id="rigPipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a544e"/><stop offset=".35" stop-color="#a59d95"/><stop offset=".6" stop-color="#7d756e"/><stop offset="1" stop-color="#4a4540"/></linearGradient>
-                  <linearGradient id="rigSuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4d61"/><stop offset="1" stop-color="#2a3847"/></linearGradient>
-                  <radialGradient id="rigVig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
-                  <filter id="rigMute" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.62"/><feComponentTransfer><feFuncR type="linear" slope=".92" intercept=".05"/><feFuncG type="linear" slope=".92" intercept=".05"/><feFuncB type="linear" slope=".92" intercept=".05"/></feComponentTransfer></filter>
-                  <pattern id="rigScan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".07"/></pattern>
-                </defs>
-                <g filter="url(#rigMute)">
-                <rect width="640" height="480" fill="url(#rigSky)"/>
-                <!-- background plant -->
-                <g fill="#bdb3a9">
-                  <rect x="18" y="232" width="86" height="128" rx="6"/><rect x="112" y="262" width="58" height="98" rx="6"/>
-                  <rect x="500" y="246" width="74" height="114" rx="6"/><rect x="580" y="214" width="48" height="146" rx="4"/>
-                </g>
-                <g stroke="#a99f95" stroke-width="3"><path d="M0 300h210M440 300h200M0 322h210M440 322h200"/></g>
-                <!-- derrick -->
-                <g stroke="#3a3531" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round">
-                  <path d="M206 360 290 18M434 360 350 18M290 18h60"/>
-                  <path d="M211 340h218M223 290h194M235 240h170M248 190h144M260 140h120M272 90h96M283 46h74" stroke-width="3"/>
-                  <path d="M211 340 417 290M223 290 405 240M235 240 392 190M248 190 380 140M260 140 368 90M272 90 357 46" stroke-width="2.5" opacity=".85"/>
-                </g>
-                <rect x="309" y="30" width="22" height="10" fill="#2b2724"/>
-                <path d="M320 40v86" stroke="#4a4540" stroke-width="2"/>
-                <rect x="302" y="126" width="36" height="52" rx="5" fill="#2b2724"/><rect x="302" y="146" width="36" height="6" fill="#e8622a"/>
-                <!-- deck -->
-                <rect y="360" width="640" height="120" fill="url(#rigDeck)"/>
-                <path d="M0 360h640" stroke="#777069" stroke-width="2"/>
-                <g stroke="#8e867e" stroke-width="3"><path d="M0 338h196M444 338h196"/><path d="M40 338v22M100 338v22M160 338v22M480 338v22M540 338v22M600 338v22" stroke-width="2"/></g>
-                <ellipse cx="320" cy="440" rx="120" ry="22" fill="#24211f" opacity=".55"/>
-                <!-- drill string (foreground) -->
-                <rect x="296" y="178" width="46" height="302" fill="url(#rigPipe)"/>
-                <rect x="290" y="262" width="58" height="22" rx="3" fill="url(#rigPipe)"/>
-                <!-- worker -->
-                <g>
-                  <rect x="376" y="368" width="27" height="92" rx="8" fill="#2a3847"/><rect x="408" y="368" width="27" height="92" rx="8" fill="#26323f"/>
-                  <rect x="370" y="452" width="36" height="18" rx="6" fill="#1b1a19"/><rect x="405" y="452" width="36" height="18" rx="6" fill="#1b1a19"/>
-                  <rect x="366" y="252" width="76" height="126" rx="22" fill="url(#rigSuit)"/>
-                  <rect x="366" y="318" width="76" height="9" fill="#cfc9c1" opacity=".9"/><rect x="366" y="334" width="76" height="9" fill="#cfc9c1" opacity=".9"/>
-                  <path d="M378 276 C356 284 344 288 338 292" stroke="#33475a" stroke-width="20" stroke-linecap="round" fill="none"/>
-                  <path d="M382 304 C362 318 350 326 338 330" stroke="#2f4155" stroke-width="20" stroke-linecap="round" fill="none"/>
-                  <!-- bare hands (no gloves) -->
-                  <ellipse cx="333" cy="292" rx="11" ry="9" fill="#c4977a"/><ellipse cx="333" cy="331" rx="11" ry="9" fill="#b98b6e"/>
-                  <rect x="396" y="236" width="20" height="20" fill="#b98b6e"/>
-                  <circle cx="406" cy="222" r="21" fill="#c4977a"/>
-                  <path d="M383 220a23 23 0 0 1 46 0z" fill="#f4f1ec"/><rect x="378" y="216" width="56" height="7" rx="3.5" fill="#e6e1da"/>
-                  <path d="M404 197v20" stroke="#d8d2ca" stroke-width="3"/>
-                </g>
-                </g>
+                <use href="#rig-scene"/>
                 <!-- detection box (drawn in by GSAP) — stays full colour -->
                 <g class="hv-rig__det">
                   <rect class="hv-rig__box" x="308" y="272" width="54" height="80" rx="3" fill="rgba(232,98,42,.10)" stroke="#e8622a" stroke-width="2.5"/>
@@ -376,6 +383,652 @@
         </div>
       </div>
     </section>
+
+    <!-- ============================== 4.3 WHAT DOES E-ALPHABITS DO? ============================== -->
+    <section class="section section--cream wwd" id="what-we-do" aria-labelledby="wwd-title" data-reveal>
+      <div class="container">
+        <div class="split-head">
+          <h2 id="wwd-title" data-split>What does E-Alphabits do?</h2>
+          <p class="split-head__body" data-reveal-item>E-Alphabits helps industries fix safety lapses, fire risks, unauthorized entry, and operational inefficiencies before they escalate into costly problems. Guided by the mantra “Fix before it costs more!”, E-Alphabits uses camera AI to detect issues in real time, implements IoT and cybersecurity solutions to secure access, and leverages enterprise AI to automate complex workflows. We aim to help you identify risks early, act fast, and fix problems before they become costly.</p>
+        </div>
+
+        <div class="tabs" id="wwd-tabs" data-tabs data-reveal-item>
+          <div class="tabs__list" role="tablist" aria-label="What E-Alphabits does">
+            <span class="tabs__indicator" aria-hidden="true"></span>
+            <button class="tabs__tab" type="button" role="tab" id="wwd-tab-camera-ai" aria-controls="wwd-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
+            <button class="tabs__tab" type="button" role="tab" id="wwd-tab-iot" aria-controls="wwd-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT &amp; Cybersecurity</button>
+            <button class="tabs__tab" type="button" role="tab" id="wwd-tab-enterprise-ai" aria-controls="wwd-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
+          </div>
+          <div class="tabs__panels">
+            <div class="tabs__panel" role="tabpanel" id="wwd-panel-camera-ai" aria-labelledby="wwd-tab-camera-ai" tabindex="0">
+            <div class="wwd-cards">
+              <article class="card wwd-card" data-tab-item>
+                <!-- TODO(client): replace coded rig scene with a real deployment still. -->
+                <div class="card__media" aria-hidden="true">
+                <svg class="ov-scene" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#rig-scene"/><rect x="308" y="272" width="54" height="80" rx="3" fill="rgba(232,98,42,.10)" stroke="#e8622a" stroke-width="3"/></svg>
+                <span class="ov-tag" style="left:47.5%;top:56.5%">NO SAFETY GLOVES</span>
+                <span class="ov-chip ov-chip--bl"><span class="ov-chip__icon"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Clip saved for HSE</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Oil and gas</h3>
+                  <p>Missing gloves are detected instantly on rigs, with video clips saved for HSE compliance and training.</p>
+                </div>
+              </article>
+              <article class="card wwd-card" data-tab-item>
+                <div class="card__media" aria-hidden="true">
+                <picture class="ov-img"><source srcset="images/industry.avif" type="image/avif" /><img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" style="object-position:100% 50%" /></picture>
+                <span class="ov-box ov-box--r" style="left:60%;top:24%;width:22%;height:34%"><span class="ov-box__label">SMOKE DETECTED</span></span>
+                <span class="ov-chip ov-chip--bl"><span class="ov-chip__icon"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 11V7a4 4 0 0 1 8 0v4l1 1.5H3zM6.5 14h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Early fire alert</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Manufacturing</h3>
+                  <p>Early fire detection in timber bays prevents smoke from spreading, improving plant safety and minimizing downtime.</p>
+                </div>
+              </article>
+              <article class="card wwd-card" data-tab-item>
+                <!-- TODO(client): replace coded ANPR gate scene with a real screenshot. -->
+                <div class="card__media" aria-hidden="true">
+                <svg class="ov-scene" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="anprSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9590"/><stop offset=".6" stop-color="#c9c3bb"/><stop offset="1" stop-color="#b5ada4"/></linearGradient>
+                    <linearGradient id="anprRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b665f"/><stop offset="1" stop-color="#3c3935"/></linearGradient>
+                    <radialGradient id="anprLamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6e0"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
+                  </defs>
+                  <rect width="640" height="480" fill="url(#anprSky)"/>
+                  <rect x="0" y="300" width="640" height="180" fill="url(#anprRoad)"/>
+                  <path d="M320 300 250 480M320 300 390 480" stroke="#d9d3ca" stroke-width="3" stroke-dasharray="18 16" opacity=".55"/>
+                  <rect x="470" y="190" width="120" height="130" rx="6" fill="#8d857c"/><rect x="486" y="208" width="88" height="46" rx="3" fill="#3b3835"/>
+                  <rect x="452" y="182" width="156" height="14" rx="3" fill="#5f5953"/>
+                  <rect x="456" y="250" width="16" height="70" fill="#2f2c29"/>
+                  <path d="M464 262 H140" stroke="#f4f1ec" stroke-width="12" stroke-linecap="round"/>
+                  <path d="M440 262H410M380 262H350M320 262H290M260 262H230M200 262H170" stroke="#e8622a" stroke-width="12"/>
+                  <g>
+                    <rect x="200" y="150" width="220" height="200" rx="18" fill="#d9d4cd"/>
+                    <rect x="218" y="168" width="184" height="78" rx="10" fill="#35373b"/>
+                    <path d="M226 238 L250 176 L270 176 L246 238z" fill="#4b4e53" opacity=".7"/>
+                    <rect x="226" y="262" width="168" height="38" rx="6" fill="#77716a"/>
+                    <path d="M236 270h148M236 280h148M236 290h148" stroke="#5c5751" stroke-width="3"/>
+                    <circle cx="232" cy="318" r="12" fill="#fff3d6"/><circle cx="388" cy="318" r="12" fill="#fff3d6"/>
+                    <circle cx="232" cy="318" r="34" fill="url(#anprLamp)" opacity=".7"/><circle cx="388" cy="318" r="34" fill="url(#anprLamp)" opacity=".7"/>
+                    <rect x="262" y="306" width="96" height="26" rx="3" fill="#f7f5f1" stroke="#2a2826" stroke-width="2"/>
+                    <text x="310" y="324.5" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1b1b1b">GJ01 AB 4521</text>
+                    <rect x="186" y="350" width="40" height="22" rx="4" fill="#232120"/><rect x="394" y="350" width="40" height="22" rx="4" fill="#232120"/>
+                  </g>
+                </svg>
+                <span class="ov-box ov-box--tight" style="left:39.5%;top:62%;width:17%;height:9%"><span class="ov-box__label">PLATE READ</span></span>
+                <span class="ov-readout"><b>GJ01 AB 4521</b><span>Gate 2 · Entry granted</span></span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Logistics and ports</h3>
+                  <p>Automated number plate recognition at entry gates controls site access and captures real-time traffic data.</p>
+                </div>
+              </article>
+              <article class="card wwd-card" data-tab-item>
+                <div class="card__media" aria-hidden="true">
+                <picture class="ov-img"><source srcset="images/hero-camera-ai.avif" type="image/avif" /><img src="images/hero-camera-ai.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async" style="object-position:50% 50%" /></picture>
+                <svg class="ov-fence" viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L100 50" /></svg>
+                <span class="ov-tag" style="left:auto;right:19.7%;top:37%">INTRUDER · FENCE LINE</span>
+                <span class="ov-chip ov-chip--bl"><span class="ov-chip__icon"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 11V7a4 4 0 0 1 8 0v4l1 1.5H3zM6.5 14h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Security team alerted</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Power and critical sites</h3>
+                  <p>Instant alerts are triggered for intruders at fence lines, and any camera tampering is immediately flagged to security teams.</p>
+                </div>
+              </article>
+            </div>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="wwd-panel-iot" aria-labelledby="wwd-tab-iot" tabindex="0">
+            <div class="wwd-cards">
+              <article class="card wwd-card" data-tab-item>
+                <div class="card__media" aria-hidden="true">
+                <picture class="ov-img"><source srcset="images/what-we-do-iot.avif" type="image/avif" /><img src="images/what-we-do-iot.webp" alt="" width="1400" height="788" loading="lazy" decoding="async" style="object-position:50% 50%" /></picture>
+                <span class="ov-ring" style="left:33.6%;top:70.2%"></span>
+                <span class="ov-chip ov-chip--tl"><span class="ov-chip__icon"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fingerprint verified on device</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Enterprise IT</h3>
+                  <p>Biometric key fobs verify users on-device, eliminating shared passwords.</p>
+                </div>
+              </article>
+              <article class="card wwd-card" data-tab-item>
+                <div class="card__media" aria-hidden="true">
+                <picture class="ov-img"><source srcset="images/hero-iot.avif" type="image/avif" /><img src="images/hero-iot.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async" style="object-position:40% 60%" /></picture>
+                <span class="ov-chip ov-chip--tl"><span class="ov-chip__icon"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h6M12 8v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Transaction signed on device</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Banking and finance</h3>
+                  <p>Private keys stay in the chip. Every transaction is signed securely on the device.</p>
+                </div>
+              </article>
+              <article class="card wwd-card" data-tab-item>
+                <div class="card__media" aria-hidden="true">
+                <picture class="ov-img"><source srcset="images/innovated-iot.avif" type="image/avif" /><img src="images/innovated-iot.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async" style="object-position:50% 50%" /></picture>
+                <span class="ov-keybadge"><span>PKI</span>Key stays in hardware</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Government and public sector</h3>
+                  <p>PKI tokens keep keys inside hardware and integrate with existing PKI systems.</p>
+                </div>
+              </article>
+              <article class="card wwd-card" data-tab-item>
+                <div class="card__media" aria-hidden="true">
+                <picture class="ov-img ov-img--dim"><source srcset="images/what-we-do-iot.avif" type="image/avif" /><img src="images/what-we-do-iot.webp" alt="" width="1400" height="788" loading="lazy" decoding="async" style="object-position:70% 40%" /></picture>
+                <span class="ov-pin">
+                  <span class="ov-pin__title">Enter PIN</span>
+                  <span class="ov-pin__dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+                  <span class="ov-pin__pad"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </span>
+                <span class="ov-chip ov-chip--br"><span class="ov-chip__icon"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No drivers needed</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Healthcare</h3>
+                  <p>PIN-protected tokens secure staff logins on shared systems, with no drivers needed.</p>
+                </div>
+              </article>
+            </div>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="wwd-panel-enterprise-ai" aria-labelledby="wwd-tab-enterprise-ai" tabindex="0">
+            <div class="wwd-cards">
+              <article class="card wwd-card" data-tab-item>
+                <div class="card__media" aria-hidden="true">
+                <picture class="ov-img"><source srcset="images/innovated-enterprise-ai.avif" type="image/avif" /><img src="images/innovated-enterprise-ai.webp" alt="" width="941" height="1672" loading="lazy" decoding="async" style="object-position:50% 44%" /></picture>
+                <span class="ov-code"><span class="ov-code__tag">ICD-10 · E11.9</span><span class="ov-code__src"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M7 9a3 3 0 0 0 4.2 0l2-2A3 3 0 0 0 9 2.8l-.8.8M9 7a3 3 0 0 0-4.2 0l-2 2A3 3 0 0 0 7 13.2l.8-.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Source · p. 12</span></span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Healthcare</h3>
+                  <p>Every medical code is automatically linked to its original source, streamlining compliance and reference across 1,000+ PDFs.</p>
+                </div>
+              </article>
+              <article class="card wwd-card" data-tab-item>
+                <div class="card__media" aria-hidden="true">
+                <picture class="ov-img"><source srcset="images/what-we-do-enterprise-ai.avif" type="image/avif" /><img src="images/what-we-do-enterprise-ai.webp" alt="" width="1400" height="788" loading="lazy" decoding="async" style="object-position:20% 50%" /></picture>
+                <span class="ov-fields">
+                  <span class="ov-fields__row"><i style="--w:40%"></i><b style="--w:70%"></b></span>
+                  <span class="ov-fields__row"><i style="--w:55%"></i><b style="--w:50%"></b></span>
+                  <span class="ov-fields__row"><i style="--w:32%"></i><b style="--w:78%"></b></span>
+                  <span class="ov-fields__ok"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Fields extracted</span>
+                </span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Tax and accounting</h3>
+                  <p>Custom AI transforms complex tax forms into structured data fields, while automation expedites and completes returns with accuracy.</p>
+                </div>
+              </article>
+              <article class="card wwd-card" data-tab-item>
+                <div class="card__media" aria-hidden="true">
+                <picture class="ov-img"><source srcset="images/hero-enterprise-ai.avif" type="image/avif" /><img src="images/hero-enterprise-ai.webp" alt="" width="1312" height="1199" loading="lazy" decoding="async" style="object-position:50% 50%" /></picture>
+                <span class="ov-stack"><span class="ov-chip ov-chip--inline"><span class="ov-chip__icon"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Rules check passed</span><span class="ov-chip ov-chip--inline"><span class="ov-chip__icon"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M9 4.5 12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Routed for approval</span></span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Insurance</h3>
+                  <p>Claims are checked automatically against your custom rules and routed for final human approval. It boosts efficiency and reduces errors.</p>
+                </div>
+              </article>
+              <article class="card wwd-card" data-tab-item>
+                <div class="card__media" aria-hidden="true">
+                <picture class="ov-img"><source srcset="images/innovated-enterprise-ai.avif" type="image/avif" /><img src="images/innovated-enterprise-ai.webp" alt="" width="941" height="1672" loading="lazy" decoding="async" style="object-position:50% 62%" /></picture>
+                <span class="ov-clause">
+                  <span class="ov-clause__hl"><i style="--w:92%"></i><i style="--w:70%"></i></span>
+                  <span class="ov-clause__meta"><b>Clause extracted</b><span>Obligation tracked</span></span>
+                </span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">Legal and compliance</h3>
+                  <p>Key clauses are extracted from every contract, with obligations continuously tracked and managed long after signing.</p>
+                </div>
+              </article>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-band" data-reveal-item>
+          <!-- TODO(client): grammar — "Does one of these sounds" should be "sound" (§7 item 5). Kept verbatim. -->
+          <h2 class="cta-band__title">Does one of these sounds like your site? Tell us what keeps going wrong.</h2>
+          <button class="btn btn--light" type="button" data-book data-source="what-we-do-cta"><span class="btn__label">Tell us the problem <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 4.4 THE PROBLEM ============================== -->
+    <section class="section section--white problem" id="problem" aria-labelledby="problem-title" data-reveal>
+      <div class="container">
+        <h2 id="problem-title" class="section-title" data-split>The problem: Businesses lose time, safety, and trust.</h2>
+        <div class="tabs" id="problem-tabs" data-tabs data-reveal-item>
+          <div class="tabs__list" role="tablist" aria-label="Problem by service">
+            <span class="tabs__indicator" aria-hidden="true"></span>
+            <button class="tabs__tab" type="button" role="tab" id="prob-tab-camera-ai" aria-controls="prob-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
+            <button class="tabs__tab" type="button" role="tab" id="prob-tab-iot" aria-controls="prob-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT and Cybersecurity</button>
+            <button class="tabs__tab" type="button" role="tab" id="prob-tab-enterprise-ai" aria-controls="prob-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
+          </div>
+          <div class="tabs__panels">
+            <div class="tabs__panel" role="tabpanel" id="prob-panel-camera-ai" aria-labelledby="prob-tab-camera-ai" tabindex="0">
+            <h3 class="h3-lg panel-lead" data-tab-item>Most CCTV records. But nobody watches them until the incident occurs.</h3>
+            <ul class="prob-points" role="list">
+              <li class="rule-top prob-point" data-tab-item>
+                <p><strong>Nobody is watching.</strong> By the time footage is reviewed, the damage has already been done.</p>
+              </li>
+              <li class="rule-top prob-point" data-tab-item>
+                <p><strong>Too many feeds, too few eyes.</strong> Hundreds of streams cannot be monitored by an operator in real time.</p>
+              </li>
+              <li class="rule-top prob-point" data-tab-item>
+                <p><strong>Evidence, not prevention.</strong> Passive CCTV explains what happened. It never stops incidents from happening.</p>
+              </li>
+            </ul>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="prob-panel-iot" aria-labelledby="prob-tab-iot" tabindex="0">
+            <h3 class="h3-lg panel-lead" data-tab-item>Passwords, PINs, and cards feel secure until the safety protocols are breached.</h3>
+            <ul class="prob-points" role="list">
+              <li class="rule-top prob-point" data-tab-item>
+                <p><strong>Lack of transparency in access.</strong> When multiple people share a login on one terminal, accountability disappears</p>
+              </li>
+              <li class="rule-top prob-point" data-tab-item>
+                <p><strong>Cards get lost and lent.</strong> A card proves the card, not the identity of the user.</p>
+              </li>
+              <li class="rule-top prob-point" data-tab-item>
+                <p><strong>Software keys can be copied.</strong> Keys stored in software are vulnerable, while hardware-bound keys stay secure.</p>
+              </li>
+            </ul>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="prob-panel-enterprise-ai" aria-labelledby="prob-tab-enterprise-ai" tabindex="0">
+            <h3 class="h3-lg panel-lead" data-tab-item>Documentation-heavy tasks and complex workflows consume hours.</h3>
+            <ul class="prob-points" role="list">
+              <li class="rule-top prob-point" data-tab-item>
+                <p><strong>Hours go into reading and re-keying.</strong> Teams spend heavy time and manpower on documents that follow the same rules every day.</p>
+              </li>
+              <li class="rule-top prob-point" data-tab-item>
+                <p><strong>Your data and rules are unique.</strong> Every business is unique, with its documents, processes, and accumulated knowledge.</p>
+              </li>
+              <li class="rule-top prob-point" data-tab-item>
+                <p><strong>Generic AI is broad and costly.</strong> Off-the-shelf solutions may offer unnecessary features and expenses that many projects don’t need.</p>
+              </li>
+            </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 4.5 THE SOLUTION ============================== -->
+    <section class="section section--cream solution" id="solution" aria-labelledby="solution-title" data-reveal>
+      <div class="container">
+        <h2 id="solution-title" class="section-title" data-split>The solution: We add intelligence to everything you run.</h2>
+        <div class="tabs" id="solution-tabs" data-tabs data-reveal-item>
+          <div class="tabs__list" role="tablist" aria-label="Solution by service">
+            <span class="tabs__indicator" aria-hidden="true"></span>
+            <button class="tabs__tab" type="button" role="tab" id="sol-tab-camera-ai" aria-controls="sol-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
+            <button class="tabs__tab" type="button" role="tab" id="sol-tab-iot" aria-controls="sol-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT and Cybersecurity</button>
+            <button class="tabs__tab" type="button" role="tab" id="sol-tab-enterprise-ai" aria-controls="sol-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
+          </div>
+          <div class="tabs__panels">
+            <div class="tabs__panel" role="tabpanel" id="sol-panel-camera-ai" aria-labelledby="sol-tab-camera-ai" tabindex="0">
+            <h3 class="h3-lg panel-lead" data-tab-item>Your existing cameras, now powered by AI. They understand what they see.</h3>
+            <div class="sol-visual sol-cam" data-tab-item aria-hidden="true">
+              <figure class="cam-frame">
+                <picture class="cam-frame__img"><source srcset="images/industry.avif" type="image/avif" /><img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" style="object-position:0% 50%" /></picture>
+                <span class="cam-frame__hud"><i></i>CAM 04 · LIVE</span>
+                <span class="cam-frame__tag">Before</span>
+              </figure>
+              <figure class="cam-frame cam-frame--after">
+                <picture class="cam-frame__img"><source srcset="images/industry.avif" type="image/avif" /><img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" style="object-position:0% 50%" /></picture>
+                <span class="cam-frame__hud"><i></i>CAM 04 · LIVE</span>
+                <span class="cam-frame__tag cam-frame__tag--on">After</span>
+                <span class="ov-box cam-frame__box" style="left:27.5%;top:40%;width:9.5%;height:39%"><span class="ov-box__label">NO HELMET</span></span>
+              </figure>
+            </div>
+            <ol class="step-cards" role="list">
+              <li class="step-card rule-top" data-tab-item>
+                <h4 class="step-card__title">Sense.</h4>
+                <p>Every frame of live video is analyzed for relevant activity.</p>
+              </li>
+              <li class="step-card rule-top" data-tab-item>
+                <h4 class="step-card__title">Understand.</h4>
+                <p>Events, risks, and anomalies are detected in real time.</p>
+              </li>
+              <li class="step-card rule-top" data-tab-item>
+                <h4 class="step-card__title">Act.</h4>
+                <p>Alerts and actionable analytics are instantly delivered to your team.</p>
+              </li>
+            </ol>
+            <a class="btn btn--secondary sol-cta" href="#how-it-works-camera-ai" data-howto="camera-ai" data-tab-item><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="sol-panel-iot" aria-labelledby="sol-tab-iot" tabindex="0">
+            <h3 class="h3-lg panel-lead" data-tab-item>Key fob and USB token. Secure identities, control access, and protect digital transactions.</h3>
+            <div class="sol-visual sol-iot" data-tab-item aria-hidden="true">
+              <svg viewBox="0 0 640 300" role="presentation" focusable="false">
+                <defs><linearGradient id="solScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#17191c"/></linearGradient></defs>
+                <!-- laptop -->
+                <rect x="372" y="58" width="220" height="146" rx="10" fill="#d6d2cc"/>
+                <rect x="382" y="68" width="200" height="126" rx="4" fill="url(#solScreen)"/>
+                <path d="M350 204h264l-14 18H364z" fill="#bdb7af"/>
+                <circle cx="482" cy="122" r="26" fill="none" stroke="#e8622a" stroke-width="2.5" class="sol-iot__lock-ring"/>
+                <rect x="471" y="120" width="22" height="17" rx="3" fill="#fff"/><path d="M475 120v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#fff" stroke-width="3"/>
+                <rect x="452" y="160" width="60" height="6" rx="3" fill="#e8622a" opacity=".85"/>
+                <!-- fob -->
+                <rect x="58" y="44" width="92" height="92" rx="20" fill="#1d1d1d"/>
+                <circle cx="104" cy="94" r="22" fill="#2c2c2c"/><circle cx="104" cy="94" r="14" fill="#cfcac3"/>
+                <rect x="88" y="56" width="6" height="12" rx="3" fill="#e9e6e2"/><rect x="101" y="56" width="6" height="12" rx="3" fill="#e9e6e2"/><rect x="114" y="56" width="6" height="12" rx="3" fill="#e9e6e2"/>
+                <rect x="148" y="70" width="5" height="22" rx="2" fill="#e8622a"/>
+                <!-- usb token -->
+                <rect x="56" y="200" width="118" height="44" rx="12" fill="#1d1d1d"/>
+                <rect x="174" y="210" width="26" height="24" rx="3" fill="#bdb7af"/>
+                <circle cx="86" cy="222" r="7" fill="#e8622a"/>
+                <!-- links -->
+                <path class="sol-iot__link sol-iot__link--ble" d="M154 92 C 250 92, 290 120, 372 124" fill="none"/>
+                <path class="sol-iot__link" d="M200 222 C 270 222, 300 214, 362 212" fill="none"/>
+                <g class="sol-iot__label"><rect x="236" y="78" width="52" height="24" rx="12" fill="#fff"/><text x="262" y="94.5" text-anchor="middle">BLE</text></g>
+                <g class="sol-iot__label"><rect x="250" y="204" width="52" height="24" rx="12" fill="#fff"/><text x="276" y="220.5" text-anchor="middle">USB</text></g>
+              </svg>
+            </div>
+            <ol class="step-cards" role="list">
+              <li class="step-card rule-top" data-tab-item>
+                <h4 class="step-card__title">Connect.</h4>
+                <p>Attach the key fob or USB token to your computer via Bluetooth or USB.</p>
+              </li>
+              <li class="step-card rule-top" data-tab-item>
+                <h4 class="step-card__title">Authenticate.</h4>
+                <p>Use your fingerprint on the key fob or enter a secure PIN on the USB token to verify your identity.</p>
+              </li>
+              <li class="step-card rule-top" data-tab-item>
+                <h4 class="step-card__title">Protect.</h4>
+                <p>Create and use cryptographic keys within the secure element to sign, encrypt, and safeguard your sensitive data.</p>
+              </li>
+            </ol>
+            <a class="btn btn--secondary sol-cta" href="#how-it-works-iot" data-howto="iot" data-tab-item><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="sol-panel-enterprise-ai" aria-labelledby="sol-tab-enterprise-ai" tabindex="0">
+            <h3 class="h3-lg panel-lead" data-tab-item>Your documents, read and checked by AI. A person signs off.</h3>
+            <div class="sol-visual sol-ent" data-tab-item aria-hidden="true">
+              <div class="sol-ent__card sol-ent__doc">
+                <span class="sol-ent__label">Document</span>
+                <span class="hv-bar" style="--w:90%"></span><span class="hv-bar hv-hl" style="--w:76%"></span><span class="hv-bar" style="--w:94%"></span>
+                <span class="hv-bar hv-hl" style="--w:68%"></span><span class="hv-bar" style="--w:84%"></span><span class="hv-bar" style="--w:58%"></span>
+              </div>
+              <span class="sol-ent__arrow"><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="sol-ent__card sol-ent__fields">
+                <span class="sol-ent__label">Extracted fields</span>
+                <span class="sol-ent__field"><i style="--w:44%"></i><b style="--w:80%"></b></span>
+                <span class="sol-ent__field"><i style="--w:36%"></i><b style="--w:62%"></b></span>
+                <span class="sol-ent__field"><i style="--w:50%"></i><b style="--w:72%"></b></span>
+              </div>
+              <span class="sol-ent__arrow"><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="sol-ent__card sol-ent__review">
+                <span class="sol-ent__label">Reviewer</span>
+                <span class="hv-bar" style="--w:70%"></span><span class="hv-bar" style="--w:52%"></span>
+                <span class="sol-ent__actions"><span class="hv-flow__btn hv-flow__btn--accept">Accept</span><span class="hv-flow__btn">Reject</span><span class="hv-flow__btn">Correct</span></span>
+              </div>
+            </div>
+            <ol class="step-cards" role="list">
+              <li class="step-card rule-top" data-tab-item>
+                <h4 class="step-card__title">Read.</h4>
+                <p>Custom AI extracts what matters from your documents.</p>
+              </li>
+              <li class="step-card rule-top" data-tab-item>
+                <h4 class="step-card__title">Check.</h4>
+                <p>Results are validated against your policies and business rules.</p>
+              </li>
+              <li class="step-card rule-top" data-tab-item>
+                <h4 class="step-card__title">Sign off.</h4>
+                <p>Experts accept, reject, or correct results, each of which is linked to supporting evidence.</p>
+              </li>
+            </ol>
+            <a class="btn btn--secondary sol-cta" href="#how-it-works-enterprise-ai" data-howto="enterprise-ai" data-tab-item><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 4.6 TRUSTED. CERTIFIED. RECOGNISED. (kept as live site) ============================== -->
+    <section class="section section--white certs" id="certifications" aria-labelledby="certs-title" data-reveal>
+      <div class="container">
+        <h2 id="certs-title" class="certs__title" data-split>Trusted. Certified. Recognised.</h2>
+        <ul class="certs__grid" role="list">
+            <li class="cert" data-cert>
+              <div class="cert__logo"><img src="images/certs/nvidia-inception.webp" alt="NVIDIA Inception Program logo" width="480" height="294" loading="lazy" decoding="async" /></div>
+              <h3 class="cert__name">NVIDIA</h3>
+              <p class="cert__sub">INCEPTION</p>
+            </li>
+            <li class="cert" data-cert>
+              <div class="cert__logo"><img src="images/certs/startup-india.webp" alt="Startup India logo" width="480" height="112" loading="lazy" decoding="async" /></div>
+              <h3 class="cert__name">Startup India</h3>
+              <p class="cert__sub">DPIIT</p>
+            </li>
+            <li class="cert" data-cert>
+              <div class="cert__logo"><img src="images/certs/iso-27001.webp" alt="ISO 27001 certification badge" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <h3 class="cert__name">ISO 27001</h3>
+              <p class="cert__sub">INFORMATION SECURITY</p>
+            </li>
+            <li class="cert" data-cert>
+              <div class="cert__logo"><img src="images/certs/istqb.webp" alt="ISTQB logo" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <h3 class="cert__name">ISTQB</h3>
+              <p class="cert__sub">CERTIFIED</p>
+            </li>
+            <li class="cert" data-cert>
+              <div class="cert__logo"><img src="images/certs/devops.webp" alt="DevOps certified badge" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <h3 class="cert__name">DevOps</h3>
+              <p class="cert__sub">CERTIFIED</p>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== 4.7 THE RESULT (+ HOW IT WORKS) ============================== -->
+    <section class="section section--cream result" id="result" aria-labelledby="result-title" data-reveal>
+      <div class="container">
+        <h2 id="result-title" class="section-title" data-split>The result: Intelligent operations in motion.</h2>
+        <div class="tabs" id="result-tabs" data-tabs data-reveal-item>
+          <div class="tabs__list" role="tablist" aria-label="Result by service">
+            <span class="tabs__indicator" aria-hidden="true"></span>
+            <button class="tabs__tab" type="button" role="tab" id="res-tab-camera-ai" aria-controls="res-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
+            <button class="tabs__tab" type="button" role="tab" id="res-tab-iot" aria-controls="res-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT and Cybersecurity</button>
+            <button class="tabs__tab" type="button" role="tab" id="res-tab-enterprise-ai" aria-controls="res-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
+          </div>
+          <div class="tabs__panels">
+            <div class="tabs__panel" role="tabpanel" id="res-panel-camera-ai" aria-labelledby="res-tab-camera-ai" tabindex="0">
+            <div class="result__grid">
+              <div class="result__copy" data-tab-item>
+                <h3 class="h3-lg result__lead">Your cameras + our AI layer = see how smart they can become.</h3>
+                <p class="result__body">Most sites already have IP cameras that only record. Our edge device plugs into them and adds AI, enabling real-time detection of people, vehicles, and events, and sending instant alerts as they happen. Every AI model runs locally, ensuring detection and alerts continue even if the internet goes down.</p>
+              </div>
+              <ul class="spec-tiles" role="list" data-tab-item>
+                <li class="tile"><span class="tile__num" data-count="50" data-suffix="+">50+</span> AI algorithms</li>
+                <li class="tile"><span class="tile__num" data-count="0" data-from="12">0</span> cameras replaced</li>
+                <li class="tile">All inference on the device</li>
+                <li class="tile">Industrial-grade, passively cooled (no fan, no noise)</li>
+                <li class="tile">Gigabit Ethernet · 2× USB-A · HDMI out · Wi-Fi / BLE · DC12V</li>
+                <li class="tile">Alerts via WhatsApp, two-way audio, BLE speakers and PA systems</li>
+                <li class="tile">Offline alerts · tampering alerts · wire-cut detection</li>
+                <li class="tile">Multi-camera, multi-site</li>
+              </ul>
+            </div>
+            <div class="hiw" id="how-it-works-camera-ai" tabindex="-1" data-hiw data-tab-item>
+              <!-- TODO(client): replace coded setup-app screens with real EVIRA app screenshots. -->
+              <h3 class="hiw__title">How it works: live in under 15 minutes</h3>
+              <div class="hiw__track">
+                <div class="hiw__rail" aria-hidden="true"><span class="hiw__fill"></span></div>
+                <ol class="hiw__steps" role="list">
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">1</span>
+                    <div class="phone" aria-hidden="true">
+                      <div class="phone__bar"><span>9:41</span><i></i></div>
+                      <div class="phone__head"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Set up EVIRA</div>
+                      <div class="phone__body"><span class="m-device"><i class="m-device__led"></i></span><span class="m-cables"><b>Power</b><b>LAN</b></span><span class="m-btn">Next</span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Set up EVIRA.</h4>
+                    <p>Plug in power and connect the LAN cable.</p>
+                  </li>
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">2</span>
+                    <div class="phone" aria-hidden="true">
+                      <div class="phone__bar"><span>9:41</span><i></i></div>
+                      <div class="phone__head"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Select the algorithms</div>
+                      <div class="phone__body"><span class="m-list"><span class="m-row"><i style="--w:60%"></i><b class="on"></b></span><span class="m-row"><i style="--w:48%"></i><b class="on"></b></span><span class="m-row"><i style="--w:70%"></i><b class=""></b></span><span class="m-row"><i style="--w:54%"></i><b class="on"></b></span><span class="m-row"><i style="--w:40%"></i><b class=""></b></span></span><span class="m-btn">50+ available</span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Select the algorithms.</h4>
+                    <p>Choose from 50+ AI detections for people, vehicles, or events.</p>
+                  </li>
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">3</span>
+                    <div class="phone" aria-hidden="true">
+                      <div class="phone__bar"><span>9:41</span><i></i></div>
+                      <div class="phone__head"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Connect your cameras</div>
+                      <div class="phone__body"><span class="m-list"><span class="m-row m-row--cam"><em></em><i style="--w:58%"></i><b class="ok"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span><span class="m-row m-row--cam"><em></em><i style="--w:50%"></i><b class="ok"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span><span class="m-row m-row--cam"><em></em><i style="--w:64%"></i><b class="ok"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span><span class="m-row m-row--cam"><em></em><i style="--w:46%"></i><b class="ok"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span></span><span class="m-scan"></span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Connect your cameras.</h4>
+                    <p>EVIRA finds and verifies every camera stream automatically.</p>
+                  </li>
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">4</span>
+                    <div class="phone" aria-hidden="true">
+                      <div class="phone__bar"><span>9:41</span><i></i></div>
+                      <div class="phone__head"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Get instant alerts</div>
+                      <div class="phone__body"><span class="m-alert"><span class="m-alert__head"><em></em>EVIRA · Alert</span><span class="m-alert__img"><span class="m-alert__box"></span></span><i style="--w:80%"></i><i style="--w:56%"></i></span><span class="m-chan"><b>WhatsApp</b><b>Speaker</b><b>PA</b></span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Get instant alerts.</h4>
+                    <p>Receive alerts on WhatsApp, speakers, and PA systems, even offline.</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="res-panel-iot" aria-labelledby="res-tab-iot" tabindex="0">
+            <div class="result__grid">
+              <div class="result__copy" data-tab-item>
+                <h3 class="h3-lg result__lead">Modern infrastructure and operations demand security beyond passwords, cards, or basic biometrics.</h3>
+                <p class="result__body">We build custom PKI tokens and key fob devices around your security needs. Take a biometric key fob (36×36×10 mm) as an example. Your fingerprint is matched on the device, and it proves who you are over Bluetooth to unlock a laptop, a VPN, a door or a vehicle. Your fingerprint and keys never leave the device.</p>
+              </div>
+              <ul class="spec-tiles" role="list" data-tab-item>
+                <li class="tile">Fingerprint matched on the device, template never uploaded</li>
+                <li class="tile">Private key generated inside the secure element, non-exportable</li>
+                <li class="tile">BLE 5.0 with signed OTA updates</li>
+                <li class="tile">ECC P-256, RSA-2048, AES-128</li>
+                <li class="tile">Li-Po battery, USB-C Charging</li>
+                <li class="tile">Moulded ABS Enclosure, IP54</li>
+              </ul>
+            </div>
+            <div class="hiw" id="how-it-works-iot" tabindex="-1" data-hiw data-tab-item>
+              <!-- TODO(client): IoT step visuals reference "brochure page 27" — supply it to replace these coded screens (§7 item 9). -->
+              <h3 class="hiw__title">How it works</h3>
+              <div class="hiw__track">
+                <div class="hiw__rail" aria-hidden="true"><span class="hiw__fill"></span></div>
+                <ol class="hiw__steps" role="list">
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">1</span>
+                    <div class="phone" aria-hidden="true">
+                      <div class="phone__bar"><span>9:41</span><i></i></div>
+                      <div class="phone__head"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Connect</div>
+                      <div class="phone__body"><span class="m-pair"><span class="m-pair__dev"></span><span class="m-pair__waves"><i></i><i></i><i></i></span></span><span class="m-chan"><b>Bluetooth</b><b>USB</b></span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Connect.</h4>
+                    <p>Pair the key fob over Bluetooth or plug in the PKI token via USB.</p>
+                  </li>
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">2</span>
+                    <div class="phone" aria-hidden="true">
+                      <div class="phone__bar"><span>9:41</span><i></i></div>
+                      <div class="phone__head"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Authenticate</div>
+                      <div class="phone__body"><span class="m-finger"><svg viewBox="0 0 48 48"><path d="M24 8a14 14 0 0 0-14 14v6M38 22a14 14 0 0 0-28 0M24 14a8 8 0 0 0-8 8v8a10 10 0 0 0 3 7M32 22v6a16 16 0 0 1-2 8M24 20v10a6 6 0 0 0 2 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="m-pin"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Authenticate.</h4>
+                    <p>Verify your identity using a fingerprint on the key fob or a PIN on the PKI token.</p>
+                  </li>
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">3</span>
+                    <div class="phone" aria-hidden="true">
+                      <div class="phone__bar"><span>9:41</span><i></i></div>
+                      <div class="phone__head"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Generate and secure keys</div>
+                      <div class="phone__body"><span class="m-chip"><span class="m-chip__core"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h6M12 8v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></span><span class="m-list"><span class="m-row"><i style="--w:56%"></i><b class="ok"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span><span class="m-row"><i style="--w:44%"></i><b class="ok"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span></span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Generate and secure keys.</h4>
+                    <p>Create cryptographic keys and store them securely inside the device’s protected chip.</p>
+                  </li>
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">4</span>
+                    <div class="phone" aria-hidden="true">
+                      <div class="phone__bar"><span>9:41</span><i></i></div>
+                      <div class="phone__head"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Sign and protect</div>
+                      <div class="phone__body"><span class="m-doc"><i style="--w:86%"></i><i style="--w:70%"></i><i style="--w:92%"></i><i style="--w:60%"></i><span class="m-doc__sig"><svg viewBox="0 0 60 20"><path d="M2 14c6-10 10-10 12 0s6 4 10-4 6 8 12 2 8-6 14-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span><span class="m-sealed"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Signed</span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Sign and protect.</h4>
+                    <p>Digitally sign documents, authenticate applications, and encrypt sensitive data with secure cryptographic operations.</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="res-panel-enterprise-ai" aria-labelledby="res-tab-enterprise-ai" tabindex="0">
+            <div class="result__grid">
+              <div class="result__copy" data-tab-item>
+                <h3 class="h3-lg result__lead">Show us your complex workflows. We will make them smarter.</h3>
+                <p class="result__body">Some processes consume time and people because they depend on documents, rules, and repeated handoffs. Reading, checking, re-keying, filing, routing. We build custom LLM and AI automation around your data, your rules, and your systems, so your team spends more time on decisions.</p>
+              </div>
+              <ul class="spec-tiles" role="list" data-tab-item>
+                <li class="tile">Custom LLM and AI automation, built around your data</li>
+                <li class="tile">OCR, schema-driven extraction, and confidence scoring</li>
+                <li class="tile">Results checked against your domain rules</li>
+                <li class="tile">Every result links to the page and section behind it</li>
+                <li class="tile">A person accepts, rejects or corrects, and feedback improves accuracy</li>
+                <li class="tile">Connects with your existing applications</li>
+                <li class="tile">On-premise or private-cloud deployment</li>
+                <li class="tile">Approval routing and audit logs</li>
+              </ul>
+            </div>
+            <div class="hiw" id="how-it-works-enterprise-ai" tabindex="-1" data-hiw data-tab-item>
+              <h3 class="hiw__title">How it works</h3>
+              <div class="hiw__track">
+                <div class="hiw__rail" aria-hidden="true"><span class="hiw__fill"></span></div>
+                <ol class="hiw__steps" role="list">
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">1</span>
+                    <div class="pipe" aria-hidden="true">
+                      <div class="pipe__head"><i></i><i></i><i></i><span>Understand</span></div>
+                      <div class="pipe__body"><span class="m-flow"><b></b><i></i><b></b><i></i><b class="hl"></b></span><span class="m-mag"></span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Understand.</h4>
+                    <p>We begin by analyzing your business problems, data, and workflow.</p>
+                  </li>
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">2</span>
+                    <div class="pipe" aria-hidden="true">
+                      <div class="pipe__head"><i></i><i></i><i></i><span>Build</span></div>
+                      <div class="pipe__body"><span class="m-model"><span>LLM</span></span><span class="m-list"><span class="m-row"><i style="--w:66%"></i></span><span class="m-row"><i style="--w:48%"></i></span></span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Build.</h4>
+                    <p>Our team develops a custom LLM or AI solution to meet your requirements.</p>
+                  </li>
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">3</span>
+                    <div class="pipe" aria-hidden="true">
+                      <div class="pipe__head"><i></i><i></i><i></i><span>Integrate</span></div>
+                      <div class="pipe__body"><span class="m-hub"><b></b><b></b><b></b><span class="m-hub__core"></span></span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Integrate.</h4>
+                    <p>The solution connects with your current applications, documents, and processes.</p>
+                  </li>
+                  <li class="hiw__step" data-hiw-step>
+                    <span class="hiw__num" aria-hidden="true">4</span>
+                    <div class="pipe" aria-hidden="true">
+                      <div class="pipe__head"><i></i><i></i><i></i><span>Automate</span></div>
+                      <div class="pipe__body"><span class="m-list"><span class="m-row"><i style="--w:62%"></i><b class="ok"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span><span class="m-row"><i style="--w:50%"></i><b class="ok"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span><span class="m-row"><i style="--w:70%"></i><b class="ok"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span><span class="m-row"><i style="--w:44%"></i><b class="person"></b></span></span></div>
+                    </div>
+                    <h4 class="hiw__step-title">Automate.</h4>
+                    <p>AI handles routine tasks, while people stay in the loop where needed.</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-band" data-reveal-item>
+          <h2 class="cta-band__title">Cameras, access, or workflows costing you more than they should? Talk to the engineers who can fix it.</h2>
+          <button class="btn btn--light" type="button" data-book data-source="result-cta"><span class="btn__label">Talk to our engineers <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      </div>
+    </section>
+    <!-- PHASE3:END -->
   </main>
 
   <!-- ============================== FOOTER (§4.13) ============================== -->

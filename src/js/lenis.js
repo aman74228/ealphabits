@@ -21,10 +21,14 @@ export function scrollToTarget(target, { offset, immediate = false, onComplete }
   if (!el) return;
   const headerH = document.querySelector('[data-header]')?.offsetHeight ?? 0;
   const off = offset ?? -(headerH + 16);
+  // Scroll to an explicit number so neither Lenis nor CSS scroll-margin/padding adds a second offset.
+  // offsetTop chain = layout position, ignoring in-flight reveal transforms.
+  let top = 0;
+  for (let n = el; n; n = n.offsetParent) top += n.offsetTop;
+  const y = Math.max(0, top + off);
   if (lenis) {
-    lenis.scrollTo(el, { offset: off, immediate, duration: 1.2, onComplete });
+    lenis.scrollTo(y, { immediate, duration: 1.2, onComplete });
   } else {
-    const y = el.getBoundingClientRect().top + window.scrollY + off;
     window.scrollTo({ top: y, behavior: immediate || prefersReducedMotion() ? 'auto' : 'smooth' });
     onComplete?.();
   }

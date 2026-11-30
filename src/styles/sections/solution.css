@@ -1,0 +1,51 @@
+/* 4.5 The solution — H3, visual, 3 step cards, "See how it works" */
+.sol-visual { margin-bottom: 28px; }
+.step-cards { display: grid; gap: 16px; }
+@media (min-width: 768px) { .step-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sol-cta { margin-top: 28px; }
+
+/* Camera: before / after frames */
+.sol-cam { display: grid; gap: 16px; }
+@media (min-width: 768px) { .sol-cam { grid-template-columns: 1fr 1fr; } }
+.cam-frame {
+  position: relative; margin: 0; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
+  background: #151515; container-type: inline-size;
+}
+.cam-frame__img, .cam-frame__img img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cam-frame__img img { object-fit: cover; filter: grayscale(.35) contrast(1.05) brightness(.82); }
+.cam-frame--after .cam-frame__img img { filter: none; }
+.cam-frame__hud {
+  position: absolute; left: 4cqi; top: 4cqi; display: inline-flex; align-items: center; gap: 6px;
+  font: 600 clamp(10px, 2.4cqi, 12px)/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+.cam-frame__hud i { width: 7px; height: 7px; border-radius: 50%; background: #E5484D; }
+.cam-frame__tag {
+  position: absolute; right: 4cqi; top: 4cqi; padding: .35em .7em; border-radius: 6px;
+  background: rgba(19,19,19,.75); color: #fff; font-size: clamp(10px, 2.4cqi, 12px); font-weight: 700; letter-spacing: .04em;
+}
+.cam-frame__tag--on { background: var(--orange); }
+.cam-frame__box .ov-box__label { font-size: clamp(9px, 2.4cqi, 12px); }
+
+/* IoT: fob + token → laptop */
+.sol-iot { border-radius: 14px; background: var(--bg-white); padding: 16px; }
+.sol-iot svg { width: 100%; max-height: 360px; height: auto; display: block; margin-inline: auto; }
+.sol-iot__link { stroke: var(--orange); stroke-width: 2.5; stroke-linecap: round; }
+.sol-iot__link--ble { stroke-dasharray: 6 8; animation: dash-flow 1.2s linear infinite; }
+.sol-iot__link:not(.sol-iot__link--ble) { stroke-dasharray: 10 6; animation: dash-flow 1.6s linear infinite; }
+@keyframes dash-flow { to { stroke-dashoffset: -28; } }
+.sol-iot__label rect { stroke: var(--border); }
+.sol-iot__label text { font: 700 12px var(--font-body); fill: var(--ink); letter-spacing: .06em; }
+
+/* Enterprise: document → fields → reviewer */
+.sol-ent { display: grid; gap: 12px; align-items: center; padding: 20px; border-radius: 14px; background: var(--bg-white); font-size: 13px; }
+@media (min-width: 768px) { .sol-ent { grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; padding: 28px; } }
+.sol-ent__card { display: flex; flex-direction: column; gap: 10px; min-height: 100%; padding: 16px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--bg-soft); }
+.sol-ent__label { font-weight: 700; color: var(--ink); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.sol-ent__field { display: grid; gap: 4px; padding: 8px 10px; border-radius: 8px; background: #fff; }
+.sol-ent__field i, .sol-ent__field b { display: block; height: 5px; width: var(--w); border-radius: 99px; background: #D9D5D0; }
+.sol-ent__field b { height: 8px; background: #2B2B2B; }
+.sol-ent__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.sol-ent__arrow { display: grid; place-items: center; color: var(--orange); }
+.sol-ent__arrow svg { width: 22px; height: 22px; }
+@media (max-width: 767px) { .sol-ent__arrow svg { transform: rotate(90deg); } }

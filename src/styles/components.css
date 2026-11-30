@@ -125,3 +125,141 @@
    Once JS runs, inactive panels get the [hidden] attribute. */
 .tabs:not(.is-ready) .tabs__panel + .tabs__panel { margin-top: 56px; }
 .tabs__panel[hidden] { display: none; }
+
+/* Mobile (<768): tabs become a horizontally scrollable pill row — no wrapping,
+   equal heights, active tab scrolled into view by tabs.js. */
+@media (max-width: 767px) {
+  .tabs__list {
+    display: flex; gap: 4px; max-width: 100%;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    border-radius: 999px;
+  }
+  .tabs__list::-webkit-scrollbar { display: none; }
+  .tabs__tab { flex: none; white-space: nowrap; padding: 8px 18px; border-radius: 999px; scroll-snap-align: start; height: 44px; }
+  .tabs__indicator { width: auto; border-radius: 999px; }
+}
+
+/* Section heads ------------------------------------------------------- */
+.section-title { max-width: 24ch; }
+.split-head { display: grid; gap: 20px; margin-bottom: 48px; }
+.split-head__body { max-width: 62ch; font-size: 1.0625rem; line-height: 1.7; }
+@media (min-width: 992px) {
+  .split-head { grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; margin-bottom: 64px; }
+  .split-head__body { padding-top: 12px; }
+}
+.section-title + .tabs { margin-top: 40px; }
+@media (min-width: 992px) { .section-title + .tabs { margin-top: 56px; } }
+.panel-lead { max-width: 30ch; margin-bottom: 36px; }
+
+/* CTA band (end of 4.3 and 4.7) */
+.cta-band {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; gap: 24px; justify-items: start;
+  margin-top: 64px; padding: 36px 24px; border-radius: var(--radius-card);
+  background: var(--ink); color: var(--on-dark);
+}
+.cta-band::before {
+  content: ''; position: absolute; z-index: -1; right: -10%; top: -60%; width: 60%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 98, 42, .35), rgba(232, 98, 42, 0) 70%);
+}
+.cta-band__title { color: var(--on-dark); font-size: var(--fs-h3-lg); line-height: var(--lh-h3-lg); max-width: 32ch; }
+@media (min-width: 992px) {
+  .cta-band { grid-template-columns: 1fr auto; align-items: center; gap: 48px; padding: 48px 56px; margin-top: 88px; }
+}
+
+/* Spec / feature tiles */
+.tile { padding: 16px 18px; border-radius: 12px; background: var(--bg-soft); color: var(--ink); font-weight: 600; font-size: .9375rem; line-height: 1.45; }
+.section--cream .tile { background: var(--bg-white); }
+.tile__num { color: var(--orange); font-variant-numeric: tabular-nums; }
+
+/* Step card (white, orange top rule) */
+.step-card { background: var(--bg-white); border-radius: 0 0 14px 14px; padding: 24px 22px 26px; }
+.step-card::before { height: 3px; }
+.step-card__title { font-family: var(--font-display); font-size: var(--fs-h3-sm); font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+
+/* Coded image overlays (cards, solution frames) ----------------------- */
+.card__media { container-type: inline-size; }
+.ov-img, .ov-img img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ov-img img { object-fit: cover; }
+.ov-img--dim img { filter: brightness(.55) blur(2px); transform: scale(1.06); }
+.ov-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ov-box {
+  position: absolute; border: 2px solid var(--orange); border-radius: 3px;
+  background: rgba(232, 98, 42, .08); box-shadow: 0 0 0 1px rgba(255,255,255,.25) inset;
+}
+.ov-box::before, .ov-box::after { content: ''; position: absolute; width: 10px; height: 10px; border: 3px solid var(--orange); }
+.ov-box::before { left: -5px; top: -5px; border-right: 0; border-bottom: 0; }
+.ov-box::after { right: -5px; bottom: -5px; border-left: 0; border-top: 0; }
+.ov-box__label, .ov-tag {
+  position: absolute; left: -2px; bottom: calc(100% + 4px);
+  padding: .4em .6em; border-radius: 3px; background: var(--orange); color: #fff;
+  font: 700 clamp(9px, 3.4cqi, 12px)/1 var(--font-body); letter-spacing: .06em; white-space: nowrap;
+}
+.ov-tag { bottom: auto; transform: translateY(-100%); }
+.ov-box--r .ov-box__label { left: auto; right: -2px; }
+.ov-chip {
+  position: absolute; display: inline-flex; align-items: center; gap: 6px;
+  padding: .5em .8em .5em .5em; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--ink);
+  font-size: clamp(10px, 3.6cqi, 13px); font-weight: 600; white-space: nowrap;
+  box-shadow: 0 8px 20px -10px rgba(19,19,19,.4);
+}
+.ov-chip__icon { display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--orange); color: #fff; flex: none; }
+.ov-chip--bl { left: 5cqi; bottom: 5cqi; }
+.ov-chip--tl { left: 5cqi; top: 5cqi; }
+.ov-chip--br { right: 5cqi; bottom: 5cqi; }
+.ov-chip--inline { position: static; }
+.ov-stack { position: absolute; left: 5cqi; bottom: 5cqi; display: grid; gap: 6px; justify-items: start; }
+.ov-fence { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ov-fence path { fill: none; stroke: var(--orange); stroke-width: .6; stroke-dasharray: 2 1.4; vector-effect: non-scaling-stroke; stroke-width: 2.5; }
+.ov-ring {
+  position: absolute; width: 9cqi; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--orange);
+  transform: translate(-50%, -50%); box-shadow: 0 0 0 6px rgba(232, 98, 42, .18);
+}
+.ov-keybadge {
+  position: absolute; left: 5cqi; bottom: 5cqi; display: inline-flex; align-items: center; gap: 8px;
+  padding: .45em .8em .45em .45em; border-radius: 10px; background: var(--ink); color: #fff;
+  font-size: clamp(10px, 3.6cqi, 13px); font-weight: 600;
+}
+.ov-keybadge span { padding: .25em .5em; border-radius: 6px; background: var(--orange); font-weight: 700; letter-spacing: .06em; font-size: .85em; }
+.ov-readout {
+  position: absolute; right: 4cqi; top: 4cqi; display: grid; gap: 2px;
+  padding: .6em .8em; border-radius: 10px; background: rgba(19,19,19,.86); color: #fff;
+  font-size: clamp(9px, 3.2cqi, 12px);
+}
+.ov-readout b { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--orange); letter-spacing: .04em; }
+.ov-box--tight .ov-box__label { font-size: clamp(8px, 3cqi, 11px); }
+.ov-pin {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  display: grid; justify-items: center; gap: 8px; width: 46cqi; padding: 5cqi 4cqi; border-radius: 14px;
+  background: rgba(255,255,255,.96); box-shadow: 0 14px 30px -14px rgba(0,0,0,.5);
+  font-size: clamp(10px, 3.6cqi, 13px);
+}
+.ov-pin__title { font-weight: 700; color: var(--ink); }
+.ov-pin__dots { display: flex; gap: 6px; }
+.ov-pin__dots i { width: .7em; height: .7em; border-radius: 50%; border: 1.5px solid var(--ink); }
+.ov-pin__dots i.on { background: var(--ink); }
+.ov-pin__pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%; }
+.ov-pin__pad i { height: 1.3em; border-radius: 5px; background: #E4E1DD; }
+.ov-code, .ov-fields, .ov-clause {
+  position: absolute; display: grid; gap: 6px; padding: .8em .9em; border-radius: 12px;
+  background: rgba(255,255,255,.96); box-shadow: 0 14px 30px -14px rgba(19,19,19,.45);
+  font-size: clamp(10px, 3.5cqi, 13px); color: var(--ink);
+}
+.ov-code { left: 5cqi; bottom: 5cqi; }
+.ov-code__tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; color: var(--orange); }
+.ov-code__src { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.ov-fields { right: 5cqi; top: 50%; transform: translateY(-50%); width: 46cqi; }
+.ov-fields__row { display: grid; gap: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border-soft); }
+.ov-fields__row i, .ov-fields__row b { display: block; height: .45em; width: var(--w); border-radius: 99px; background: #D9D5D0; }
+.ov-fields__row b { height: .65em; background: #2B2B2B; }
+.ov-fields__ok { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--orange); }
+.ov-clause { left: 5cqi; right: 5cqi; bottom: 5cqi; grid-template-columns: 1fr auto; align-items: center; }
+.ov-clause__hl { display: grid; gap: 5px; padding: .5em .6em; border-left: 3px solid var(--orange); background: rgba(232,98,42,.14); border-radius: 4px; }
+.ov-clause__hl i { display: block; height: .45em; width: var(--w); border-radius: 99px; background: rgba(19,19,19,.35); }
+.ov-clause__meta { display: grid; gap: 2px; text-align: right; }
+.ov-clause__meta span { color: var(--text-muted); font-weight: 600; }
+
+/* Rules use a custom property so GSAP can draw them (default: drawn) */
+.rule-top::before { transform: scaleX(var(--rule, 1)); }
+.split-line { padding-bottom: 0.06em; margin-bottom: -0.06em; } /* room for descenders inside the mask */

@@ -1,0 +1,6 @@
+/* 4.4 The problem — H3 + three columns with an orange top rule */
+.prob-points { display: grid; gap: 28px; }
+@media (min-width: 768px) { .prob-points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+.prob-point { padding-top: 22px; padding-right: 8px; }
+.prob-point p { font-size: 1rem; line-height: 1.65; }
+.prob-point strong { display: block; margin-bottom: 6px; color: var(--ink); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3-sm); line-height: 1.3; }

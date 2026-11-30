@@ -1,0 +1,18 @@
+/* 4.3 What does E-Alphabits do? */
+.wwd .tabs__panels { margin-top: 36px; }
+.wwd-cards { display: grid; gap: 20px; }
+@media (min-width: 768px) { .wwd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .wwd-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.wwd-card { display: flex; flex-direction: column; transition: transform 400ms var(--ease-out), box-shadow 400ms var(--ease-out); }
+@media (hover: hover) { .wwd-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(19,19,19,.35); } }
+.wwd-card .card__body p { font-size: .9375rem; }
+/* Mobile: horizontal swipe row with scroll-snap */
+@media (max-width: 767px) {
+  .wwd-cards {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 12px;
+    scroll-padding-inline: var(--gutter); scrollbar-width: none;
+  }
+  .wwd-cards::-webkit-scrollbar { display: none; }
+  .wwd-card { flex: 0 0 82%; scroll-snap-align: start; }
+}

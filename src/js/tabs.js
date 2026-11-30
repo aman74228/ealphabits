@@ -39,6 +39,15 @@ export function initTabs(root) {
   placeIndicator(false);
   new ResizeObserver(() => placeIndicator(false)).observe(list);
 
+  // Mobile pill row: keep the active tab scrolled into view (horizontal only — never moves the page).
+  const revealTab = (animate) => {
+    if (list.scrollWidth <= list.clientWidth + 1) return;
+    const tab = tabs[current];
+    const left = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+    list.scrollTo({ left: Math.max(0, left), behavior: animate && !prefersReducedMotion() ? 'smooth' : 'auto' });
+  };
+  revealTab(false);
+
   const items = (panel) => {
     const marked = panel.querySelectorAll('[data-tab-item]');
     return marked.length ? [...marked] : [...panel.children];
@@ -60,6 +69,7 @@ export function initTabs(root) {
       t.tabIndex = on ? 0 : -1;
     });
     placeIndicator(animate);
+    revealTab(animate);
 
     const outPanel = panels[prev];
     const inPanel = panels[next];
@@ -70,8 +80,10 @@ export function initTabs(root) {
       root.dispatchEvent(new CustomEvent('tabs:change', { bubbles: true, detail: { key: tabs[next].dataset.tabKey, index: next, panel: inPanel } }));
     };
 
+    const announce = () => root.dispatchEvent(new CustomEvent('tabs:show', { bubbles: true, detail: { key: tabs[next].dataset.tabKey, panel: inPanel } }));
     if (!animate || prefersReducedMotion()) {
       outPanel.hidden = true; inPanel.hidden = false;
+      announce();
       done();
       return;
     }
@@ -84,6 +96,7 @@ export function initTabs(root) {
         outPanel.hidden = true;
         gsap.set(items(outPanel), { clearProps: 'all' });
         inPanel.hidden = false;
+        announce();
         const endH = inPanel.offsetHeight;
         gsap.fromTo(panelsWrap, { height: startH, overflow: 'hidden' }, { height: endH, duration: 0.45, ease: 'power3.inOut' });
         tl.add(gsap.fromTo(items(inPanel), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.06, clearProps: 'opacity,visibility,transform' }), tl.time());

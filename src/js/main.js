@@ -13,6 +13,8 @@ import { initVideoModal } from './modal-video.js';
 import { initMagnetic } from './animations/magnetic.js';
 import { initHero } from './hero-rotator.js';
 import { initLogoMarquee } from './animations/logo-marquee.js';
+import { initSections } from './animations/sections.js';
+import { initHowItWorksLinks } from './how-it-works.js';
 import { CONFIG, whatsappHref } from './config.js';
 
 function applyConfig() {
@@ -54,6 +56,8 @@ function init() {
   initHero();
   initLogoMarquee();
   initAllTabs();
+  initSections();
+  initHowItWorksLinks();
   initBookingModal();
   initVideoModal();
   initNewsletter();
