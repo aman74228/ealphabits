@@ -182,8 +182,7 @@
               <button class="hero__dot" type="button" data-index="2" aria-controls="hero-slide-3" aria-label="Show slide 3: documentation"><span class="hero__dot-fill"></span></button>
               <button class="hero__dot" type="button" data-index="3" aria-controls="hero-slide-4" aria-label="Show slide 4: workflows"><span class="hero__dot-fill"></span></button>
             </div>
-            <button class="hero__pause" type="button" aria-pressed="false" data-hero-pause>
-              <span class="visually-hidden" data-pause-label>Pause rotation</span>
+            <button class="hero__pause" type="button" aria-label="Pause rotation" data-hero-pause>
               <svg class="hero__pause-icon hero__pause-icon--pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <svg class="hero__pause-icon hero__pause-icon--play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>
             </button>
@@ -194,7 +193,7 @@
           <div class="hero__rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div class="hero__frame">
 
-            <!-- Visual 1: detections — coded camera feed. TODO: replace with real screenshot (rig footage). -->
+            <!-- Visual 1: detections — coded camera feed. TODO(client): supply a real EVIRA deployment still (rig floor) to replace this SVG. -->
             <div class="hero__visual hv-rig is-active" data-index="0" data-visual="rig" role="img" aria-label="Drilling-rig camera frame with an orange detection box labelled NO SAFETY GLOVES">
               <svg class="hv-rig__scene" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                 <defs>
@@ -203,8 +202,10 @@
                   <linearGradient id="rigPipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a544e"/><stop offset=".35" stop-color="#a59d95"/><stop offset=".6" stop-color="#7d756e"/><stop offset="1" stop-color="#4a4540"/></linearGradient>
                   <linearGradient id="rigSuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4d61"/><stop offset="1" stop-color="#2a3847"/></linearGradient>
                   <radialGradient id="rigVig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+                  <filter id="rigMute" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.62"/><feComponentTransfer><feFuncR type="linear" slope=".92" intercept=".05"/><feFuncG type="linear" slope=".92" intercept=".05"/><feFuncB type="linear" slope=".92" intercept=".05"/></feComponentTransfer></filter>
                   <pattern id="rigScan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".07"/></pattern>
                 </defs>
+                <g filter="url(#rigMute)">
                 <rect width="640" height="480" fill="url(#rigSky)"/>
                 <!-- background plant -->
                 <g fill="#bdb3a9">
@@ -244,7 +245,8 @@
                   <path d="M383 220a23 23 0 0 1 46 0z" fill="#f4f1ec"/><rect x="378" y="216" width="56" height="7" rx="3.5" fill="#e6e1da"/>
                   <path d="M404 197v20" stroke="#d8d2ca" stroke-width="3"/>
                 </g>
-                <!-- detection box (drawn in by GSAP) -->
+                </g>
+                <!-- detection box (drawn in by GSAP) — stays full colour -->
                 <g class="hv-rig__det">
                   <rect class="hv-rig__box" x="308" y="272" width="54" height="80" rx="3" fill="rgba(232,98,42,.10)" stroke="#e8622a" stroke-width="2.5"/>
                   <path class="hv-rig__corners" d="M304 282v-14h14M366 282v-14h-14M304 342v14h14M366 342v14h-14" stroke="#e8622a" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -358,7 +360,8 @@
             <li class="logos__item"><img src="images/clients/zylitix.webp" alt="Zylitix" width="320" height="49" loading="lazy" decoding="async" /></li>
             <li class="logos__item"><img src="images/clients/ucs.webp" alt="Unique Computer Systems LLC" width="320" height="86" loading="lazy" decoding="async" /></li>
             <li class="logos__item logos__item--square"><img src="images/clients/sundaramtech.webp" alt="Sundaram Technologies" width="320" height="342" loading="lazy" decoding="async" /></li>
-            <li class="logos__item logos__item--square"><img src="images/clients/flo-mobility.webp" alt="Flo Mobility" width="320" height="320" loading="lazy" decoding="async" /></li>
+            <!-- TODO(client): request a clean Flo Mobility logo (current PNG has a baked-in checkerboard). Hidden until supplied:
+            <li class="logos__item logos__item--square"><img src="images/clients/flo-mobility.webp" alt="Flo Mobility" width="320" height="320" loading="lazy" decoding="async" /></li> -->
             <li class="logos__item"><img src="images/clients/graciasit.webp" alt="Gracias IT" width="320" height="79" loading="lazy" decoding="async" /></li>
             <li class="logos__item"><img src="images/clients/guhilot.webp" alt="Guhilot" width="300" height="100" loading="lazy" decoding="async" /></li>
             <li class="logos__item"><img src="images/clients/heliumlearn.webp" alt="HeliumLearn" width="221" height="96" loading="lazy" decoding="async" /></li>
@@ -463,9 +466,9 @@
         <h2 id="booking-title" class="booking__title">Book a free consultation</h2>
         <div class="booking__steps">
           <ol class="booking__progress" role="list" aria-label="Booking steps">
-            <li data-progress="1" aria-current="step"><span class="booking__num">1</span><span class="booking__label">Your details</span></li>
-            <li data-progress="2"><span class="booking__num">2</span><span class="booking__label">Pick a time</span></li>
-            <li data-progress="3"><span class="booking__num">3</span><span class="booking__label">Confirmed</span></li>
+            <li data-progress="1" aria-current="step"><span class="booking__num"><span class="booking__digit">1</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="booking__label">Your details</span></li>
+            <li data-progress="2"><span class="booking__num"><span class="booking__digit">2</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="booking__label">Pick a time</span></li>
+            <li data-progress="3"><span class="booking__num"><span class="booking__digit">3</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="booking__label">Confirmed</span></li>
           </ol>
           <div class="booking__bar" aria-hidden="true"><span data-progress-bar></span></div>
         </div>

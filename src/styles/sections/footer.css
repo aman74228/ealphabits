@@ -54,6 +54,6 @@ body.is-menu-open .wa-float, body.is-modal-open .wa-float { opacity: 0; visibili
 .wa-float { transition: transform var(--dur-ui) var(--ease-out), opacity 200ms, visibility 0s; }
 .wa-float::after {
   content: ''; position: absolute; inset: 0; border-radius: 50%;
-  border: 2px solid var(--whatsapp); opacity: 0; animation: wa-ping 3.2s var(--ease-out) 2s infinite;
+  border: 2px solid var(--whatsapp); opacity: 0; animation: wa-ping 1.6s var(--ease-out) 1.5s 1; /* plays once on load */
 }
-@keyframes wa-ping { 0% { transform: scale(1); opacity: .5; } 60%, 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes wa-ping { 0% { transform: scale(1); opacity: .45; } 100% { transform: scale(1.35); opacity: 0; } }

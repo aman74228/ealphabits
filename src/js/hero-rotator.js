@@ -22,7 +22,6 @@ export function initHero() {
   const visuals = [...root.querySelectorAll('.hero__visual')];
   const dots = [...root.querySelectorAll('.hero__dot')];
   const pauseBtn = root.querySelector('[data-hero-pause]');
-  const pauseLabel = root.querySelector('[data-pause-label]');
   const tail = root.querySelector('.hero__fixed--end');
   const count = slides.length;
 
@@ -134,8 +133,9 @@ export function initHero() {
   });
   function setUserPaused(v) {
     state.user = v;
-    pauseBtn.setAttribute('aria-pressed', String(v));
-    pauseLabel.textContent = v ? 'Play rotation' : 'Pause rotation';
+    // Icon + label reflect the user's choice (hover/focus pauses are transient and don't flip it).
+    pauseBtn.classList.toggle('is-paused', v);
+    pauseBtn.setAttribute('aria-label', v ? 'Play rotation' : 'Pause rotation');
     syncPlayState();
   }
   pauseBtn.addEventListener('click', () => setUserPaused(!state.user));

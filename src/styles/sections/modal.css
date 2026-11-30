@@ -40,6 +40,9 @@
   transition: background-color var(--dur-ui), color var(--dur-ui), border-color var(--dur-ui);
 }
 .booking__progress li[aria-current="step"] { color: var(--ink); font-weight: 600; }
+.booking__num svg { display: none; }
+.booking__progress li.is-done .booking__num svg { display: block; }
+.booking__progress li.is-done .booking__digit { display: none; }
 .booking__progress li[aria-current="step"] .booking__num,
 .booking__progress li.is-done .booking__num { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
 .booking__bar { height: 2px; margin-top: 12px; background: var(--border-soft); border-radius: 2px; overflow: hidden; }
@@ -58,7 +61,7 @@
 /* Focus ring inside modals: ink, not orange. Red is reserved for validation errors. */
 .modal :focus-visible { outline-color: var(--ink); }
 
-.booking__viewport { overflow: hidden; margin: -4px; padding: 4px; }
+.booking__viewport { overflow: clip; margin: -4px; padding: 4px; } /* clip (not hidden) keeps position: sticky working */
 .booking__track { display: flex; align-items: flex-start; will-change: transform; }
 .booking__step { flex: 0 0 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
 .booking__track > .booking__step:not(.is-active) { display: none; }
@@ -155,4 +158,13 @@
   .booking .booking__track { flex: 1; }
   .slots__list { max-height: 260px; }
   .booking__title { font-size: 1.375rem; line-height: 1.3; }
+  /* Sticky action footer inside the sheet: Back / Confirm always visible */
+  .booking__actions {
+    position: sticky; bottom: 0; z-index: 3;
+    margin: 16px calc(var(--gutter) * -1) calc(max(24px, env(safe-area-inset-bottom)) * -1);
+    padding: 12px var(--gutter) max(12px, env(safe-area-inset-bottom));
+    background: var(--bg-white); border-top: 1px solid var(--border-soft);
+    box-shadow: 0 -12px 24px -18px rgba(19,19,19,.25);
+  }
+  .booking__step[data-step="2"] { padding-bottom: 0; }
 }

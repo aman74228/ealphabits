@@ -17,7 +17,9 @@
    width animates so the trailing words glide. Font size is capped so line 2 fits
    with the longest word ("documentation"); --hero-fit is set by JS. */
 .hero__title {
-  --hero-fs: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  /* Mobile: sized so "across every operation." (10.07em wide) fits one line → 3 lines total.
+     (100vw − 2×20px gutter) / 10.4em ≈ 32px @375, 31px @360. */
+  --hero-fs: clamp(1.625rem, calc((100vw - 40px) / 10.4), 2.5rem);
   font-size: var(--hero-fs);
   line-height: var(--lh-h1);
   font-weight: 500;
@@ -25,6 +27,7 @@
   text-wrap: initial;
 }
 .hero__fixed--start, .hero__fixed--end { display: block; }
+.hero__fixed--end { white-space: nowrap; }
 .hero__line { display: block; }
 .hero__slot {
   position: relative;
@@ -48,7 +51,7 @@
 .hero__slot.is-animating .hero__word.is-leaving { visibility: visible; }
 
 @media (min-width: 768px) {
-  .hero__title { font-size: min(var(--hero-fs), var(--hero-fit, 100vw)); }
+  .hero__title { --hero-fs: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); font-size: min(var(--hero-fs), var(--hero-fit, 100vw)); }
   .hero__line { white-space: nowrap; }
   .hero__slot { display: inline-grid; vertical-align: top; }
   .hero__fixed--end { display: inline; }
@@ -57,9 +60,8 @@
 /* --- Copy (sub-line + CTA) — slides stacked in one grid cell: no layout shift */
 .hero__body { display: grid; gap: 28px; align-content: start; }
 @media (min-width: 992px) {
-  /* Sub-line + CTA sit right under the headline; dots align with the visual's bottom edge */
-  .hero__body { align-self: stretch; grid-template-rows: auto 1fr; align-content: stretch; padding-top: 4px; }
-  .hero__controls { align-self: end; }
+  /* Dots ~40px under the CTA; the visual is vertically centred against this column. */
+  .hero__body { gap: 40px; align-self: center; }
 }
 .hero__copy { display: grid; }
 .hero__slide { grid-area: 1 / 1; display: grid; gap: 24px; align-content: start; justify-items: start; }
@@ -78,12 +80,12 @@
 }
 .hero__dot::before {
   content: ''; width: 100%; max-width: 8px; height: 8px; border-radius: 99px;
-  background: rgba(19, 19, 19, .22);
+  background: var(--text-light);
   transition: max-width 400ms var(--ease-out), background-color var(--dur-ui);
 }
-.hero__dot:hover::before { background: rgba(19, 19, 19, .45); }
+.hero__dot:hover::before { background: var(--text-muted); }
 .hero__dot[aria-current="true"] { width: 52px; }
-.hero__dot[aria-current="true"]::before { max-width: 44px; background: rgba(19, 19, 19, .14); }
+.hero__dot[aria-current="true"]::before { max-width: 44px; background: var(--text-light); }
 .hero__dot-fill {
   position: absolute; left: 4px; top: 50%; width: 44px; height: 8px; margin-top: -4px;
   border-radius: 99px; background: var(--ink);
@@ -93,13 +95,14 @@
 .hero.is-static .hero__dot[aria-current="true"] .hero__dot-fill { transform: scaleX(1); }
 .hero__pause {
   display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-  border: 1px solid var(--border); border-radius: 50%; background: transparent; color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 50%; background: transparent; color: var(--ink);
   transition: background-color var(--dur-ui), border-color var(--dur-ui);
 }
-.hero__pause:hover { border-color: var(--ink); }
+.hero__pause:hover { background: var(--ink); color: var(--on-dark); }
+/* Icon shows the action state: ❚❚ while rotating, ▶ while paused by the user */
 .hero__pause-icon--play { display: none; }
-.hero__pause[aria-pressed="true"] .hero__pause-icon--play { display: block; }
-.hero__pause[aria-pressed="true"] .hero__pause-icon--pause { display: none; }
+.hero__pause.is-paused .hero__pause-icon--play { display: block; }
+.hero__pause.is-paused .hero__pause-icon--pause { display: none; }
 .hero.is-static .hero__pause { display: none; } /* reduced motion: nothing to pause */
 
 /* --- Stage: soft orange radial rings (as live site) + framed visual -------- */
@@ -202,6 +205,7 @@
 }
 
 /* --- Visual 3: document with highlighted lines --------------------------- */
+.hv-doc .hv-bg img { filter: blur(10px) saturate(.9); transform: scale(1.12); }
 .hv-doc .hv-bg::after, .hv-flow .hv-bg::after { content: ''; position: absolute; inset: 0; background: rgba(239, 237, 235, .62); }
 .hv-doc__page {
   position: absolute; left: 50%; top: 50%; width: 54%; aspect-ratio: 0.78;
