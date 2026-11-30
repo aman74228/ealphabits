@@ -15,3 +15,7 @@
 .final-cta__line { max-width: 56ch; font-size: 1.125rem; line-height: 1.65; color: rgba(255,255,255,.82); }
 .final-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
 .btn__play { flex: none; }
+@media (max-width: 479px) {
+  .final-cta__actions { flex-direction: column; justify-self: stretch; width: 100%; }
+  .final-cta__actions .btn { width: 100%; }
+}
