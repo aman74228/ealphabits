@@ -17,3 +17,5 @@
 @import './sections/insights.css';
 @import './sections/faq.css';
 @import './sections/contact.css';
+@import './sections/shared-components.css';
+@import './pages/enterprise-ai.css';

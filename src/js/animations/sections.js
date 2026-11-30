@@ -7,11 +7,8 @@ import { initBeforeAfter } from '../before-after.js';
 gsap.registerPlugin(SplitText);
 
 const ONCE = { start: 'top 80%', once: true };
-// One reveal rhythm for the whole page (§6): same ease, distance, duration and stagger.
-const EASE = 'power3.out';
-// opacity (not autoAlpha/visibility): content waiting to reveal must stay keyboard-focusable.
-const RISE = { y: 28, opacity: 0, duration: 0.7, stagger: 0.1, ease: EASE, clearProps: 'transform,opacity,visibility' };
-const DRAW = { duration: 0.8, stagger: 0.1, ease: 'power2.inOut' };
+// One reveal rhythm for every page: shared presets (SPEC_SHARED §2).
+import { EASE, REVEAL as RISE, DRAW } from '../motion/presets.js';
 
 // Triggers created while a parent still carries its reveal offset start 28px late;
 // re-measure once reveals settle (debounced so it never runs mid-scroll more than once).

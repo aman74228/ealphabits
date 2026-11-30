@@ -11,6 +11,8 @@ import { initHero } from './hero-rotator.js';
 import { initLogoMarquee } from './animations/logo-marquee.js';
 import { initHowItWorksLinks } from './how-it-works.js';
 import { initFaq } from './faq.js';
+import { initStepExplorers } from './components/step-explorer.js';
+import { initProcessRows } from './components/process.js';
 import { CONFIG, whatsappHref } from './config.js';
 
 function applyConfig() {
@@ -65,7 +67,10 @@ function init() {
   // Deferred: everything below the fold. Inactive panels / closed answers are already
   // hidden by CSS, so these inits cause no layout shift.
   chain(
+    // Step explorers wrap tabs.js, so they initialise their own tablists first.
+    initStepExplorers,
     initAllTabs,
+    initProcessRows,
     initFaq,
     initLogoMarquee,
     // Section motion (incl. SplitText) ships as a separate chunk, loaded only here.

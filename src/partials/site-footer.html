@@ -1,0 +1,72 @@
+<!-- Shared footer (all pages) -->
+  <!-- ============================== FOOTER (§4.13) ============================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__newsletter">
+        <div class="footer__nl-copy">
+          <h2 class="footer__nl-title">Engineering Essays in Your Inbox.</h2>
+          <p class="footer__nl-line">Production stories from camera AI, IoT, and AI automation—real-world implementations, lessons learned, challenges, and results from the field.</p>
+        </div>
+        <form class="footer__nl-form" data-newsletter novalidate>
+          <div class="footer__nl-row">
+            <label class="visually-hidden" for="nl-email">Email address</label>
+            <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required aria-describedby="nl-note" />
+            <button class="btn btn--light" type="submit"><span class="btn__label">Subscribe</span></button>
+          </div>
+          <p class="footer__nl-note" id="nl-note">Join our newsletter for updates.</p>
+          <p class="footer__nl-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="footer__main">
+        <div class="footer__about">
+          <a href="./" aria-label="E-Alphabits home">
+            <img src="images/logo-ealphabits.webp" alt="E-Alphabits" width="200" height="25" loading="lazy" />
+          </a>
+          <p>Crafted in Ahmedabad. Trusted in production. We engineer real-time computer vision, edge IoT systems and custom LLM agents — the kind that stay shipped, not shelved. Since 2022.</p>
+        </div>
+
+        <nav class="footer__cols" aria-label="Footer">
+          <!-- TODO(client): real URLs for all footer links. -->
+          <div>
+            <h3 class="footer__col-title">Product</h3>
+            <ul role="list">
+              <li><a href="#">Camera AI</a></li>
+              <li><a href="#">IoT Engineering</a></li>
+              <li><a href="#">AI Automation</a></li>
+              <li><a href="#">All Services</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer__col-title">Solution</h3>
+            <ul role="list">
+              <li><a href="#">Campus AI</a></li>
+              <li><a href="#">Workplace AI</a></li>
+              <li><a href="#">Safety AI</a></li>
+              <li><a href="#">EVIRA</a></li>
+              <li><a href="#">Saarthi 1.0</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer__col-title">Company</h3>
+            <ul role="list">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Insights &amp; Blog</a></li>
+              <li><a href="#">Field Deployments</a></li>
+              <li><a href="#" data-book data-source="footer-book-a-consultation">Book a Consultation</a></li>
+              <li><a href="#" data-whatsapp target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <ul role="list" class="footer__legal">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms and Conditions</a></li>
+        </ul>
+        <p>Copyright © 2026. All Rights Reserved. EALPHABITS.</p>
+      </div>
+    </div>
+  </footer>

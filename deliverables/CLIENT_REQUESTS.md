@@ -53,6 +53,15 @@ Line numbers refer to v1.0.
 | C4 | Confirm the contact headline **"Build a smarter tomorrow!"** replaces "Ready to build innovation?" | Contact form (modal + inline) | `src/partials/contact.html` L33 |
 | C3 | Grammar: "Does one of these **sounds** like your site?" → "sound". Kept verbatim until approved. | What we do › CTA band | `index.html` L710 |
 
+## 5. Enterprise AI automation page
+
+| # | Request | Affects | Where |
+|---|---|---|---|
+| E1 | S3 heading reads awkwardly. Suggested: "What powers the move from manual processes to AI-powered workflows". Kept verbatim until approved. | S3 | `enterprise-ai-automation.html` (S3 comment) |
+| E2 | Confirm hero card title "An AI-enabled business workflow" (taken from the reference image). | S1 | `enterprise-ai-automation.html` (S1 comment) |
+| E3 | Confirm reference-only section labels ("THE HIDDEN COST OF MANUAL WORK", "OUR ENGINEERING APPROACH", "WHY E-ALPHABITS") stay out. | S2, S8, S9 | — |
+| E4 | Approve page meta title + description. | `<head>` | `enterprise-ai-automation.html` |
+
 ## Already resolved (for reference)
 
 - Product name is **EVIRA** everywhere (footer "Arjun 1.0" replaced).

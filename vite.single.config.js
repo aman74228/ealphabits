@@ -7,6 +7,9 @@ import { includePartials, stagingGuard } from './vite.partials.js';
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+// One page per build (vite-plugin-singlefile needs a single entry); npm run build:file loops over pages.
+const PAGE = process.env.PAGE || 'index.html';
+
 const fontDataUri = (file) => `data:font/woff2;base64,${readFileSync(resolve('public/fonts', file)).toString('base64')}`;
 
 // Runs once the build has finished writing (after vite-plugin-singlefile inlined the CSS):
@@ -15,7 +18,7 @@ const inlineFontsInHtml = () => ({
   name: 'inline-fonts-in-html',
   apply: 'build',
   closeBundle() {
-    const file = resolve('dist-single/index.html');
+    const file = resolve('dist-single', PAGE);
     let html = readFileSync(file, 'utf8');
     html = html.replace(/url\(['"]?(?:\.\/|\/)?fonts\/([^'")]+\.woff2)['"]?\)/g, (_, f) => `url(${fontDataUri(f)})`);
     html = html.replace(/\s*<link rel="preload"[^>]*as="font"[^>]*>/g, '');
@@ -30,7 +33,8 @@ export default defineConfig({
   plugins: [includePartials(), stagingGuard(), viteSingleFile({ removeViteModuleLoader: true }), inlineFontsInHtml()],
   build: {
     outDir: 'dist-single',
-    emptyOutDir: true,
+    emptyOutDir: PAGE === 'index.html',
+    rollupOptions: { input: resolve(PAGE) },
     target: 'es2020',
     copyPublicDir: true,
   },

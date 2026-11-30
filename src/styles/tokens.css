@@ -67,6 +67,7 @@
   --text-light:  #AFAFAF;
   --ui-muted:    #808080;  /* non-text UI on cream: 3.38:1 on #EFEDEB, 3.12:1 on hero ring tint (WCAG 1.4.11 >= 3:1) */
   --orange:      #E8622A;
+  --orange-text: #B04219;  /* small orange text on light: 4.94:1 cream, 5.77:1 white, 4.88:1 on orange-tint */
   --orange-deep: #C84B1A;  /* white small text on orange: 4.69:1 (brand orange is 3.38:1) */
   --orange-tint: rgba(232, 98, 42, 0.15);
   --border:      #D7D7D7;
@@ -79,16 +80,20 @@
   --font-display: 'Neue Einstellung', 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'Open Sans', 'Open Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
-  --fs-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);     /* 40 → 68 */
+  /* Type ladder (SPEC_SHARED §2) — the same on every page. Pair one big element with small, tight labels. */
+  --fs-display: clamp(2.5rem, 1.5rem + 4.4vw, 4.5rem);  /* 40 → 72: H1 only */
+  --fs-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);     /* 40 → 68 (homepage hero sizes itself) */
   --lh-h1: 1.235;                                        /* 84/68 */
-  --fs-h2: clamp(2.125rem, 1.45rem + 2.7vw, 3.75rem);   /* 34 → 60 */
+  --fs-h2: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);        /* 32 → 56 */
   --lh-h2: 1.2;                                          /* 72/60 */
-  --fs-h3-lg: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem); /* 26 → 36 */
+  --fs-h3-lg: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);   /* 24 → 36: statement titles */
   --lh-h3-lg: 1.222;
-  --fs-h3-sm: 1.25rem;                                   /* 20 */
+  --fs-h3: 1.25rem;                                      /* 20: card titles */
+  --fs-h3-sm: var(--fs-h3);
   --lh-h3-sm: 1.2;
-  --fs-stat: clamp(4rem, 2.8rem + 4.8vw, 7rem);          /* 64 → 112 */
-  --fs-eyebrow: 1.125rem;
+  --fs-stat: clamp(3.5rem, 2.4rem + 5vw, 7rem);          /* 56 → 112: numbers */
+  --fs-eyebrow: 0.8125rem;                               /* 13: uppercase, 0.08em, orange */
+  --fs-body-lg: 1.125rem;                                /* 18: intros */
   --fs-body: 1rem;
   --lh-body: 1.5;
   --fs-small: 0.875rem;

@@ -117,7 +117,9 @@ export function initTabs(root) {
     if (tab) activate(tabs.indexOf(tab));
   });
   list.addEventListener('keydown', (e) => {
-    const map = { ArrowRight: 1, ArrowLeft: -1 };
+    // Horizontal tablists use ←/→; vertical ones (aria-orientation=vertical, e.g. IoT s4) use ↑/↓.
+    const vertical = list.getAttribute('aria-orientation') === 'vertical';
+    const map = vertical ? { ArrowDown: 1, ArrowUp: -1 } : { ArrowRight: 1, ArrowLeft: -1 };
     let idx = null;
     if (e.key in map) idx = (current + map[e.key] + tabs.length) % tabs.length;
     else if (e.key === 'Home') idx = 0;
