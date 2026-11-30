@@ -5,6 +5,7 @@
 // Every [data-book] CTA opens the modal instance and passes its data-source.
 import { gsap, prefersReducedMotion } from './motion.js';
 import { createModal } from './modal.js';
+import { scrollToTarget } from './lenis.js';
 import { CONFIG } from './config.js';
 import { submitBooking, bookSlot, fetchUnavailableSlots } from './booking/adapter.js';
 import { mountTurnstile } from './booking/turnstile.js';
@@ -67,13 +68,23 @@ function createContact(root) {
 
   // ---- Lazy assets: photo + Turnstile only when the form is actually shown ----
   function prepare() {
-    if (!photo.dataset.loaded && CONFIG.CONTACT?.photo) {
-      const img = new Image();
+    const ph = CONFIG.CONTACT?.photo;
+    if (!photo.dataset.loaded && ph?.portrait) {
+      // Desktop card = portrait crop; mobile 56px avatar = square crop (1x/1.5x/2x via sizes).
+      const pic = document.createElement('picture');
+      pic.innerHTML = `
+        <source media="(min-width: 992px)" type="image/avif" srcset="${ph.portrait}.avif">
+        <source media="(min-width: 992px)" type="image/webp" srcset="${ph.portrait}.webp">
+        <source type="image/avif" srcset="${ph.avatar}-112.avif 112w, ${ph.avatar}-168.avif 168w" sizes="56px">`;
+      const img = document.createElement('img');
       img.alt = CONFIG.CONTACT.photoAlt || '';
       img.decoding = 'async';
+      img.srcset = `${ph.avatar}-112.webp 112w, ${ph.avatar}-168.webp 168w`;
+      img.sizes = '56px';
+      img.src = `${ph.avatar}-112.webp`;
       img.onload = () => photo.classList.add('has-photo');
-      img.src = CONFIG.CONTACT.photo;
-      photo.prepend(img);
+      pic.appendChild(img);
+      photo.prepend(pic);
       photo.dataset.loaded = '1';
     }
     turnstile ??= mountTurnstile(root.querySelector('[data-turnstile]'));
@@ -265,6 +276,11 @@ function createContact(root) {
     goTo(3);
   });
 
+  // Continue reading: modal → close and return the reader where they were; inline → back to the top of the form.
+  root.querySelector('[data-continue]').addEventListener('click', () => {
+    root.dispatchEvent(new CustomEvent('contact:continue', { bubbles: true }));
+  });
+
   return {
     root, prepare, reset,
     get completed() { return step === 3; },
@@ -281,6 +297,10 @@ export function initContact() {
   const inline = instances.filter((c) => c !== modalContact);
 
   // Inline section: prepare (photo, Turnstile) when it comes near the viewport.
+  inline.forEach((c) => c.root.addEventListener('contact:continue', () => {
+    scrollToTarget(c.root);
+    c.root.querySelector('[data-cstep="3"]').focus({ preventScroll: true });
+  }));
   inline.forEach((c) => new IntersectionObserver(([en], ob) => { if (en.isIntersecting) { c.prepare(); ob.disconnect(); } }, { rootMargin: '300px' }).observe(c.root));
 
   if (!modalEl || !modalContact) return;
@@ -288,6 +308,7 @@ export function initContact() {
     initialFocus: () => modalContact.focusTarget(),
     onOpen: () => { if (modalContact.completed) modalContact.reset(); modalContact.prepare(); },
   });
+  modalContact.root.addEventListener('contact:continue', () => modal.close());
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-book]');
     if (!trigger) return;

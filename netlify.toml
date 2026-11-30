@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Staging guard: noindex/nofollow meta + robots.txt "Disallow: /". Set to "false" for production.
+  STAGING = "true"
 
 # Hashed bundles never change → cache forever.
 [[headers]]

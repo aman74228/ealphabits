@@ -7,8 +7,12 @@ export const CONFIG = {
   // TODO(client): real social URLs (all '#' on the live site). §7 item 6.
   SOCIAL: { linkedin: '#', instagram: '#', youtube: '#', x: '#' },
 
-  // Contact form person card. TODO(client): hi-res photo URL (e.g. 'images/hardik-kamothi.webp'); initials show until set.
-  CONTACT: { photo: '', photoAlt: 'Hardik Kamothi, Founder & CEO of E-Alphabits' },
+  // Contact form person card: photo from the live site's newsletter section (portrait for the
+  // desktop card, square avatar for mobile). TODO(client): hi-res photo of Hardik Kamothi.
+  CONTACT: {
+    photo: { portrait: 'images/team/hardik-kamothi-portrait', avatar: 'images/team/hardik-kamothi-avatar' },
+    photoAlt: 'Hardik Kamothi, Founder & CEO of E-Alphabits',
+  },
 
   // TODO(client): Cloudflare Turnstile site key (the live site uses Turnstile). Empty = widget off.
   TURNSTILE_SITE_KEY: '',

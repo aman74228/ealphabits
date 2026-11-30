@@ -19,3 +19,27 @@ export function includePartials() {
     },
   };
 }
+
+// Staging guard. STAGING=true (default): every page gets <meta name="robots" content="noindex, nofollow">
+// and robots.txt disallows everything. Production builds run with STAGING=false.
+export const isStaging = () => (process.env.STAGING ?? 'true').toLowerCase() !== 'false';
+
+export function stagingGuard() {
+  const staging = isStaging();
+  const robots = staging
+    ? 'User-agent: *\nDisallow: /\n'
+    : 'User-agent: *\nAllow: /\n\n# TODO(client): add the production sitemap URL\n# Sitemap: https://www.example.com/sitemap.xml\n';
+  return {
+    name: 'staging-guard',
+    transformIndexHtml(html) {
+      if (!staging) return html;
+      return html.replace(/<meta name="viewport"[^>]*>/, (m) => `${m}\n  <meta name="robots" content="noindex, nofollow" /> <!-- STAGING=true -->`);
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots });
+    },
+    configureServer(server) {
+      server.middlewares.use('/robots.txt', (_, res) => { res.setHeader('Content-Type', 'text/plain'); res.end(robots); });
+    },
+  };
+}

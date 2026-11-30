@@ -18,7 +18,7 @@ Line numbers refer to v1.0.
 | A4 | Brochure page 27 (IoT step visuals: connect, authenticate, generate keys, sign) | The result › IoT and Cybersecurity › How it works | `index.html` L1042 |
 | A5 | Photo of the support / engineering team | One company, one team › SUPPORT card | `index.html` L1202 |
 | A6 | Clean Flo Mobility logo (current PNG has a baked-in checkerboard; logo hidden until supplied) | Client logo marquee | `index.html` L494 |
-| A8 | Hi-res photo of Hardik Kamothi (Founder & CEO). Until supplied, the card shows "HK" initials. | Contact form (modal + inline `#contact`) › person card | `src/js/config.js` → `CONTACT.photo` · `src/partials/contact.html` L6 |
+| A8 | Hi-res photo of Hardik Kamothi (Founder & CEO). The live site's newsletter photo is used for now. | Contact form (modal + inline `#contact`) › person card | `src/js/config.js` → `CONTACT.photo` · `src/partials/contact.html` L6 |
 | A7 | Demo video (YouTube/Vimeo embed URL or .mp4) | Final CTA › "Watch the Demo" (video modal) | `src/js/config.js` L16 · `index.html` L1266, L1595 · `src/js/modal-video.js` L16 |
 
 ## 2. Links & numbers
@@ -33,7 +33,7 @@ Line numbers refer to v1.0.
 | L6 | Blog post URLs (3) and the blog index URL | Latest insights | `index.html` L1277, L1282, L1293, L1304 |
 | L7 | Footer link URLs (Product, Solution, Company columns, Privacy Policy, Terms) | Footer | `index.html` L1527 |
 | L8 | Production domain (canonical, `og:url`, `og:image`, Organization JSON-LD) | `<head>` / SEO and social sharing | `index.html` L10 |
-| L9 | Sitemap URL | `robots.txt` | `public/robots.txt` L4 |
+| L9 | Sitemap URL (and go-live: set `STAGING=false`) | production `robots.txt` | `vite.partials.js` → `stagingGuard()` |
 
 ## 3. Integrations
 

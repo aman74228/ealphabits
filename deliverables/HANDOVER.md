@@ -38,7 +38,9 @@ npm run images       # regenerate AVIF/WebP in public/images from originals in a
 
 **Any other static host** — upload the contents of `ealphabits-homepage-hosting.zip`. All paths are relative, so it also works from a sub-folder.
 
-Before going live: replace the staging URL in `index.html` (canonical, `og:url`, `og:image`, Organization JSON-LD) with the production domain, and add the sitemap URL to `public/robots.txt`.
+**Staging guard (`STAGING`)** — builds default to `STAGING=true`: every page gets `<meta name="robots" content="noindex, nofollow">` and `robots.txt` is generated as `Disallow: /`. For production set `STAGING=false` (Netlify: Site settings → Environment variables, or edit `netlify.toml`); the meta tag disappears and `robots.txt` allows crawling. Logic lives in `vite.partials.js → stagingGuard()`.
+
+Before going live: replace the staging URL in `index.html` (canonical, `og:url`, `og:image`, Organization JSON-LD) with the production domain, and add the sitemap URL in `stagingGuard()` (production robots.txt).
 
 ## Where to change things
 
@@ -76,7 +78,7 @@ Provider notes (Cal.com, Calendly, HubSpot, Webflow) are in the file header.
 
 **Cloudflare Turnstile**: set `CONFIG.TURNSTILE_SITE_KEY` in `src/js/config.js`. The widget then loads lazily into each form (`src/js/booking/turnstile.js`) and its token is sent as `turnstileToken`. **Verify it server-side** (`POST https://challenges.cloudflare.com/turnstile/v0/siteverify` with your secret) — the client-side token alone is not protection.
 
-**Founder photo**: set `CONFIG.CONTACT.photo` (e.g. `images/hardik-kamothi.webp`). It is loaded only when the modal opens or the inline form nears the viewport; "HK" initials show until then.
+**Founder photo**: from the live site (newsletter section), cropped to a portrait (desktop card) and a square avatar (mobile) in `public/images/team/` (original in `assets-src/images/team/`). It loads only when the modal opens or the inline form nears the viewport. Replace those files when a hi-res photo arrives.
 
 Slot rules (in `config.js → BOOKING`): Mon–Fri, 10:00–18:00 IST, 30-minute slots, next 30 days, earliest = next working day, shown in the visitor's local time with IST noted.
 
