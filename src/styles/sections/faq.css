@@ -1,0 +1,21 @@
+/* 4.12 FAQs — tabs + accordion (one open at a time) */
+.faq__inner { max-width: calc(960px + var(--gutter) * 2); }
+.faq-list { display: grid; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-item:first-child { border-top: 1px solid var(--border); }
+.faq-item__q { font-size: inherit; line-height: inherit; font-weight: inherit; letter-spacing: 0; }
+.faq-item__btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%;
+  min-height: 64px; padding: 20px 0; border: 0; background: none; text-align: left;
+  font-family: var(--font-display); font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); font-weight: 500; color: var(--ink);
+}
+.faq-item__btn:hover { color: var(--orange); }
+.faq-item__icon { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); transition: transform 350ms var(--ease-out), background-color var(--dur-ui), border-color var(--dur-ui); }
+.faq-item__icon::before, .faq-item__icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.6px; margin: -.8px 0 0 -6px; background: currentColor; border-radius: 2px; }
+.faq-item__icon::after { transform: rotate(90deg); }
+/* + rotates to × when open */
+.faq-item__btn[aria-expanded="true"] .faq-item__icon { transform: rotate(45deg); background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+.faq-item__a { overflow: hidden; }
+.faq-item__a p { padding: 0 56px 24px 0; max-width: 72ch; line-height: 1.7; }
+/* JS collapses closed items; without JS every answer is visible */
+.faq-item__a[hidden] { display: none; }

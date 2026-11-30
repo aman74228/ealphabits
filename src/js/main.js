@@ -15,6 +15,7 @@ import { initHero } from './hero-rotator.js';
 import { initLogoMarquee } from './animations/logo-marquee.js';
 import { initSections } from './animations/sections.js';
 import { initHowItWorksLinks } from './how-it-works.js';
+import { initFaq } from './faq.js';
 import { CONFIG, whatsappHref } from './config.js';
 
 function applyConfig() {
@@ -55,6 +56,7 @@ function init() {
   initHeader();
   initHero();
   initLogoMarquee();
+  initFaq();
   initAllTabs();
   initSections();
   initHowItWorksLinks();

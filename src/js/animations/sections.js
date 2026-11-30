@@ -147,6 +147,32 @@ export function initSections() {
     result.querySelectorAll('[data-hiw]').forEach((hiw) => { if (!hiw.closest('[hidden]')) setupHowItWorks(hiw); });
   }
 
+  // 4.8 One team: banner parallax (desktop) + cards stagger
+  const mmP = gsap.matchMedia();
+  mmP.add('(min-width: 768px)', () => {
+    document.querySelectorAll('[data-parallax]').forEach((el) => {
+      gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  });
+  const teamCards = document.querySelectorAll('[data-team-card]');
+  if (teamCards.length) gsap.from(teamCards, { y: 32, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: '.team-cards', ...ONCE } });
+
+  // 4.9 Fit check: columns rise, orange rules draw, ticks draw in one by one
+  const fitCols = document.querySelectorAll('[data-fit-col]');
+  if (fitCols.length) {
+    const ticks = document.querySelectorAll('.fit-tick');
+    gsap.set(ticks, { '--draw': 1 });
+    gsap.set(fitCols, { '--rule': 0 });
+    gsap.timeline({ scrollTrigger: { trigger: '.fit-cols', ...ONCE } })
+      .from(fitCols, { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity,visibility' })
+      .to(fitCols, { '--rule': 1, duration: 0.8, stagger: 0.12, ease: 'power2.inOut' }, 0.1)
+      .to(ticks, { '--draw': 0, duration: 0.45, stagger: 0.12, ease: 'power2.out' }, 0.4);
+  }
+
+  // 4.11 Insights: cards stagger
+  const blogCards = document.querySelectorAll('[data-blog-card]');
+  if (blogCards.length) gsap.from(blogCards, { y: 32, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: '.blog-cards', ...ONCE } });
+
   // Tab switches: run the incoming panel's details
   document.addEventListener('tabs:show', (e) => {
     const { panel } = e.detail;

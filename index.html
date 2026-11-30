@@ -33,7 +33,119 @@
     "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressCountry": "IN" }
   }
   </script>
-  <!-- FAQPage JSON-LD is added with the FAQ section (Phase 4). -->
+  <!-- FAQPage JSON-LD: all 13 Q&As, generated from the same text as the FAQ section -->
+  <script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to replace my CCTV cameras?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. EVIRA works with the IP cameras you already have. There is no need to replace any hardware or rewire your site, so you can add intelligence to your current setup without a major installation project."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it need internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The AI models run directly on the device, so detection and alerting keep working even if your internet connection drops. Your security coverage does not depend on connectivity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does the setup take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Setup is quick. The typical time from unboxing the device to your first detection is under 15 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many cameras can one device handle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A single EVIRA device can handle 15 to 25 cameras, depending on your configuration. For example, if your site has 300 CCTV cameras, you will need roughly 15 to 20 devices. The exact number depends on factors such as camera resolution, frame rate, and the types of detection you need to run. After studying your site, our engineer will recommend the right number of EVIRA devices for your needs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is our footage stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Video is processed on site, so it is analyzed where it is captured. Clips and event history are kept in a central, auditable record, so you can review what happened and when, with a clear trail of access."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does my fingerprint go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nowhere. Your fingerprint is matched on the device itself and is never uploaded to a server or the cloud, so your biometric data stays with you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the keys be copied?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The private key is generated inside the secure element, and it cannot be exported. Because the key never leaves the chip, it cannot be duplicated or extracted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does it connect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the device. The KeyFob connects over Bluetooth Low Energy, and the PKI token connects over USB-C."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you build a custom device?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We build custom devices end to end, covering hardware, firmware, mechanical design and cloud, so one team can take you from concept to a working product."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which processes suit AI automation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Processes that are document-heavy, rule-bound, and repetitive are the best fit. Common examples include claims, KYC, coding, contract review, and invoice processing, along with the workflows around them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we have to share our data with public AI platforms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Solutions can run on-premises or in your private cloud, so your data can stay within your own environment and under your control."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a person stay in the loop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Human experts review the AI’s output and can accept, reject or correct each result. Every result links back to its supporting evidence, so reviewers can verify it quickly and with confidence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it only for documents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Documents are a common starting point, but the offering also includes AI agents, knowledge systems and workflow automation. You can begin with a document process and extend from there."
+      }
+    }
+  ]
+}
+  </script>
 
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="./src/styles/main.css" />
@@ -1036,6 +1148,329 @@
       </div>
     </section>
     <!-- PHASE3:END -->
+
+    <!-- PHASE4:START -->
+    <!-- ============================== 4.8 ONE COMPANY, ONE TEAM ============================== -->
+    <section class="section section--white team" id="one-team" aria-labelledby="team-title" data-reveal>
+      <div class="container">
+        <div class="split-head">
+          <h2 id="team-title" data-split>E-Alphabits. One company, one team, owns every layer.</h2>
+          <p class="split-head__body" data-reveal-item>From hardware and firmware to AI, applications, and cloud, every component is designed, developed, and deployed by our in-house team in Ahmedabad. You get a complete solution, delivered as a seamless package.</p>
+        </div>
+        <div class="team-banner" data-reveal-item aria-hidden="true">
+          <div class="team-banner__img" data-parallax><picture class=""><source srcset="images/industry.avif" type="image/avif" /><img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" style="object-position:50% 50%" /></picture></div>
+        </div>
+        <ul class="team-cards" role="list">
+            <li class="team-card" data-team-card>
+              <div class="team-card__media" aria-hidden="true">
+                <picture class="team-card__img"><source srcset="images/innovated-iot.avif" type="image/avif" /><img src="images/innovated-iot.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async" style="object-position:50% 45%" /></picture>
+                <span class="tag team-card__tag">DEVICE</span>
+              </div>
+              <h3 class="team-card__title"><span class="visually-hidden">Device: </span>Hardware engineered as a unified product</h3>
+            </li>
+            <li class="team-card" data-team-card>
+              <div class="team-card__media" aria-hidden="true">
+                <picture class="team-card__img"><source srcset="images/what-we-do-camera-ai.avif" type="image/avif" /><img src="images/what-we-do-camera-ai.webp" alt="" width="1400" height="1098" loading="lazy" decoding="async" style="object-position:50% 50%" /></picture>
+                <span class="tag team-card__tag">INTELLIGENCE</span>
+              </div>
+              <h3 class="team-card__title"><span class="visually-hidden">Intelligence: </span>AI solutions built and optimized for your devices</h3>
+            </li>
+            <li class="team-card" data-team-card>
+              <div class="team-card__media" aria-hidden="true">
+                <picture class="team-card__img"><source srcset="images/what-we-do-enterprise-ai.avif" type="image/avif" /><img src="images/what-we-do-enterprise-ai.webp" alt="" width="1400" height="788" loading="lazy" decoding="async" style="object-position:85% 50%" /></picture>
+                <span class="tag team-card__tag">PLATFORM</span>
+              </div>
+              <h3 class="team-card__title"><span class="visually-hidden">Platform: </span>A single platform that connects all devices</h3>
+            </li>
+            <li class="team-card" data-team-card>
+              <!-- TODO(client): replace with a real photo of the support/engineering team. -->
+              <div class="team-card__media" aria-hidden="true">
+                <picture class="team-card__img team-card__img--dim"><source srcset="images/industry.avif" type="image/avif" /><img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" style="object-position:60% 50%" /></picture>
+                <span class="team-chat" aria-hidden="true">
+                  <span class="team-chat__head"><i></i>Engineer · online</span>
+                  <span class="team-chat__msg team-chat__msg--in"><b style="--w:80%"></b><b style="--w:55%"></b></span>
+                  <span class="team-chat__msg team-chat__msg--out"><b style="--w:70%"></b></span>
+                  <span class="team-chat__msg team-chat__msg--in"><b style="--w:62%"></b></span>
+                </span>
+                <span class="tag team-card__tag">SUPPORT</span>
+              </div>
+              <h3 class="team-card__title"><span class="visually-hidden">Support: </span>Direct help from the engineers who built your solution</h3>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== 4.9 ARE E-ALPHABITS' SERVICES RIGHT FOR YOU? ============================== -->
+    <section class="section section--cream fit" id="fit-check" aria-labelledby="fit-title" data-reveal>
+      <div class="container">
+        <h2 id="fit-title" class="section-title" data-split>Are E-Alphabits’ services right for you?</h2>
+        <div class="fit-cols">
+            <div class="fit-col rule-top" data-fit-col>
+              <h3 class="fit-col__title">Camera AI is a great fit if:</h3>
+              <ul class="fit-list" role="list">
+                <li><svg class="fit-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>You already have IP cameras across one or more sites.</span></li>
+                <li><svg class="fit-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>You want actionable alerts instead of manually reviewing footage.</span></li>
+                <li><svg class="fit-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>You want to add AI capabilities to your existing cameras without replacing them.</span></li>
+              </ul>
+            </div>
+            <div class="fit-col rule-top" data-fit-col>
+              <h3 class="fit-col__title">IoT and Cybersecurity can help when:</h3>
+              <ul class="fit-list" role="list">
+                <li><svg class="fit-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>Shared logins, lost access cards, or copied keys create security concerns.</span></li>
+                <li><svg class="fit-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>You need a connected device built around your operational and security requirements.</span></li>
+              </ul>
+            </div>
+            <div class="fit-col rule-top" data-fit-col>
+              <h3 class="fit-col__title">Enterprise AI is ideal if:</h3>
+              <ul class="fit-list" role="list">
+                <li><svg class="fit-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>Document-heavy, rule-based processes take up hours of your team’s time every week.</span></li>
+                <li><svg class="fit-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>You want AI to handle the repetitive work so your people can focus on reviewing results and making decisions.</span></li>
+              </ul>
+            </div>
+        </div>
+        <div class="fit-not" data-reveal-item>
+          <h3 class="fit-not__title">Our services may not be the right fit if:</h3>
+          <ul class="fit-not__list" role="list">
+            <li><svg class="fit-cross" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>You are looking for new cameras supplied as part of a standard package. We work with your existing compatible cameras.</span></li>
+            <li><svg class="fit-cross" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>You need an off-the-shelf SaaS tool with no customization or development.</span></li>
+            <li><svg class="fit-cross" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>You want a one-size-fits-all product rather than a solution built around your operational needs.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 4.10 FINAL CTA ============================== -->
+    <section class="final-cta" id="final-cta" aria-labelledby="final-cta-title" data-reveal>
+      <div class="final-cta__glow" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container final-cta__inner">
+        <h2 id="final-cta-title" class="final-cta__title" data-split>See your use case in action.</h2>
+        <p class="final-cta__line" data-reveal-item>Discover how Camera AI, IoT, or Enterprise AI can work with your existing systems, workflows, and operational requirements.</p>
+        <div class="final-cta__actions" data-reveal-item>
+          <button class="btn btn--light" type="button" data-book data-source="final-cta-consultation"><span class="btn__label">Book a Consultation <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <!-- TODO(client): demo video URL (§7 item 8) — set CONFIG.DEMO_VIDEO_URL in src/js/config.js. -->
+          <button class="btn btn--outline-light" type="button" data-video><span class="btn__label">Watch the Demo <svg class="btn__play" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 6.6v6.8l5.2-3.4z" fill="currentColor"/></svg></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 4.11 LATEST INSIGHTS ============================== -->
+    <section class="section section--white insights" id="insights" aria-labelledby="insights-title" data-reveal>
+      <div class="container">
+        <div class="insights__head">
+          <h2 id="insights-title" data-split>Latest insights</h2>
+          <!-- TODO(client): blog index URL. -->
+          <a class="link-arrow insights__all" href="#" data-reveal-item>Read All Blogs <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <ul class="blog-cards" role="list">
+            <li class="blog-card" data-blog-card>
+              <!-- TODO(client): real blog URL (§7 item 6). -->
+              <a class="blog-card__link" href="#">
+                <div class="blog-card__media"><picture><source srcset="images/blog/blog-1.avif" type="image/avif" /><img src="images/blog/blog-1.webp" alt="" width="1000" height="560" loading="lazy" decoding="async" /></picture></div>
+                <div class="blog-card__body">
+                  <h3 class="blog-card__title">How Camera AI Detects Tampering and Prevents Critical Surveillance Blind Spots</h3>
+                  <p class="blog-card__excerpt">A sticker over the lens, a can of spray paint or a single cut wire can blind a camera in seconds...</p>
+                  <span class="blog-card__more" aria-hidden="true">Read More <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </a>
+            </li>
+            <li class="blog-card" data-blog-card>
+              <!-- TODO(client): real blog URL (§7 item 6). -->
+              <a class="blog-card__link" href="#">
+                <div class="blog-card__media"><picture><source srcset="images/blog/blog-2.avif" type="image/avif" /><img src="images/blog/blog-2.webp" alt="" width="1000" height="667" loading="lazy" decoding="async" /></picture></div>
+                <div class="blog-card__body">
+                  <h3 class="blog-card__title">How Custom LLM Solutions Are Transforming Banking and Financial Services</h3>
+                  <p class="blog-card__excerpt">Loan files, KYC documents, customer records, compliance guidelines and internal policies...</p>
+                  <span class="blog-card__more" aria-hidden="true">Read More <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </a>
+            </li>
+            <li class="blog-card" data-blog-card>
+              <!-- TODO(client): real blog URL (§7 item 6). -->
+              <a class="blog-card__link" href="#">
+                <div class="blog-card__media"><picture><source srcset="images/blog/blog-3.avif" type="image/avif" /><img src="images/blog/blog-3.webp" alt="" width="1000" height="667" loading="lazy" decoding="async" /></picture></div>
+                <div class="blog-card__body">
+                  <h3 class="blog-card__title">How Custom LLM Solutions Are Transforming Medical Records and Insurance Claims</h3>
+                  <p class="blog-card__excerpt">Medical records, claim documents, policy files and disease codes still get read, cross-checked...</p>
+                  <span class="blog-card__more" aria-hidden="true">Read More <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </a>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== 4.12 FAQS ============================== -->
+    <section class="section section--cream faq" id="faqs" aria-labelledby="faq-title" data-reveal>
+      <div class="container faq__inner">
+        <h2 id="faq-title" class="section-title" data-split>FAQs</h2>
+        <div class="tabs" id="faq-tabs" data-tabs data-reveal-item>
+          <div class="tabs__list" role="tablist" aria-label="FAQ topic">
+            <span class="tabs__indicator" aria-hidden="true"></span>
+            <button class="tabs__tab" type="button" role="tab" id="faq-tab-camera-ai" aria-controls="faq-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
+            <button class="tabs__tab" type="button" role="tab" id="faq-tab-iot" aria-controls="faq-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT and Cybersecurity</button>
+            <button class="tabs__tab" type="button" role="tab" id="faq-tab-enterprise-ai" aria-controls="faq-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
+          </div>
+          <div class="tabs__panels">
+            <div class="tabs__panel" role="tabpanel" id="faq-panel-camera-ai" aria-labelledby="faq-tab-camera-ai" tabindex="0">
+            <div class="faq-list" data-faq>
+              <div class="faq-item is-open" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+                    <span>Do I need to replace my CCTV cameras?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+                  <p>No. EVIRA works with the IP cameras you already have. There is no need to replace any hardware or rewire your site, so you can add intelligence to your current setup without a major installation project.</p>
+                </div>
+              </div>
+              <div class="faq-item" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+                    <span>Does it need internet?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+                  <p>No. The AI models run directly on the device, so detection and alerting keep working even if your internet connection drops. Your security coverage does not depend on connectivity.</p>
+                </div>
+              </div>
+              <div class="faq-item" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+                    <span>How long does the setup take?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+                  <p>Setup is quick. The typical time from unboxing the device to your first detection is under 15 minutes.</p>
+                </div>
+              </div>
+              <div class="faq-item" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+                    <span>How many cameras can one device handle?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+                  <p>A single EVIRA device can handle 15 to 25 cameras, depending on your configuration. For example, if your site has 300 CCTV cameras, you will need roughly 15 to 20 devices. The exact number depends on factors such as camera resolution, frame rate, and the types of detection you need to run. After studying your site, our engineer will recommend the right number of EVIRA devices for your needs.</p>
+                </div>
+              </div>
+              <div class="faq-item" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+                    <span>Where is our footage stored?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
+                  <p>Video is processed on site, so it is analyzed where it is captured. Clips and event history are kept in a central, auditable record, so you can review what happened and when, with a clear trail of access.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="faq-panel-iot" aria-labelledby="faq-tab-iot" tabindex="0">
+            <div class="faq-list" data-faq>
+              <div class="faq-item is-open" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-6" aria-expanded="true" aria-controls="faq-a-6">
+                    <span>Where does my fingerprint go?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-6" role="region" aria-labelledby="faq-q-6">
+                  <p>Nowhere. Your fingerprint is matched on the device itself and is never uploaded to a server or the cloud, so your biometric data stays with you.</p>
+                </div>
+              </div>
+              <div class="faq-item" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+                    <span>Can the keys be copied?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-7" role="region" aria-labelledby="faq-q-7">
+                  <p>No. The private key is generated inside the secure element, and it cannot be exported. Because the key never leaves the chip, it cannot be duplicated or extracted.</p>
+                </div>
+              </div>
+              <div class="faq-item" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+                    <span>How does it connect?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-8" role="region" aria-labelledby="faq-q-8">
+                  <p>It depends on the device. The KeyFob connects over Bluetooth Low Energy, and the PKI token connects over USB-C.</p>
+                </div>
+              </div>
+              <div class="faq-item" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+                    <span>Can you build a custom device?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-9" role="region" aria-labelledby="faq-q-9">
+                  <p>Yes. We build custom devices end to end, covering hardware, firmware, mechanical design and cloud, so one team can take you from concept to a working product.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="faq-panel-enterprise-ai" aria-labelledby="faq-tab-enterprise-ai" tabindex="0">
+            <div class="faq-list" data-faq>
+              <div class="faq-item is-open" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-10" aria-expanded="true" aria-controls="faq-a-10">
+                    <span>Which processes suit AI automation?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-10" role="region" aria-labelledby="faq-q-10">
+                  <p>Processes that are document-heavy, rule-bound, and repetitive are the best fit. Common examples include claims, KYC, coding, contract review, and invoice processing, along with the workflows around them.</p>
+                </div>
+              </div>
+              <div class="faq-item" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-11" aria-expanded="false" aria-controls="faq-a-11">
+                    <span>Do we have to share our data with public AI platforms?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-11" role="region" aria-labelledby="faq-q-11">
+                  <p>Not necessarily. Solutions can run on-premises or in your private cloud, so your data can stay within your own environment and under your control.</p>
+                </div>
+              </div>
+              <div class="faq-item" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-12" aria-expanded="false" aria-controls="faq-a-12">
+                    <span>Does a person stay in the loop?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-12" role="region" aria-labelledby="faq-q-12">
+                  <p>Yes. Human experts review the AI’s output and can accept, reject or correct each result. Every result links back to its supporting evidence, so reviewers can verify it quickly and with confidence.</p>
+                </div>
+              </div>
+              <div class="faq-item" data-faq-item data-tab-item>
+                <h3 class="faq-item__q">
+                  <button class="faq-item__btn" type="button" id="faq-q-13" aria-expanded="false" aria-controls="faq-a-13">
+                    <span>Is it only for documents?</span>
+                    <span class="faq-item__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-item__a" id="faq-a-13" role="region" aria-labelledby="faq-q-13">
+                  <p>No. Documents are a common starting point, but the offering also includes AI agents, knowledge systems and workflow automation. You can begin with a document process and extend from there.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- PHASE4:END -->
   </main>
 
   <!-- ============================== FOOTER (§4.13) ============================== -->
