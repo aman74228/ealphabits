@@ -15,12 +15,12 @@
   <meta property="og:title" content="E-Alphabits | Smarter across every operation." />
   <meta property="og:description" content="Camera AI, IoT and cybersecurity, and enterprise AI that help you identify risks early, act fast, and fix problems before they become costly." />
   <meta property="og:url" content="https://ankits-stupendous-site-e98e2f.webflow.io/" />
-  <meta property="og:image" content="/images/hero-camera-ai.webp" />
+  <meta property="og:image" content="images/hero-camera-ai.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" href="/images/logo-black.svg" type="image/svg+xml" />
-  <link rel="preload" href="/fonts/NeueEinstellung-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/NeueEinstellung-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="images/logo-black.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/NeueEinstellung-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/NeueEinstellung-Medium.woff2" as="font" type="font/woff2" crossorigin />
 
   <script type="application/ld+json">
   {
@@ -36,7 +36,7 @@
   <!-- FAQPage JSON-LD is added with the FAQ section (Phase 4). -->
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -69,8 +69,8 @@
 
     <div class="navbar">
       <nav class="container navbar__inner" aria-label="Primary">
-        <a class="navbar__logo" href="/" aria-label="E-Alphabits home">
-          <img src="/images/logo-black.svg" alt="E-Alphabits" width="168" height="18" />
+        <a class="navbar__logo" href="./" aria-label="E-Alphabits home">
+          <img src="images/logo-black.svg" alt="E-Alphabits" width="168" height="18" />
         </a>
 
         <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
@@ -80,7 +80,7 @@
 
         <div class="navbar__menu" id="nav-menu" data-nav-menu>
           <ul class="navbar__links" role="list">
-            <li><a class="navbar__link" href="/" aria-current="page">Home</a></li>
+            <li><a class="navbar__link" href="./" aria-current="page">Home</a></li>
             <li class="navbar__dd" data-dropdown>
               <button class="navbar__link navbar__dd-btn" type="button" aria-expanded="false" aria-controls="dd-product">
                 Product
@@ -133,80 +133,271 @@
         4.12 FAQs (+ FAQPage JSON-LD) ............ Phase 4
     -->
 
-    <!-- ===== PHASE 1 COMPONENT PREVIEW — review only, DELETE in Phase 2 ===== -->
-    <section class="section dev-preview" aria-labelledby="dev-preview-title">
-      <div class="container">
-        <p class="eyebrow">Phase 1 preview</p>
-        <h2 id="dev-preview-title" style="margin-top:16px">Components</h2>
+    <!-- ============================== 4.1 HERO ============================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title" data-hero>
+      <div class="container hero__inner">
+        <!-- All four rotating words, sub-lines, visuals and CTAs are in the HTML (brief: crawlable). JS only switches the active one. -->
+        <!-- TODO(client): brief says "six things" but lists four. Build has 4; add the other 2 here when supplied (§7 item 1). -->
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__fixed hero__fixed--start">Smarter</span>
+          <span class="hero__line"><span class="hero__slot" data-hero-slot><span class="hero__word is-active" data-index="0">detections</span> <span class="hero__word" data-index="1" aria-hidden="true">access</span> <span class="hero__word" data-index="2" aria-hidden="true">documentation</span> <span class="hero__word" data-index="3" aria-hidden="true">workflows</span></span> <span class="hero__fixed hero__fixed--end">across every operation.</span></span>
+        </h1>
 
-        <div class="dev-preview__row">
-          <button class="btn" type="button" data-book data-source="dev-preview-primary" data-magnetic>
-            <span class="btn__label">Primary (opens booking)
-              <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </button>
-          <button class="btn btn--secondary" type="button" data-magnetic><span class="btn__label">Secondary</span></button>
-          <a class="link-arrow" href="#">Text link <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-        <div class="dev-preview__row dev-preview__dark">
-          <button class="btn btn--light" type="button" data-book data-source="dev-preview-light"><span class="btn__label">Light (on dark)</span></button>
-          <button class="btn btn--outline-light" type="button" data-video><span class="btn__label">Outline light (opens video)</span></button>
-        </div>
-
-        <div class="tabs dev-preview__tabs" data-tabs data-tabs-group="preview">
-          <div class="tabs__list" role="tablist" aria-label="Service">
-            <span class="tabs__indicator" aria-hidden="true"></span>
-            <button class="tabs__tab" role="tab" id="pv-tab-cam" aria-controls="pv-panel-cam" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
-            <button class="tabs__tab" role="tab" id="pv-tab-iot" aria-controls="pv-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT &amp; Cybersecurity</button>
-            <button class="tabs__tab" role="tab" id="pv-tab-ent" aria-controls="pv-panel-ent" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
+        <div class="hero__body">
+          <div class="hero__copy" data-hero-copy>
+            <div class="hero__slide is-active" data-index="0" id="hero-slide-1" role="group" aria-roledescription="slide" aria-label="1 of 4: detections">
+              <p class="hero__sub">EVIRA transforms your existing cameras into intelligent eyes for safety, security, production quality, and operational counts, while delivering instant alerts.</p>
+              <!-- TODO(client): target page for "Learn about EVIRA" (§7 item 3). Opens booking modal until confirmed. -->
+              <button class="btn hero__cta" type="button" data-book data-source="hero-detections">
+                <span class="btn__label">Learn about EVIRA <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+            <div class="hero__slide" data-index="1" id="hero-slide-2" role="group" aria-roledescription="slide" aria-label="2 of 4: access">
+              <p class="hero__sub">We are experts in building PKI tokens and key fob devices, with FIPS and FIDO certifications. A granted password or card ≠ accessibility approved.</p>
+              <!-- TODO(client): target page for "Explore our expertise in cybersecurity" (§7 item 3). Opens booking modal until confirmed. -->
+              <button class="btn hero__cta" type="button" data-book data-source="hero-access">
+                <span class="btn__label">Explore our expertise in cybersecurity <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+            <div class="hero__slide" data-index="2" id="hero-slide-3" role="group" aria-roledescription="slide" aria-label="3 of 4: documentation">
+              <p class="hero__sub">Deploy custom AI on-premises with zero maintenance overhead. It reads your documents, extracts key information, and verifies compliance with your rules.</p>
+              <!-- TODO(client): target page for "Learn about our edge in custom AI development" (§7 item 3). Opens booking modal until confirmed. -->
+              <button class="btn hero__cta" type="button" data-book data-source="hero-documentation">
+                <span class="btn__label">Learn about our edge in custom AI development <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
+            <div class="hero__slide" data-index="3" id="hero-slide-4" role="group" aria-roledescription="slide" aria-label="4 of 4: workflows">
+              <p class="hero__sub">Custom LLMs, trained on your data, flow through your workflows, apply your business rules, and deliver results. All customized for your operations.</p>
+              <!-- TODO(client): target page for "Talk to us about your workflows" (§7 item 3). Opens booking modal until confirmed. -->
+              <button class="btn hero__cta" type="button" data-book data-source="hero-workflows">
+                <span class="btn__label">Talk to us about your workflows <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+            </div>
           </div>
-          <div class="tabs__panels">
-            <div class="tabs__panel" role="tabpanel" id="pv-panel-cam" aria-labelledby="pv-tab-cam" tabindex="0">
-              <div class="dev-preview__cards">
-                <article class="card"><div class="card__media"><img src="/images/what-we-do-camera-ai.webp" alt="" width="1400" height="1098" loading="lazy" /></div><div class="card__body"><h3 class="card__title">Card title</h3><p>Card body text.</p></div></article>
-                <article class="card"><div class="card__media"><img src="/images/hero-camera-ai.webp" alt="" width="1254" height="1254" loading="lazy" /><span class="tag" style="position:absolute;left:16px;top:16px">Device</span></div><div class="card__body"><h3 class="card__title">Card with tag</h3><p>Card body text.</p></div></article>
+
+          <div class="hero__controls">
+            <div class="hero__dots" role="group" aria-label="Choose a slide">
+              <button class="hero__dot" type="button" data-index="0" aria-controls="hero-slide-1" aria-label="Show slide 1: detections" aria-current="true"><span class="hero__dot-fill"></span></button>
+              <button class="hero__dot" type="button" data-index="1" aria-controls="hero-slide-2" aria-label="Show slide 2: access"><span class="hero__dot-fill"></span></button>
+              <button class="hero__dot" type="button" data-index="2" aria-controls="hero-slide-3" aria-label="Show slide 3: documentation"><span class="hero__dot-fill"></span></button>
+              <button class="hero__dot" type="button" data-index="3" aria-controls="hero-slide-4" aria-label="Show slide 4: workflows"><span class="hero__dot-fill"></span></button>
+            </div>
+            <button class="hero__pause" type="button" aria-pressed="false" data-hero-pause>
+              <span class="visually-hidden" data-pause-label>Pause rotation</span>
+              <svg class="hero__pause-icon hero__pause-icon--pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg class="hero__pause-icon hero__pause-icon--play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero__stage" data-hero-stage>
+          <div class="hero__rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="hero__frame">
+
+            <!-- Visual 1: detections — coded camera feed. TODO: replace with real screenshot (rig footage). -->
+            <div class="hero__visual hv-rig is-active" data-index="0" data-visual="rig" role="img" aria-label="Drilling-rig camera frame with an orange detection box labelled NO SAFETY GLOVES">
+              <svg class="hv-rig__scene" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="rigSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6cdc4"/><stop offset=".55" stop-color="#ebe5de"/><stop offset="1" stop-color="#cfc6bc"/></linearGradient>
+                  <linearGradient id="rigDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5751"/><stop offset="1" stop-color="#2f2b28"/></linearGradient>
+                  <linearGradient id="rigPipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a544e"/><stop offset=".35" stop-color="#a59d95"/><stop offset=".6" stop-color="#7d756e"/><stop offset="1" stop-color="#4a4540"/></linearGradient>
+                  <linearGradient id="rigSuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4d61"/><stop offset="1" stop-color="#2a3847"/></linearGradient>
+                  <radialGradient id="rigVig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+                  <pattern id="rigScan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".07"/></pattern>
+                </defs>
+                <rect width="640" height="480" fill="url(#rigSky)"/>
+                <!-- background plant -->
+                <g fill="#bdb3a9">
+                  <rect x="18" y="232" width="86" height="128" rx="6"/><rect x="112" y="262" width="58" height="98" rx="6"/>
+                  <rect x="500" y="246" width="74" height="114" rx="6"/><rect x="580" y="214" width="48" height="146" rx="4"/>
+                </g>
+                <g stroke="#a99f95" stroke-width="3"><path d="M0 300h210M440 300h200M0 322h210M440 322h200"/></g>
+                <!-- derrick -->
+                <g stroke="#3a3531" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M206 360 290 18M434 360 350 18M290 18h60"/>
+                  <path d="M211 340h218M223 290h194M235 240h170M248 190h144M260 140h120M272 90h96M283 46h74" stroke-width="3"/>
+                  <path d="M211 340 417 290M223 290 405 240M235 240 392 190M248 190 380 140M260 140 368 90M272 90 357 46" stroke-width="2.5" opacity=".85"/>
+                </g>
+                <rect x="309" y="30" width="22" height="10" fill="#2b2724"/>
+                <path d="M320 40v86" stroke="#4a4540" stroke-width="2"/>
+                <rect x="302" y="126" width="36" height="52" rx="5" fill="#2b2724"/><rect x="302" y="146" width="36" height="6" fill="#e8622a"/>
+                <!-- deck -->
+                <rect y="360" width="640" height="120" fill="url(#rigDeck)"/>
+                <path d="M0 360h640" stroke="#777069" stroke-width="2"/>
+                <g stroke="#8e867e" stroke-width="3"><path d="M0 338h196M444 338h196"/><path d="M40 338v22M100 338v22M160 338v22M480 338v22M540 338v22M600 338v22" stroke-width="2"/></g>
+                <ellipse cx="320" cy="440" rx="120" ry="22" fill="#24211f" opacity=".55"/>
+                <!-- drill string (foreground) -->
+                <rect x="296" y="178" width="46" height="302" fill="url(#rigPipe)"/>
+                <rect x="290" y="262" width="58" height="22" rx="3" fill="url(#rigPipe)"/>
+                <!-- worker -->
+                <g>
+                  <rect x="376" y="368" width="27" height="92" rx="8" fill="#2a3847"/><rect x="408" y="368" width="27" height="92" rx="8" fill="#26323f"/>
+                  <rect x="370" y="452" width="36" height="18" rx="6" fill="#1b1a19"/><rect x="405" y="452" width="36" height="18" rx="6" fill="#1b1a19"/>
+                  <rect x="366" y="252" width="76" height="126" rx="22" fill="url(#rigSuit)"/>
+                  <rect x="366" y="318" width="76" height="9" fill="#cfc9c1" opacity=".9"/><rect x="366" y="334" width="76" height="9" fill="#cfc9c1" opacity=".9"/>
+                  <path d="M378 276 C356 284 344 288 338 292" stroke="#33475a" stroke-width="20" stroke-linecap="round" fill="none"/>
+                  <path d="M382 304 C362 318 350 326 338 330" stroke="#2f4155" stroke-width="20" stroke-linecap="round" fill="none"/>
+                  <!-- bare hands (no gloves) -->
+                  <ellipse cx="333" cy="292" rx="11" ry="9" fill="#c4977a"/><ellipse cx="333" cy="331" rx="11" ry="9" fill="#b98b6e"/>
+                  <rect x="396" y="236" width="20" height="20" fill="#b98b6e"/>
+                  <circle cx="406" cy="222" r="21" fill="#c4977a"/>
+                  <path d="M383 220a23 23 0 0 1 46 0z" fill="#f4f1ec"/><rect x="378" y="216" width="56" height="7" rx="3.5" fill="#e6e1da"/>
+                  <path d="M404 197v20" stroke="#d8d2ca" stroke-width="3"/>
+                </g>
+                <!-- detection box (drawn in by GSAP) -->
+                <g class="hv-rig__det">
+                  <rect class="hv-rig__box" x="308" y="272" width="54" height="80" rx="3" fill="rgba(232,98,42,.10)" stroke="#e8622a" stroke-width="2.5"/>
+                  <path class="hv-rig__corners" d="M304 282v-14h14M366 282v-14h-14M304 342v14h14M366 342v14h-14" stroke="#e8622a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </g>
+                <rect width="640" height="480" fill="url(#rigScan)"/>
+                <rect width="640" height="480" fill="url(#rigVig)"/>
+              </svg>
+              <div class="hv-hud" aria-hidden="true">
+                <span class="hv-hud__rec"><i></i>REC</span>
+                <span class="hv-hud__cam">CAM 03 · RIG FLOOR</span>
+                <span class="hv-hud__time" data-hud-clock>10:42:18</span>
+              </div>
+              <span class="hv-rig__label" aria-hidden="true">NO SAFETY GLOVES</span>
+              <div class="hv-toast hv-rig__toast" aria-hidden="true">
+                <span class="hv-toast__icon"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg></span>
+                <span>Alert sent via WhatsApp</span>
               </div>
             </div>
-            <div class="tabs__panel" role="tabpanel" id="pv-panel-iot" aria-labelledby="pv-tab-iot" tabindex="0">
-              <div class="dev-preview__cards">
-                <article class="card"><div class="card__media"><img src="/images/what-we-do-iot.webp" alt="" width="1400" height="788" loading="lazy" /></div><div class="card__body"><h3 class="card__title">Panel 2</h3><p>Card body text.</p></div></article>
+
+            <!-- Visual 2: access — key fob on cream with ring around the touch sensor -->
+            <div class="hero__visual hv-fob" data-index="1" data-visual="fob" role="img" aria-label="Biometric key fob on a cream background with a thin orange ring animating around its fingerprint sensor">
+              <div class="hv-fob__zoom">
+                <picture>
+                  <source srcset="images/hero-iot.avif" type="image/avif" />
+                  <img src="images/hero-iot.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async" />
+                </picture>
+                <svg class="hv-fob__ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                  <circle class="hv-fob__pulse" cx="50" cy="50" r="30" />
+                  <circle class="hv-fob__pulse" cx="50" cy="50" r="30" />
+                  <circle class="hv-fob__pulse" cx="50" cy="50" r="30" />
+                  <circle class="hv-fob__trace" cx="50" cy="50" r="30" pathLength="100" />
+                </svg>
+              </div>
+              <div class="hv-fob__wash" aria-hidden="true"></div>
+              <div class="hv-chip hv-fob__chip" aria-hidden="true">
+                <svg class="hv-chip__tick" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+                <span>Fingerprint matched on the device</span>
+              </div>
+              <div class="hv-fob__tags" aria-hidden="true"><span>FIDO</span><span>FIPS</span></div>
+            </div>
+
+            <!-- Visual 3: documentation — document page with highlighted lines + evidence tag (coded) -->
+            <div class="hero__visual hv-doc" data-index="2" data-visual="doc" role="img" aria-label="A document page with key lines highlighted one by one and an evidence tag linking the result to its source">
+              <picture class="hv-bg">
+                <source srcset="images/hero-enterprise-ai.avif" type="image/avif" />
+                <img src="images/hero-enterprise-ai.webp" alt="" width="1312" height="1199" loading="lazy" decoding="async" />
+              </picture>
+              <div class="hv-doc__page" aria-hidden="true">
+                <div class="hv-doc__head"><span class="hv-doc__icon"></span><span class="hv-bar hv-bar--title"></span><span class="hv-doc__pg">p. 4</span></div>
+                <span class="hv-bar" style="--w:92%"></span>
+                <span class="hv-bar hv-hl" style="--w:84%"></span>
+                <span class="hv-bar" style="--w:96%"></span>
+                <span class="hv-bar" style="--w:70%"></span>
+                <span class="hv-bar hv-hl" style="--w:88%"></span>
+                <span class="hv-bar" style="--w:94%"></span>
+                <span class="hv-bar" style="--w:62%"></span>
+                <span class="hv-bar hv-hl" style="--w:78%"></span>
+                <span class="hv-bar" style="--w:90%"></span>
+                <span class="hv-bar" style="--w:54%"></span>
+              </div>
+              <div class="hv-doc__evidence" aria-hidden="true">
+                <span class="hv-doc__ev-tag">Evidence</span>
+                <span class="hv-doc__ev-ref">Page 4 · Section 2.1</span>
+              </div>
+              <div class="hv-chip hv-doc__check" aria-hidden="true">
+                <svg class="hv-chip__tick" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+                <span>Rules verified</span>
               </div>
             </div>
-            <div class="tabs__panel" role="tabpanel" id="pv-panel-ent" aria-labelledby="pv-tab-ent" tabindex="0">
-              <div class="dev-preview__cards dev-preview__rules">
-                <div class="rule-top"><h3 class="h3-sm">Orange rule column</h3><p>Body text.</p></div>
-                <div class="rule-top"><h3 class="h3-sm">Orange rule column</h3><p>Body text.</p></div>
-                <div class="rule-top"><h3 class="h3-sm">Orange rule column</h3><p>Body text.</p></div>
+
+            <!-- Visual 4: workflows — reviewer workspace beside a highlighted PDF (coded) -->
+            <div class="hero__visual hv-flow" data-index="3" data-visual="flow" role="img" aria-label="Reviewer workspace beside a highlighted PDF, where the reviewer accepts the AI result">
+              <picture class="hv-bg">
+                <source srcset="images/what-we-do-enterprise-ai.avif" type="image/avif" />
+                <img src="images/what-we-do-enterprise-ai.webp" alt="" width="1400" height="788" loading="lazy" decoding="async" />
+              </picture>
+              <div class="hv-flow__ws" aria-hidden="true">
+                <div class="hv-flow__pdf">
+                  <div class="hv-flow__pdf-head"><span class="hv-flow__pdf-badge">PDF</span><span class="hv-bar" style="--w:60%"></span></div>
+                  <span class="hv-bar" style="--w:94%"></span><span class="hv-bar" style="--w:80%"></span>
+                  <div class="hv-flow__sweep-wrap">
+                    <span class="hv-flow__sweep"></span>
+                    <span class="hv-bar" style="--w:90%"></span><span class="hv-bar" style="--w:96%"></span><span class="hv-bar" style="--w:66%"></span>
+                  </div>
+                  <span class="hv-bar" style="--w:88%"></span><span class="hv-bar" style="--w:72%"></span><span class="hv-bar" style="--w:84%"></span><span class="hv-bar" style="--w:92%"></span><span class="hv-bar" style="--w:64%"></span><span class="hv-bar" style="--w:50%"></span>
+                </div>
+                <div class="hv-flow__panel">
+                  <div class="hv-flow__panel-head">
+                    <span class="hv-flow__title">Review</span>
+                    <span class="hv-flow__status"><span class="hv-flow__status-pending">Pending</span><span class="hv-flow__status-done"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>Accepted</span></span>
+                  </div>
+                  <div class="hv-flow__field"><span class="hv-bar hv-bar--label" style="--w:40%"></span><span class="hv-flow__value"><span class="hv-bar hv-bar--value" style="--w:72%"></span><i class="hv-flow__link"></i></span></div>
+                  <div class="hv-flow__field"><span class="hv-bar hv-bar--label" style="--w:52%"></span><span class="hv-flow__value"><span class="hv-bar hv-bar--value" style="--w:58%"></span><i class="hv-flow__link"></i></span></div>
+                  <div class="hv-flow__field"><span class="hv-bar hv-bar--label" style="--w:34%"></span><span class="hv-flow__value"><span class="hv-bar hv-bar--value" style="--w:80%"></span><i class="hv-flow__link"></i></span></div>
+                  <div class="hv-flow__actions"><span class="hv-flow__btn hv-flow__btn--accept">Accept</span><span class="hv-flow__btn">Reject</span><span class="hv-flow__btn">Correct</span></div>
+                </div>
               </div>
             </div>
+
           </div>
         </div>
       </div>
     </section>
-    <!-- ===== END PHASE 1 PREVIEW ===== -->
+
+    <!-- ============================== 4.2 CLIENT LOGOS ============================== -->
+    <!-- Title removed per brief. Duplicate set for the seamless loop is cloned by JS (aria-hidden). -->
+    <section class="logos" aria-label="Our clients" data-logos>
+      <div class="logos__viewport">
+        <div class="logos__track" data-logos-track>
+          <ul class="logos__list" role="list">
+            <li class="logos__item"><img src="images/clients/zylitix.webp" alt="Zylitix" width="320" height="49" loading="lazy" decoding="async" /></li>
+            <li class="logos__item"><img src="images/clients/ucs.webp" alt="Unique Computer Systems LLC" width="320" height="86" loading="lazy" decoding="async" /></li>
+            <li class="logos__item logos__item--square"><img src="images/clients/sundaramtech.webp" alt="Sundaram Technologies" width="320" height="342" loading="lazy" decoding="async" /></li>
+            <li class="logos__item logos__item--square"><img src="images/clients/flo-mobility.webp" alt="Flo Mobility" width="320" height="320" loading="lazy" decoding="async" /></li>
+            <li class="logos__item"><img src="images/clients/graciasit.webp" alt="Gracias IT" width="320" height="79" loading="lazy" decoding="async" /></li>
+            <li class="logos__item"><img src="images/clients/guhilot.webp" alt="Guhilot" width="300" height="100" loading="lazy" decoding="async" /></li>
+            <li class="logos__item"><img src="images/clients/heliumlearn.webp" alt="HeliumLearn" width="221" height="96" loading="lazy" decoding="async" /></li>
+            <li class="logos__item"><img src="images/clients/ntc.webp" alt="NTC" width="201" height="71" loading="lazy" decoding="async" /></li>
+            <li class="logos__item"><img src="images/clients/kms.webp" alt="KMS" width="320" height="42" loading="lazy" decoding="async" /></li>
+            <li class="logos__item"><img src="images/clients/jprwebs.webp" alt="JPR Webs" width="114" height="52" loading="lazy" decoding="async" /></li>
+            <li class="logos__item"><img src="images/clients/jisa-softtech.webp" alt="Jisa Softtech" width="171" height="54" loading="lazy" decoding="async" /></li>
+            <li class="logos__item logos__item--square"><img src="images/clients/impact-tech-lab.webp" alt="Impact Tech Lab" width="200" height="200" loading="lazy" decoding="async" /></li>
+            <li class="logos__item"><img src="images/clients/manektech.webp" alt="ManekTech" width="320" height="73" loading="lazy" decoding="async" /></li>
+            <li class="logos__item logos__item--square"><img src="images/clients/grannydr.webp" alt="GrannyDr" width="320" height="320" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============================== FOOTER (§4.13) ============================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer__newsletter">
-        <div>
+        <div class="footer__nl-copy">
           <h2 class="footer__nl-title">Engineering Essays in Your Inbox.</h2>
-          <!-- TODO(client): paste the exact newsletter sub-line from the live Webflow footer (not in the brief/spec; live site unreachable from build env). Left empty rather than inventing copy. -->
-          <p class="footer__nl-line"></p>
+          <p class="footer__nl-line">Production stories from camera AI, IoT, and AI automation—real-world implementations, lessons learned, challenges, and results from the field.</p>
         </div>
         <form class="footer__nl-form" data-newsletter novalidate>
-          <label class="visually-hidden" for="nl-email">Email address</label>
-          <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required />
-          <button class="btn btn--light" type="submit"><span class="btn__label">Subscribe</span></button>
+          <div class="footer__nl-row">
+            <label class="visually-hidden" for="nl-email">Email address</label>
+            <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required aria-describedby="nl-note" />
+            <button class="btn btn--light" type="submit"><span class="btn__label">Subscribe</span></button>
+          </div>
+          <p class="footer__nl-note" id="nl-note">Join our newsletter for updates.</p>
           <p class="footer__nl-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
 
       <div class="footer__main">
         <div class="footer__about">
-          <a href="/" aria-label="E-Alphabits home">
-            <img src="/images/logo-ealphabits.webp" alt="E-Alphabits" width="200" height="25" loading="lazy" />
+          <a href="./" aria-label="E-Alphabits home">
+            <img src="images/logo-ealphabits.webp" alt="E-Alphabits" width="200" height="25" loading="lazy" />
           </a>
           <p>Crafted in Ahmedabad. Trusted in production. We engineer real-time computer vision, edge IoT systems and custom LLM agents — the kind that stay shipped, not shelved. Since 2022.</p>
         </div>
@@ -269,12 +460,15 @@
       </button>
 
       <div class="booking__head">
-        <h2 id="booking-title" class="booking__title">Book a call with our engineers</h2>
-        <ol class="booking__progress" role="list" aria-label="Booking steps">
-          <li data-progress="1" aria-current="step"><span>1</span> Your details</li>
-          <li data-progress="2"><span>2</span> Pick a time</li>
-          <li data-progress="3"><span>3</span> Confirmed</li>
-        </ol>
+        <h2 id="booking-title" class="booking__title">Book a free consultation</h2>
+        <div class="booking__steps">
+          <ol class="booking__progress" role="list" aria-label="Booking steps">
+            <li data-progress="1" aria-current="step"><span class="booking__num">1</span><span class="booking__label">Your details</span></li>
+            <li data-progress="2"><span class="booking__num">2</span><span class="booking__label">Pick a time</span></li>
+            <li data-progress="3"><span class="booking__num">3</span><span class="booking__label">Confirmed</span></li>
+          </ol>
+          <div class="booking__bar" aria-hidden="true"><span data-progress-bar></span></div>
+        </div>
       </div>
 
       <form class="booking__form" novalidate data-booking-form>
@@ -353,12 +547,18 @@
               <div class="slots">
                 <p class="slots__title" data-slots-title>Select a date to see times</p>
                 <p class="slots__tz" data-slots-tz></p>
-                <div class="slots__list" role="group" aria-label="Available times" data-slots></div>
+                <div class="slots__scroll" data-slots-scroll>
+                  <div class="slots__list" role="group" aria-label="Available times" data-slots></div>
+                  <p class="slots__hint" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Scroll for more times
+                  </p>
+                </div>
               </div>
               <p class="field__error booking__slot-error" data-slot-error role="alert"></p>
               <div class="booking__actions booking__actions--split">
                 <button class="btn btn--secondary" type="button" data-step-back><span class="btn__label">Back</span></button>
-                <button class="btn" type="submit" data-submit><span class="btn__label">Confirm booking</span></button>
+                <button class="btn" type="submit" data-submit disabled><span class="btn__label">Confirm booking</span></button>
               </div>
             </fieldset>
 
@@ -390,6 +590,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="./src/js/main.js"></script>
 </body>
 </html>

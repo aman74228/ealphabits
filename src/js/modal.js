@@ -13,7 +13,7 @@ export function createModal(dialog, { onOpen, onClosed, initialFocus } = {}) {
     if (dialog.open) return;
     trigger = fromEl || document.activeElement;
     dialog.showModal();
-    lockScroll();
+    lockScroll('modal');
     onOpen?.();
     const focusEl = typeof initialFocus === 'function' ? initialFocus() : dialog.querySelector(initialFocus || 'input, button:not([data-modal-close])');
     focusEl?.focus({ preventScroll: true });
@@ -26,7 +26,7 @@ export function createModal(dialog, { onOpen, onClosed, initialFocus } = {}) {
   function finish() {
     dialog.close();
     gsap.set([dialog, panel], { clearProps: 'opacity,transform' });
-    unlockScroll();
+    unlockScroll('modal');
     closing = false;
     onClosed?.();
     if (trigger && document.contains(trigger)) trigger.focus({ preventScroll: true });

@@ -1,5 +1,0 @@
-/* PHASE 1 PREVIEW ONLY — delete with the preview section in Phase 2. */
-.dev-preview__row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
-.dev-preview__dark { background: var(--ink); padding: 24px; border-radius: var(--radius-card); }
-.dev-preview__tabs { margin-top: 48px; }
-.dev-preview__cards { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }

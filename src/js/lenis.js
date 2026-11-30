@@ -30,11 +30,17 @@ export function scrollToTarget(target, { offset, immediate = false, onComplete }
   }
 }
 
-export function lockScroll() {
+// Reference-counted scroll lock (menu + modals can overlap briefly).
+const locks = new Set();
+export function lockScroll(reason = 'default') {
+  locks.add(reason);
   lenis?.stop();
-  document.body.classList.add('is-locked');
+  document.body.classList.add('is-locked', `is-${reason}-open`);
 }
-export function unlockScroll() {
+export function unlockScroll(reason = 'default') {
+  locks.delete(reason);
+  document.body.classList.remove(`is-${reason}-open`);
+  if (locks.size) return;
   document.body.classList.remove('is-locked');
   lenis?.start();
 }

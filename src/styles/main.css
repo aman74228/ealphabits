@@ -4,4 +4,5 @@
 @import './sections/header.css';
 @import './sections/footer.css';
 @import './sections/modal.css';
-@import './sections/dev-preview.css'; /* TODO: remove in Phase 2 */
+@import './sections/hero.css';
+@import './sections/logos.css';

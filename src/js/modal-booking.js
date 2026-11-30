@@ -30,10 +30,8 @@ const monthKey = (day) => { const d = new Date(day); return Date.UTC(d.getUTCFul
 
 function slotsFor(day) {
   const out = [];
-  const earliest = Date.now() + B.minLeadMinutes * 60_000;
   for (let m = B.startHour * 60; m + B.slotMinutes <= B.endHour * 60; m += B.slotMinutes) {
-    const startUTC = day + m * 60_000 - OFFSET_MS;
-    if (startUTC >= earliest) out.push(startUTC);
+    out.push(day + m * 60_000 - OFFSET_MS);
   }
   return out;
 }
@@ -57,6 +55,8 @@ export function initBookingModal() {
   const slotError = dialog.querySelector('[data-slot-error]');
   const submitBtn = dialog.querySelector('[data-submit]');
   const confirmText = dialog.querySelector('[data-confirm-text]');
+  const progressBar = dialog.querySelector('[data-progress-bar]');
+  const slotsScroll = dialog.querySelector('[data-slots-scroll]');
 
   let step = 1;
   let completed = false;
@@ -85,11 +85,7 @@ export function initBookingModal() {
     const to = steps[n - 1];
     const dir = n > step ? 1 : -1;
     step = n;
-    progress.forEach((li, i) => {
-      li.toggleAttribute('aria-current', i === n - 1);
-      if (i === n - 1) li.setAttribute('aria-current', 'step');
-      li.classList.toggle('is-done', i < n - 1);
-    });
+    setProgress(n);
     const swap = () => {
       from.classList.remove('is-active');
       to.classList.add('is-active');
@@ -108,12 +104,20 @@ export function initBookingModal() {
     form.reset();
     form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
     form.querySelectorAll('.field__error').forEach((el) => { el.textContent = ''; });
-    selectedDay = null; slotInput.value = ''; completed = false;
+    selectedDay = null; slotInput.value = ''; completed = false; submitBtn.disabled = true;
     steps.forEach((s, i) => s.classList.toggle('is-active', i === 0));
     step = 1;
-    progress.forEach((li, i) => { li.classList.remove('is-done'); if (i === 0) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    setProgress(1);
     buildCalendarRange();
     renderSlots();
+  }
+
+  function setProgress(n) {
+    progress.forEach((li, i) => {
+      if (i === n - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.classList.toggle('is-done', i < n - 1);
+    });
+    progressBar.style.transform = `scaleX(${n / steps.length})`;
   }
 
   // Validation ------------------------------------------------------------
@@ -149,8 +153,10 @@ export function initBookingModal() {
 
   // Calendar --------------------------------------------------------------
   function buildCalendarRange() {
-    firstDay = istToday();
-    lastDay = firstDay + (B.daysAhead - 1) * DAY_MS;
+    // No same-day bookings: the earliest bookable day is the next working day (IST).
+    firstDay = istToday() + DAY_MS;
+    while (isWeekend(firstDay)) firstDay += DAY_MS;
+    lastDay = istToday() + B.daysAhead * DAY_MS;
     focusDay = availableDays()[0] ?? firstDay;
     viewMonth = monthKey(focusDay);
     renderCalendar();
@@ -219,6 +225,7 @@ export function initBookingModal() {
 
   async function selectDay(day) {
     selectedDay = day; focusDay = day; slotInput.value = ''; slotError.textContent = '';
+    submitBtn.disabled = true;
     grid.querySelectorAll('.cal__day').forEach((b) => {
       const on = Number(b.dataset.day) === day;
       b.setAttribute('aria-pressed', String(on));
@@ -259,14 +266,25 @@ export function initBookingModal() {
       frag.appendChild(b);
     });
     slotsWrap.replaceChildren(frag);
+    slotsWrap.scrollTop = 0;
+    updateScrollHint();
     if (!prefersReducedMotion()) gsap.from(slotsWrap.children, { autoAlpha: 0, y: 6, duration: 0.3, stagger: 0.015, clearProps: 'all' });
   }
+  // Bottom fade + hint while the slot list has more content below.
+  function updateScrollHint() {
+    const more = slotsWrap.scrollHeight - slotsWrap.clientHeight - slotsWrap.scrollTop > 4;
+    slotsScroll.classList.toggle('has-more', more);
+  }
+  slotsWrap.addEventListener('scroll', updateScrollHint, { passive: true });
+  new ResizeObserver(updateScrollHint).observe(slotsWrap);
+
   slotsWrap.addEventListener('click', (e) => {
     const b = e.target.closest('.slot');
     if (!b) return;
     slotsWrap.querySelectorAll('.slot').forEach((s) => s.setAttribute('aria-pressed', String(s === b)));
     slotInput.value = b.dataset.slot;
     slotError.textContent = '';
+    submitBtn.disabled = false;
   });
 
   // Submit -----------------------------------------------------------------
@@ -289,7 +307,7 @@ export function initBookingModal() {
       timeZone: visitorTZ,
       source: fd.get('source'),
     };
-    submitBtn.setAttribute('aria-disabled', 'true');
+    submitBtn.disabled = true;
     submitBtn.querySelector('.btn__label').textContent = 'Booking…';
     try {
       const res = await submitBooking(payload);
@@ -305,11 +323,12 @@ export function initBookingModal() {
       slotError.textContent = 'Something went wrong. Please try again, or message us on WhatsApp.';
       console.error(err);
     } finally {
-      submitBtn.removeAttribute('aria-disabled');
+      submitBtn.disabled = !slotInput.value;
       submitBtn.querySelector('.btn__label').textContent = 'Confirm booking';
     }
   });
 
   steps[0].classList.add('is-active');
+  setProgress(1);
   buildCalendarRange();
 }

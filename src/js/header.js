@@ -1,4 +1,5 @@
-// Sticky header: hide on scroll down, show on scroll up. Mobile menu + dropdowns.
+// Sticky header: hide on scroll down, show on scroll up. Full-screen mobile menu + dropdowns.
+import { lockScroll, unlockScroll } from './lenis.js';
 export function initHeader() {
   const header = document.querySelector('[data-header]');
   if (!header) return;
@@ -31,10 +32,15 @@ export function initHeader() {
   const toggle = header.querySelector('[data-nav-toggle]');
   const menu = header.querySelector('[data-nav-menu]');
   const desktop = window.matchMedia('(min-width: 992px)');
+  const outside = () => [document.querySelector('main'), document.querySelector('.site-footer'), document.querySelector('.wa-float'), header.querySelector('.topbar')].filter(Boolean);
   const setMenu = (open) => {
+    if (menu.classList.contains('is-open') === open) return;
     toggle.setAttribute('aria-expanded', String(open));
     menu.classList.toggle('is-open', open);
     toggle.querySelector('.visually-hidden').textContent = open ? 'Close menu' : 'Menu';
+    // Full-screen overlay: lock page scroll (pauses Lenis) and make the page behind inert.
+    outside().forEach((el) => { el.inert = open; });
+    if (open) { header.classList.remove('is-hidden'); lockScroll('menu'); } else { unlockScroll('menu'); }
   };
   toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
   desktop.addEventListener('change', () => setMenu(false));

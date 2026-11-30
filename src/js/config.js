@@ -19,7 +19,7 @@ export const CONFIG = {
     startHour: 10,          // 10:00 IST
     endHour: 18,            // last slot ends 18:00 IST
     slotMinutes: 30,
-    minLeadMinutes: 120,    // don't offer slots starting within the next 2 hours
+    // Earliest bookable day = next working day (no same-day bookings).
   },
 };
 

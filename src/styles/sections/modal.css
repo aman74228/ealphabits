@@ -14,6 +14,7 @@
   box-shadow: 0 30px 80px -30px rgba(19,19,19,.5);
 }
 @media (min-width: 768px) { .modal__panel { padding: 36px 36px 32px; } }
+
 .modal__close {
   position: absolute; top: 12px; right: 12px; z-index: 2;
   display: grid; place-items: center; width: 44px; height: 44px;
@@ -27,15 +28,35 @@
 /* Booking */
 .booking .modal__panel { width: min(100% - 24px, 640px); }
 .booking__title { font-size: var(--fs-h3-lg); line-height: var(--lh-h3-lg); padding-right: 48px; }
-.booking__progress { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 16px 0 24px; font-size: var(--fs-small); color: var(--text-muted); }
+
+/* Steps: "1 Your details · 2 Pick a time · 3 Confirmed" + thin progress bar. Never wraps. */
+.booking__steps { margin: 20px 0 24px; }
+.booking__progress { display: flex; align-items: center; flex-wrap: nowrap; gap: 0; font-size: var(--fs-small); color: var(--text-muted); white-space: nowrap; }
 .booking__progress li { display: inline-flex; align-items: center; gap: 8px; }
-.booking__progress span {
+.booking__progress li + li::before { content: '·'; margin: 0 12px; color: var(--text-light); }
+.booking__num {
   display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
-  border: 1px solid var(--border); font-size: .75rem; font-weight: 600;
+  border: 1px solid var(--border); font-size: .75rem; font-weight: 600; flex: none;
+  transition: background-color var(--dur-ui), color var(--dur-ui), border-color var(--dur-ui);
 }
 .booking__progress li[aria-current="step"] { color: var(--ink); font-weight: 600; }
-.booking__progress li[aria-current="step"] span,
-.booking__progress li.is-done span { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+.booking__progress li[aria-current="step"] .booking__num,
+.booking__progress li.is-done .booking__num { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+.booking__bar { height: 2px; margin-top: 12px; background: var(--border-soft); border-radius: 2px; overflow: hidden; }
+.booking__bar span {
+  display: block; height: 100%; background: var(--ink); border-radius: inherit;
+  transform-origin: left center; transform: scaleX(.3333);
+  transition: transform 450ms var(--ease-out);
+}
+@media (max-width: 767px) {
+  /* Compact "1 · 2 · 3": labels stay for screen readers only */
+  .booking__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .booking__progress li + li::before { margin: 0 8px; }
+  .booking__steps { margin: 16px 0 24px; }
+}
+
+/* Focus ring inside modals: ink, not orange. Red is reserved for validation errors. */
+.modal :focus-visible { outline-color: var(--ink); }
 
 .booking__viewport { overflow: hidden; margin: -4px; padding: 4px; }
 .booking__track { display: flex; align-items: flex-start; will-change: transform; }
@@ -50,7 +71,8 @@
   transition: border-color var(--dur-ui), box-shadow var(--dur-ui);
 }
 .field input:hover, .field select:hover { border-color: #bdbdbd; }
-.field input:focus-visible, .field select:focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--orange-tint); }
+.field input:focus-visible, .field select:focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(19, 19, 19, .12); }
+.field input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px rgba(180, 35, 24, .15); }
 .field input[aria-invalid="true"] { border-color: var(--danger); }
 .field__phone { display: grid; grid-template-columns: 108px 1fr; gap: 8px; }
 .field__error { min-height: 0; font-size: .8125rem; color: var(--danger); }
@@ -81,7 +103,22 @@
 
 .slots__title { font-weight: 600; color: var(--ink); }
 .slots__tz { font-size: .8125rem; color: var(--text-muted); margin: 2px 0 10px; }
-.slots__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; max-height: 300px; overflow-y: auto; padding: 2px; }
+.slots__scroll { position: relative; }
+.slots__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; max-height: 300px; overflow-y: auto; padding: 2px 2px 8px; overscroll-behavior: contain; }
+.slots__scroll::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), var(--bg-white) 80%);
+  opacity: 0; transition: opacity var(--dur-ui);
+}
+.slots__hint {
+  position: absolute; left: 50%; bottom: 6px; z-index: 1; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  font-size: .75rem; font-weight: 600; color: var(--text-muted); pointer-events: none;
+  opacity: 0; transition: opacity var(--dur-ui);
+}
+.slots__hint svg { animation: hint-bob 1.6s ease-in-out infinite; }
+@keyframes hint-bob { 50% { transform: translateY(2px); } }
+.slots__scroll.has-more::after, .slots__scroll.has-more .slots__hint { opacity: 1; }
 .slot {
   display: grid; gap: 0; min-height: 44px; padding: 6px 8px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--bg-white); color: var(--ink);
@@ -103,3 +140,19 @@
 .video-modal__panel { width: min(100% - 24px, 1040px); padding: 0; background: var(--ink); overflow: hidden; }
 .video-modal__frame { aspect-ratio: 16 / 9; display: grid; place-items: center; color: var(--text-light); }
 .video-modal__frame iframe { width: 100%; height: 100%; border: 0; }
+
+/* Mobile sheet — kept last so it wins over the base panel rules above */
+@media (max-width: 767px) {
+  /* Full-height sheet on mobile */
+  .booking { place-items: stretch; }
+  .booking .modal__panel {
+    width: 100%; min-height: 100vh; min-height: 100dvh; margin: 0; border-radius: 0;
+    padding: 24px var(--gutter) max(24px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column;
+  }
+  .booking .modal__close { top: 16px; right: 12px; }
+  .booking .booking__form, .booking .booking__viewport { flex: 1; display: flex; flex-direction: column; }
+  .booking .booking__track { flex: 1; }
+  .slots__list { max-height: 260px; }
+  .booking__title { font-size: 1.375rem; line-height: 1.3; }
+}

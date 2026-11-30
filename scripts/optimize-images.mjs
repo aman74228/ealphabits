@@ -1,10 +1,11 @@
-// Generates AVIF + WebP siblings for every raster in /public/images.
-// Run: npm run images. Originals are kept as <picture> fallbacks.
+// Source originals live in /assets-src/images (not shipped).
+// This writes optimised AVIF + WebP into /public/images (shipped). Run: npm run images
 import sharp from 'sharp';
-import { readdir, stat } from 'node:fs/promises';
-import { join, extname } from 'node:path';
+import { readdir, stat, mkdir, copyFile } from 'node:fs/promises';
+import { join, extname, dirname, relative } from 'node:path';
 
-const ROOT = 'public/images';
+const SRC = 'assets-src/images';
+const OUT = 'public/images';
 const MAX_W = { clients: 320, certs: 480, blog: 1000, default: 1400 };
 const RASTER = new Set(['.png', '.jpg', '.jpeg', '.webp']);
 
@@ -18,15 +19,16 @@ async function walk(dir) {
   return out;
 }
 
-for (const file of await walk(ROOT)) {
+for (const file of await walk(SRC)) {
+  const rel = relative(SRC, file);
   const ext = extname(file).toLowerCase();
-  if (!RASTER.has(ext) || /\.(min)\./.test(file)) continue;
-  const base = file.slice(0, -ext.length);
-  const group = file.split('/')[2];
-  const width = MAX_W[group] ?? MAX_W.default;
+  const target = join(OUT, rel);
+  await mkdir(dirname(target), { recursive: true });
+  if (!RASTER.has(ext)) { await copyFile(file, target); console.log('→', rel); continue; } // svg etc.
+  const base = target.slice(0, -ext.length);
+  const width = MAX_W[rel.split('/')[0]] ?? MAX_W.default;
   const img = sharp(file).resize({ width, withoutEnlargement: true });
-  if (ext !== '.webp') await img.clone().webp({ quality: 78 }).toFile(`${base}.webp`);
-  else await img.clone().webp({ quality: 78 }).toFile(`${base}.min.webp`);
+  await img.clone().webp({ quality: 78 }).toFile(`${base}.webp`);
   await img.clone().avif({ quality: 55 }).toFile(`${base}.avif`);
-  console.log('✓', file);
+  console.log('✓', rel);
 }

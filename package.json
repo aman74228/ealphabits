@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:file": "vite build --config vite.single.config.js",
     "preview": "vite preview",
     "images": "node scripts/optimize-images.mjs"
   },
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "sharp": "^0.35.6",
-    "vite": "^6.4.6"
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
   }
 }
