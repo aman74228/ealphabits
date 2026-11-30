@@ -1,7 +1,8 @@
 // Hero rotator (§4.1). All four slides are already in the HTML; this only
 // switches which one is active.
-//  - Word: vertical masked slide; the slot's width tweens so the trailing
-//    "across every operation." glides instead of jumping.
+//  - Word: BetterUp-style reel in a FIXED-width slot (longest word + padding), so
+//    "Smarter" and "across every operation." never move. The reel slides up one row
+//    per slide; neighbours fade to 25%; clone rows make the loop seamless.
 //  - Sub-line/CTA and visual cross-fade in sync; each visual plays its own timeline.
 //  - 4.5s per slide, progress shown in the active dot. Pauses on hover, focus,
 //    tap, the pause button, when off-screen and when the tab is hidden.
@@ -17,12 +18,13 @@ export function initHero() {
 
   const title = root.querySelector('.hero__title');
   const slot = root.querySelector('[data-hero-slot]');
-  const words = [...slot.querySelectorAll('.hero__word')];
+  const reel = slot.querySelector('[data-hero-reel]');
+  const rows = [...reel.querySelectorAll('.hero__word')];          // incl. clones
+  const words = rows.filter((w) => !w.hasAttribute('data-clone'));  // real words (row = index + 1)
   const slides = [...root.querySelectorAll('.hero__slide')];
   const visuals = [...root.querySelectorAll('.hero__visual')];
   const dots = [...root.querySelectorAll('.hero__dot')];
   const pauseBtn = root.querySelector('[data-hero-pause]');
-  const tail = root.querySelector('.hero__fixed--end');
   const count = slides.length;
 
   const reduce = prefersReducedMotion();
@@ -31,6 +33,7 @@ export function initHero() {
   let index = 0;
   let timer = null;      // progress tween on the active dot
   let switching = null;  // current slide-change timeline
+  const pos = { p: 0 };  // reel position (0..count); row of word i is i + 1
   const state = { hover: false, focus: false, user: false, offscreen: false, hidden: document.hidden };
 
   // ---- Accessibility state for inactive slides --------------------------
@@ -41,16 +44,21 @@ export function initHero() {
     dots.forEach((d, n) => { if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
   }
 
-  // ---- Fit line 2 ("[longest word] across every operation.") on one line ≥768px
-  const wide = window.matchMedia('(min-width: 768px)');
-  function fitTitle() {
-    title.style.removeProperty('--hero-fit');
-    if (!wide.matches) return;
+  // ---- Fixed slot width = widest word + padding (measured once fonts are ready) --
+  function sizeSlot() {
     const fs = parseFloat(getComputedStyle(title).fontSize);
-    const longest = Math.max(...words.map((w) => w.getBoundingClientRect().width));
-    const lineW = longest + tail.getBoundingClientRect().width + fs * 0.3;
-    const avail = title.clientWidth;
-    if (lineW > avail) title.style.setProperty('--hero-fit', `${Math.floor(fs * (avail / lineW) * 100) / 100}px`);
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+    title.appendChild(probe);
+    const widest = Math.max(...words.map((w) => { probe.textContent = w.textContent; return probe.getBoundingClientRect().width; }));
+    probe.remove();
+    title.style.setProperty('--slot-w', `${((widest / fs) + 0.8).toFixed(3)}em`); // + 0.4em padding each side
+  }
+
+  // Reel: position + per-row opacity from distance to the active row.
+  function renderReel(p) {
+    reel.style.setProperty('--p', p);
+    rows.forEach((r, k) => { r.style.opacity = Math.max(0.25, 1 - Math.abs(k - (p + 1)) * 0.75); });
   }
 
   // ---- Slide change ---------------------------------------------------------
@@ -70,32 +78,26 @@ export function initHero() {
     const finish = () => {
       [wOut, sOut, vOut].forEach((el) => el.classList.remove('is-active'));
       [wIn, sIn, vIn].forEach((el) => el.classList.add('is-active'));
-      slot.classList.remove('is-animating');
-      wOut.classList.remove('is-leaving'); wIn.classList.remove('is-entering');
-      gsap.set([wOut, wIn, sOut, sIn, vOut, vIn, slot], { clearProps: 'all' });
+      if (pos.p >= count) pos.p -= count; // wrapped onto the clone rows → snap back seamlessly
+      renderReel(pos.p);
+      gsap.set([sOut, sIn, vOut, vIn], { clearProps: 'all' });
     };
 
+    // Forward wrap (last → first) scrolls onto the clone of the first word, then snaps.
+    const target = next === 0 && prev === count - 1 ? count : next;
+
     if (!animate || reduce) {
+      pos.p = next;
       finish();
       vtl[next]?.restart(true);
       return;
     }
 
-    // Lock the slot's current width, then let both words float in the mask.
-    const fromW = slot.getBoundingClientRect().width;
-    const toW = wIn.getBoundingClientRect().width;
-    gsap.set(slot, { width: fromW });
-    slot.classList.add('is-animating');
-    wOut.classList.add('is-leaving');
-    wIn.classList.add('is-entering');
-
     vIn.classList.add('is-active');
     vtl[next]?.restart(true);
 
     switching = gsap.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: finish })
-      .to(slot, { width: toW, duration: 0.75 }, 0)
-      .to(wOut, { yPercent: -100, opacity: 0, duration: 0.6 }, 0)
-      .fromTo(wIn, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7 }, 0.08)
+      .to(pos, { p: target, duration: 0.8, onUpdate: () => renderReel(pos.p) }, 0)
       .to(sOut, { autoAlpha: 0, y: -8, duration: 0.35, ease: 'power2.in' }, 0)
       .fromTo(sIn, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 0.25)
       .fromTo(vIn, { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 0.05)
@@ -160,11 +162,9 @@ export function initHero() {
   // ---- Init -------------------------------------------------------------------
   root.classList.toggle('is-static', reduce);
   applyA11y(0);
-  fitTitle();
-  document.fonts?.ready.then(fitTitle);
-  let rz;
-  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(fitTitle, 120); });
-  wide.addEventListener('change', fitTitle);
+  renderReel(0);
+  sizeSlot();
+  document.fonts?.ready.then(sizeSlot);
 
   vtl[0]?.restart(true);
   startTimer();

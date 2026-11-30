@@ -318,7 +318,9 @@
         <!-- TODO(client): brief says "six things" but lists four. Build has 4; add the other 2 here when supplied (§7 item 1). -->
         <h1 class="hero__title" id="hero-title">
           <span class="hero__fixed hero__fixed--start">Smarter</span>
-          <span class="hero__line"><span class="hero__slot" data-hero-slot><span class="hero__word is-active" data-index="0">detections</span> <span class="hero__word" data-index="1" aria-hidden="true">access</span> <span class="hero__word" data-index="2" aria-hidden="true">documentation</span> <span class="hero__word" data-index="3" aria-hidden="true">workflows</span></span> <span class="hero__fixed hero__fixed--end">across every operation.</span></span>
+          <!-- Fixed-width slot: only the reel inside moves. Neighbour rows are aria-hidden duplicates. -->
+          <span class="hero__slot" data-hero-slot><span class="hero__reel" data-hero-reel><span class="hero__word" data-clone aria-hidden="true">workflows</span> <span class="hero__word is-active" data-index="0">detections</span> <span class="hero__word" data-index="1" aria-hidden="true">access</span> <span class="hero__word" data-index="2" aria-hidden="true">documentation</span> <span class="hero__word" data-index="3" aria-hidden="true">workflows</span> <span class="hero__word" data-clone aria-hidden="true">detections</span> <span class="hero__word" data-clone aria-hidden="true">access</span></span></span>
+          <span class="hero__fixed hero__fixed--end">across every operation.</span>
         </h1>
 
         <div class="hero__body">

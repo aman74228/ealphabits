@@ -7,61 +7,76 @@
 .hero__inner { position: relative; isolation: isolate; display: grid; gap: 28px; align-items: center; }
 .hero__title, .hero__body { position: relative; z-index: 2; }
 @media (min-width: 992px) {
-  .hero__inner { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); column-gap: 56px; row-gap: 40px; }
+  .hero__inner { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); column-gap: 56px; row-gap: 32px; }
   .hero__title { grid-column: 1 / -1; }
 }
 
 /* --- Headline -------------------------------------------------------------
-   Mobile: three lines — "Smarter" / [word] / "across every operation."
-   ≥768: "Smarter" / [word] + "across every operation." on one line; the slot's
-   width animates so the trailing words glide. Font size is capped so line 2 fits
-   with the longest word ("documentation"); --hero-fit is set by JS. */
+   "Smarter [slot] across every operation." — BetterUp-style reel.
+   The slot has a FIXED width (longest word + padding, measured, see JS) so the fixed
+   words never move. Inside it a vertical reel shows the active word at full opacity
+   with the previous/next words faded above/below, cut by a soft mask.
+   Measured (Neue Einstellung): Smarter 3.392em, space 0.24em, "documentation" 6.438em,
+   "across every operation." 10.069em → desktop line = 3.392 + .3 + 7.24 + .3 + 10.069
+   ≈ 21.3em, so 54px fits in 1150px (container 1200px).
+   Mobile/tablet (<992): three lines; size so the 10.07em tail fits one line. */
 .hero__title {
-  /* Mobile: sized so "across every operation." (10.07em wide) fits one line → 3 lines total.
-     (100vw − 2×20px gutter) / 10.4em ≈ 32px @375, 31px @360. */
-  --hero-fs: clamp(1.625rem, calc((100vw - 40px) / 10.4), 2.5rem);
-  font-size: var(--hero-fs);
+  --row: calc(var(--lh-h1) * 1em);      /* one reel row = one line box */
+  --s: 2;                               /* slot height in rows (mobile): half a neighbour row each side */
+  font-size: clamp(1.625rem, calc((100vw - 40px) / 10.4), 3.25rem);
   line-height: var(--lh-h1);
   font-weight: 500;
   letter-spacing: -0.02em;
-  text-wrap: initial;
 }
-.hero__fixed--start, .hero__fixed--end { display: block; }
-.hero__fixed--end { white-space: nowrap; }
-.hero__line { display: block; }
+.hero__fixed { display: block; white-space: nowrap; }
 .hero__slot {
-  position: relative;
-  display: grid;             /* words stack in one cell */
-  justify-items: start;
-  height: calc(1em * var(--lh-h1));
-  overflow: clip;            /* the mask for the vertical slide */
-  overflow-clip-margin: 0.08em;
+  position: relative; display: block; overflow: hidden;
+  height: calc(var(--s) * var(--row));
   color: var(--orange);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%);
 }
-.hero__word {
-  grid-area: 1 / 1;
-  white-space: nowrap;
-  line-height: inherit;
+/* Subtle tint behind the active row so the fixed-width box reads as intentional */
+.hero__slot::before {
+  content: ''; position: absolute; left: 0; right: 0;
+  top: calc((var(--s) - 1) / 2 * var(--row)); height: var(--row);
+  border-radius: 0.18em; background: rgba(232, 98, 42, 0.08);
+}
+.hero__reel {
+  --p: 0; /* reel position: active real word index (JS tweens this) */
+  position: relative; display: block;
+  transform: translateY(calc((var(--s) / 2 - var(--p) - 1.5) * var(--row)));
   will-change: transform;
 }
-/* Only the active word is in flow (so the slot sizes to it, even without JS). */
-.hero__word:not(.is-active) { position: absolute; top: 0; left: 0; visibility: hidden; }
-.hero__slot.is-animating .hero__word { position: absolute; top: 0; left: 0; }
-.hero__slot.is-animating .hero__word.is-entering,
-.hero__slot.is-animating .hero__word.is-leaving { visibility: visible; }
+.hero__word {
+  display: block; height: var(--row); line-height: var(--lh-h1);
+  white-space: nowrap; padding-inline: 0.3em; opacity: 0.25;
+}
+.hero__word.is-active { opacity: 1; }
 
-@media (min-width: 768px) {
-  .hero__title { --hero-fs: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); font-size: min(var(--hero-fs), var(--hero-fit, 100vw)); }
-  .hero__line { white-space: nowrap; }
-  .hero__slot { display: inline-grid; vertical-align: top; }
-  .hero__fixed--end { display: inline; }
+@media (min-width: 992px) {
+  .hero__title {
+    --s: 2.2;
+    /* min(54px, container / 21.4em): never wider than the container */
+    font-size: min(3.375rem, calc((min(100vw, 1248px) - 48px) / 21.4));
+    display: flex; align-items: center; gap: 0.3em; white-space: nowrap;
+  }
+  .hero__slot {
+    flex: none;
+    width: var(--slot-w, 7.24em);       /* JS sets the measured width */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 27%, #000 73%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 27%, #000 73%, transparent 100%);
+  }
+  .hero__word { text-align: center; padding-inline: 0; }
 }
 
 /* --- Copy (sub-line + CTA) — slides stacked in one grid cell: no layout shift */
 .hero__body { display: grid; gap: 28px; align-content: start; }
 @media (min-width: 992px) {
-  /* Dots ~40px under the CTA; the visual is vertically centred against this column. */
-  .hero__body { gap: 40px; align-self: center; }
+  /* Headline → sub-line 32px (row-gap). Text column and visual both start under the
+     headline; dots ~40px under the CTA. */
+  .hero__body { gap: 40px; align-self: start; }
+  .hero__stage { align-self: start; }
 }
 .hero__copy { display: grid; }
 .hero__slide { grid-area: 1 / 1; display: grid; gap: 24px; align-content: start; justify-items: start; }
