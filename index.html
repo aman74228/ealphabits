@@ -1487,6 +1487,13 @@
       </div>
     </section>
     <!-- PHASE4:END -->
+
+    <!-- ============================== CONTACT (shared component, inline) ============================== -->
+    <section class="section section--white contact-section" id="contact" aria-labelledby="ct-title">
+      <div class="container">
+        <!-- @include contact p=ct source=inline-footer variant=inline -->
+      </div>
+    </section>
   </main>
 
   <!-- ============================== FOOTER (§4.13) ============================== -->
@@ -1569,128 +1576,12 @@
   </aside>
 
   <!-- ============================== BOOKING MODAL (§5) ============================== -->
-  <dialog class="modal booking" id="booking-modal" aria-labelledby="booking-title" data-booking>
-    <div class="modal__panel">
-      <button class="modal__close" type="button" data-modal-close aria-label="Close booking form">
+  <dialog class="modal contact-modal" id="booking-modal" aria-labelledby="bk-title" data-booking>
+    <div class="modal__panel contact-modal__panel">
+      <button class="modal__close modal__close--light" type="button" data-modal-close aria-label="Close contact form">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
-
-      <div class="booking__head">
-        <h2 id="booking-title" class="booking__title">Book a free consultation</h2>
-        <div class="booking__steps">
-          <ol class="booking__progress" role="list" aria-label="Booking steps">
-            <li data-progress="1" aria-current="step"><span class="booking__num"><span class="booking__digit">1</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="booking__label">Your details</span></li>
-            <li data-progress="2"><span class="booking__num"><span class="booking__digit">2</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="booking__label">Pick a time</span></li>
-            <li data-progress="3"><span class="booking__num"><span class="booking__digit">3</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="booking__label">Confirmed</span></li>
-          </ol>
-          <div class="booking__bar" aria-hidden="true"><span data-progress-bar></span></div>
-        </div>
-      </div>
-
-      <form class="booking__form" novalidate data-booking-form>
-        <input type="hidden" name="source" value="" data-booking-source />
-        <input type="hidden" name="slot" value="" data-booking-slot />
-
-        <div class="booking__viewport">
-          <div class="booking__track" data-booking-track>
-            <!-- Step 1: details -->
-            <fieldset class="booking__step" data-step="1">
-              <legend class="visually-hidden">Step 1 of 3: Your details</legend>
-              <div class="field">
-                <label for="bk-name">Name</label>
-                <input id="bk-name" name="name" type="text" autocomplete="name" required aria-describedby="bk-name-err" />
-                <p class="field__error" id="bk-name-err"></p>
-              </div>
-              <div class="field">
-                <label for="bk-company">Company</label>
-                <input id="bk-company" name="company" type="text" autocomplete="organization" required aria-describedby="bk-company-err" />
-                <p class="field__error" id="bk-company-err"></p>
-              </div>
-              <div class="field">
-                <label for="bk-email">Work email</label>
-                <input id="bk-email" name="email" type="email" autocomplete="email" required aria-describedby="bk-email-err" />
-                <p class="field__error" id="bk-email-err"></p>
-              </div>
-              <div class="field">
-                <label for="bk-phone">Phone</label>
-                <div class="field__phone">
-                  <label class="visually-hidden" for="bk-cc">Country code</label>
-                  <select id="bk-cc" name="countryCode" autocomplete="tel-country-code">
-                    <option value="+91" selected>🇮🇳 +91</option>
-                    <option value="+1">🇺🇸 +1</option>
-                    <option value="+44">🇬🇧 +44</option>
-                    <option value="+971">🇦🇪 +971</option>
-                    <option value="+966">🇸🇦 +966</option>
-                    <option value="+974">🇶🇦 +974</option>
-                    <option value="+65">🇸🇬 +65</option>
-                    <option value="+61">🇦🇺 +61</option>
-                    <option value="+49">🇩🇪 +49</option>
-                    <option value="+33">🇫🇷 +33</option>
-                    <option value="+31">🇳🇱 +31</option>
-                    <option value="+81">🇯🇵 +81</option>
-                    <option value="+27">🇿🇦 +27</option>
-                    <option value="+234">🇳🇬 +234</option>
-                  </select>
-                  <input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required aria-describedby="bk-phone-err" />
-                </div>
-                <p class="field__error" id="bk-phone-err"></p>
-              </div>
-              <div class="booking__actions">
-                <button class="btn btn--block" type="button" data-step-next>
-                  <span class="btn__label">Choose a time
-                    <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </button>
-              </div>
-            </fieldset>
-
-            <!-- Step 2: date + slot -->
-            <fieldset class="booking__step" data-step="2">
-              <legend class="visually-hidden">Step 2 of 3: Pick a date and time</legend>
-              <div class="cal" data-calendar>
-                <div class="cal__head">
-                  <button class="cal__nav" type="button" data-cal-prev aria-label="Previous month">
-                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </button>
-                  <p class="cal__month" aria-live="polite" data-cal-month></p>
-                  <button class="cal__nav" type="button" data-cal-next aria-label="Next month">
-                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </button>
-                </div>
-                <div class="cal__dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-                <div class="cal__grid" role="group" aria-label="Available dates" data-cal-grid></div>
-              </div>
-              <div class="slots">
-                <p class="slots__title" data-slots-title>Select a date to see times</p>
-                <p class="slots__tz" data-slots-tz></p>
-                <div class="slots__scroll" data-slots-scroll>
-                  <div class="slots__list" role="group" aria-label="Available times" data-slots></div>
-                  <p class="slots__hint" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Scroll for more times
-                  </p>
-                </div>
-              </div>
-              <p class="field__error booking__slot-error" data-slot-error role="alert"></p>
-              <div class="booking__actions booking__actions--split">
-                <button class="btn btn--secondary" type="button" data-step-back><span class="btn__label">Back</span></button>
-                <button class="btn" type="submit" data-submit disabled><span class="btn__label">Confirm booking</span></button>
-              </div>
-            </fieldset>
-
-            <!-- Step 3: confirmation -->
-            <div class="booking__step booking__done" data-step="3" tabindex="-1">
-              <svg class="booking__check" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-                <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2.5" />
-                <path d="M20 33l8 8 16-17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <h3 class="h3-sm">You're booked in.</h3>
-              <p data-confirm-text></p>
-              <button class="btn" type="button" data-modal-close><span class="btn__label">Done</span></button>
-            </div>
-          </div>
-        </div>
-      </form>
+      <!-- @include contact p=bk source=modal variant=modal -->
     </div>
   </dialog>
 

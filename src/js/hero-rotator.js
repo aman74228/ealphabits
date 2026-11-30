@@ -34,7 +34,7 @@ export function initHero() {
   let timer = null;      // progress tween on the active dot
   let switching = null;  // current slide-change timeline
   const pos = { p: 0 };  // reel position (0..count); row of word i is i + 1
-  const state = { hover: false, focus: false, user: false, offscreen: false, hidden: document.hidden };
+  const state = { hover: false, focus: false, user: false, offscreen: false, hidden: document.hidden, modal: false };
 
   // ---- Accessibility state for inactive slides --------------------------
   function applyA11y(i) {
@@ -105,7 +105,7 @@ export function initHero() {
   }
 
   // ---- Timer ----------------------------------------------------------------
-  const paused = () => state.hover || state.focus || state.user || state.offscreen || state.hidden;
+  const paused = () => state.hover || state.focus || state.user || state.offscreen || state.hidden || state.modal;
 
   function startTimer() {
     timer?.kill();
@@ -148,6 +148,9 @@ export function initHero() {
     if (entry.isIntersecting) vtl[index]?.resume(); else vtl[index]?.pause();
   }, { threshold: 0.15 }).observe(root);
   document.addEventListener('visibilitychange', () => { state.hidden = document.hidden; syncPlayState(); });
+  // No rotation behind an open modal (keeps the trigger slide active for focus return).
+  document.addEventListener('modal:open', () => { state.modal = true; syncPlayState(); });
+  document.addEventListener('modal:close', () => { state.modal = false; syncPlayState(); });
 
   // ---- Dots -------------------------------------------------------------------
   dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); startTimer(); }));

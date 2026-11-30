@@ -14,6 +14,7 @@ export function createModal(dialog, { onOpen, onClosed, initialFocus } = {}) {
     trigger = fromEl || document.activeElement;
     dialog.showModal();
     lockScroll('modal');
+    document.dispatchEvent(new CustomEvent('modal:open'));
     onOpen?.();
     const focusEl = typeof initialFocus === 'function' ? initialFocus() : dialog.querySelector(initialFocus || 'input, button:not([data-modal-close])');
     focusEl?.focus({ preventScroll: true });
@@ -29,7 +30,13 @@ export function createModal(dialog, { onOpen, onClosed, initialFocus } = {}) {
     unlockScroll('modal');
     closing = false;
     onClosed?.();
-    if (trigger && document.contains(trigger)) trigger.focus({ preventScroll: true });
+    document.dispatchEvent(new CustomEvent('modal:close'));
+    // Return focus to the trigger; if it can no longer take focus (e.g. inside an inert
+    // hero slide), fall back to the equivalent visible control.
+    const canFocus = (el) => el && document.contains(el) && !el.closest('[inert]') && el.offsetParent !== null;
+    const target = canFocus(trigger) ? trigger
+      : (trigger?.closest('[data-hero]')?.querySelector('.hero__slide.is-active .hero__cta') || null);
+    target?.focus({ preventScroll: true });
   }
 
   function close() {
@@ -40,6 +47,18 @@ export function createModal(dialog, { onOpen, onClosed, initialFocus } = {}) {
       .to(panel, { scale: 0.97, opacity: 0, y: 6, duration: 0.22, ease: 'power2.in' })
       .to(dialog, { opacity: 0, duration: 0.2 }, '<0.05');
   }
+
+  // Strict focus trap: Tab / Shift+Tab cycle inside the dialog (native <dialog> would
+  // otherwise hand focus to the browser UI at the end of the cycle).
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const items = [...dialog.querySelectorAll(FOCUSABLE)].filter((el) => el.offsetParent !== null && !el.closest('[inert]'));
+    if (!items.length) return;
+    const first = items[0]; const last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   // ESC fires `cancel`: animate instead of the instant native close.
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });

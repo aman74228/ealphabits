@@ -44,29 +44,39 @@ Before going live: replace the staging URL in `index.html` (canonical, `og:url`,
 
 | What | Where |
 |---|---|
-| WhatsApp number, social links, demo video URL, booking slot rules | `src/js/config.js` (single source; links in the page are filled from here) |
+| WhatsApp number, social links, demo video URL, booking slot rules, founder photo, Turnstile key | `src/js/config.js` (single source; links in the page are filled from here) |
 | All page copy | `index.html` — everything is static HTML (crawlable, readable without JS) |
 | Colours, fonts, spacing tokens | `src/styles/tokens.css` |
 | Section styles | `src/styles/sections/*.css` (one file per section) |
 | Meta title/description, OG/Twitter tags, JSON-LD | `<head>` of `index.html` |
 | FAQ answers | `index.html` §4.12 **and** the `FAQPage` JSON-LD in `<head>` — keep both identical |
 
-## Connect the booking backend
+## Contact form (modal + inline `#contact`)
 
-Every CTA (except "See how it works", blog links and "Watch the Demo") opens the booking modal and passes a `source` value (e.g. `hero-detections`, `what-we-do-cta`, `final-cta-consultation`) for lead attribution.
+One shared component, `src/partials/contact.html`, injected at build time by `vite.partials.js`:
 
-All backend calls go through **`src/js/booking/adapter.js`**:
+```html
+<!-- @include contact p=bk source=modal variant=modal -->        (inside the booking <dialog>)
+<!-- @include contact p=ct source=inline-footer variant=inline -->  (section#contact, last section before the footer)
+```
 
-- `fetchUnavailableSlots(dateISO)` → return booked-out slot start times (ISO strings) for an IST date. Currently returns `[]` (everything available).
-- `submitBooking(payload)` → send the booking. Currently logs to the console and returns `{ ok: true }`.
+`p` prefixes every id, so a page can hold more than one instance. **Service pages**: add the same `section#contact` block with the inline include (and the `<dialog>` block if the page has booking CTAs) — nothing else to wire.
 
-`payload` = `{ name, company, email, countryCode, phone, slot (ISO UTC start), timeZone (visitor), source }`.
+Flow: **step 1** details (name, company, email, phone, message) → `submitBooking()` captures the lead → **step 2 (optional)** pick a 30-min slot → `bookSlot()`, or **Skip** → **confirmation**. Every booking CTA (`[data-book]`) opens the modal and passes its `data-source` (e.g. `hero-detections`, `final-cta-consultation`); the inline form sends `source="inline-footer"`.
 
-Integration notes are in the file header:
-- **Cal.com**: `POST /v2/bookings` (attendee + metadata `{ company, source }`); availability via `GET /v2/slots`.
-- **Calendly**: no booking-create API — replace step 2 with the Calendly embed and prefill name/email/company/phone + `utm_source=source`.
-- **HubSpot**: Meetings scheduler, or Forms API v3 with the slot as a property.
-- **Webflow**: post to a native Webflow form; store the slot as text.
+## Connect the backend
+
+All calls go through **`src/js/booking/adapter.js`**:
+
+- `submitBooking(payload)` — step 1 lead. `payload = { name, company, email, countryCode, phone, message, source, timeZone, turnstileToken }`. Return `{ ok, leadId }`.
+- `bookSlot({ leadId, slot, timeZone, source, email, name })` — step 2, `slot` = ISO UTC start. Return `{ ok }`.
+- `fetchUnavailableSlots(dateISO)` — booked-out slot starts for an IST date (currently `[]`).
+
+Provider notes (Cal.com, Calendly, HubSpot, Webflow) are in the file header.
+
+**Cloudflare Turnstile**: set `CONFIG.TURNSTILE_SITE_KEY` in `src/js/config.js`. The widget then loads lazily into each form (`src/js/booking/turnstile.js`) and its token is sent as `turnstileToken`. **Verify it server-side** (`POST https://challenges.cloudflare.com/turnstile/v0/siteverify` with your secret) — the client-side token alone is not protection.
+
+**Founder photo**: set `CONFIG.CONTACT.photo` (e.g. `images/hardik-kamothi.webp`). It is loaded only when the modal opens or the inline form nears the viewport; "HK" initials show until then.
 
 Slot rules (in `config.js → BOOKING`): Mon–Fri, 10:00–18:00 IST, 30-minute slots, next 30 days, earliest = next working day, shown in the visitor's local time with IST noted.
 

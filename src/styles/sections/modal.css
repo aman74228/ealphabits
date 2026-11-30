@@ -1,4 +1,4 @@
-/* Modals (§5): native <dialog> + GSAP open/close. */
+/* Modals: native <dialog> + GSAP open/close. */
 .modal {
   width: 100%; max-width: none; height: 100%; max-height: none;
   margin: 0; padding: 0; border: 0; background: transparent;
@@ -6,7 +6,7 @@
   overscroll-behavior: contain;
 }
 .modal:not([open]) { display: none; }
-.modal::backdrop { background: rgba(19, 19, 19, .55); backdrop-filter: blur(4px); }
+.modal::backdrop { background: rgba(19, 19, 19, .6); backdrop-filter: blur(4px); }
 .modal__panel {
   position: relative; width: min(100% - 24px, 560px); margin: 24px auto;
   background: var(--bg-white); border-radius: var(--radius-card);
@@ -14,9 +14,8 @@
   box-shadow: 0 30px 80px -30px rgba(19,19,19,.5);
 }
 @media (min-width: 768px) { .modal__panel { padding: 36px 36px 32px; } }
-
 .modal__close {
-  position: absolute; top: 12px; right: 12px; z-index: 2;
+  position: absolute; top: 12px; right: 12px; z-index: 4;
   display: grid; place-items: center; width: 44px; height: 44px;
   border: 0; border-radius: 50%; background: var(--bg-soft); color: var(--ink);
   transition: background-color var(--dur-ui);
@@ -25,68 +24,7 @@
 .modal__close--light { background: rgba(255,255,255,.12); color: var(--on-dark); }
 .modal__close--light:hover { background: rgba(255,255,255,.25); }
 
-/* Booking */
-.booking .modal__panel { width: min(100% - 24px, 640px); }
-.booking__title { font-size: var(--fs-h3-lg); line-height: var(--lh-h3-lg); padding-right: 48px; }
-
-/* Steps: "1 Your details · 2 Pick a time · 3 Confirmed" + thin progress bar. Never wraps. */
-.booking__steps { margin: 20px 0 24px; }
-.booking__progress { display: flex; align-items: center; flex-wrap: nowrap; gap: 0; font-size: var(--fs-small); color: var(--text-muted); white-space: nowrap; }
-.booking__progress li { display: inline-flex; align-items: center; gap: 8px; }
-.booking__progress li + li::before { content: '·'; margin: 0 12px; color: var(--text-light); }
-.booking__num {
-  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
-  border: 1px solid var(--border); font-size: .75rem; font-weight: 600; flex: none;
-  transition: background-color var(--dur-ui), color var(--dur-ui), border-color var(--dur-ui);
-}
-.booking__progress li[aria-current="step"] { color: var(--ink); font-weight: 600; }
-.booking__num svg { display: none; }
-.booking__progress li.is-done .booking__num svg { display: block; }
-.booking__progress li.is-done .booking__digit { display: none; }
-.booking__progress li[aria-current="step"] .booking__num,
-.booking__progress li.is-done .booking__num { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
-.booking__bar { height: 2px; margin-top: 12px; background: var(--border-soft); border-radius: 2px; overflow: hidden; }
-.booking__bar span {
-  display: block; height: 100%; background: var(--ink); border-radius: inherit;
-  transform-origin: left center; transform: scaleX(.3333);
-  transition: transform 450ms var(--ease-out);
-}
-@media (max-width: 767px) {
-  /* Compact "1 · 2 · 3": labels stay for screen readers only */
-  .booking__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .booking__progress li + li::before { margin: 0 8px; }
-  .booking__steps { margin: 16px 0 24px; }
-}
-
-/* Focus ring inside modals: ink, not orange. Red is reserved for validation errors. */
-.modal :focus-visible { outline-color: var(--ink); }
-
-.booking__viewport { overflow: clip; margin: -4px; padding: 4px; } /* clip (not hidden) keeps position: sticky working */
-.booking__track { display: flex; align-items: flex-start; will-change: transform; }
-.booking__step { flex: 0 0 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
-.booking__track > .booking__step:not(.is-active) { display: none; }
-
-.field { display: grid; gap: 6px; margin-bottom: 14px; }
-.field label { font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
-.field input, .field select {
-  min-height: 48px; width: 100%; padding: 0 14px;
-  border: 1px solid var(--border); border-radius: var(--radius-btn); background: var(--bg-white); color: var(--ink);
-  transition: border-color var(--dur-ui), box-shadow var(--dur-ui);
-}
-.field input:hover, .field select:hover { border-color: #bdbdbd; }
-.field input:focus-visible, .field select:focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(19, 19, 19, .12); }
-.field input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px rgba(180, 35, 24, .15); }
-.field input[aria-invalid="true"] { border-color: var(--danger); }
-.field__phone { display: grid; grid-template-columns: 108px 1fr; gap: 8px; }
-.field__error { min-height: 0; font-size: .8125rem; color: var(--danger); }
-.field__error:empty { display: none; }
-.booking__actions { margin-top: 20px; }
-.booking__actions--split { display: flex; justify-content: space-between; gap: 12px; }
-.booking__actions--split .btn:last-child { flex: 1; }
-
-/* Calendar */
-.booking__step[data-step="2"] { display: grid; gap: 20px; }
-@media (min-width: 640px) { .booking__step[data-step="2"].is-active { grid-template-columns: 1.15fr 1fr; } .booking__step[data-step="2"] .booking__slot-error, .booking__step[data-step="2"] .booking__actions { grid-column: 1 / -1; } }
+/* Calendar + slots (shared; the dark contact component re-themes them in contact.css) */
 .cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .cal__month { font-weight: 600; color: var(--ink); }
 .cal__nav { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--ink); }
@@ -134,37 +72,7 @@
 .slot[aria-pressed="true"] small { color: var(--text-light); }
 .slots__empty { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--text-muted); }
 
-.booking__done { text-align: center; display: grid; justify-items: center; gap: 12px; padding: 12px 0 4px; }
-.booking__done:focus { outline: none; }
-.booking__check { color: var(--orange); }
-.booking__done p { max-width: 42ch; }
-
 /* Video */
 .video-modal__panel { width: min(100% - 24px, 1040px); padding: 0; background: var(--ink); overflow: hidden; }
 .video-modal__frame { aspect-ratio: 16 / 9; display: grid; place-items: center; color: var(--text-light); }
 .video-modal__frame iframe { width: 100%; height: 100%; border: 0; }
-
-/* Mobile sheet — kept last so it wins over the base panel rules above */
-@media (max-width: 767px) {
-  /* Full-height sheet on mobile */
-  .booking { place-items: stretch; }
-  .booking .modal__panel {
-    width: 100%; min-height: 100vh; min-height: 100dvh; margin: 0; border-radius: 0;
-    padding: 24px var(--gutter) max(24px, env(safe-area-inset-bottom));
-    display: flex; flex-direction: column;
-  }
-  .booking .modal__close { top: 16px; right: 12px; }
-  .booking .booking__form, .booking .booking__viewport { flex: 1; display: flex; flex-direction: column; }
-  .booking .booking__track { flex: 1; }
-  .slots__list { max-height: 260px; }
-  .booking__title { font-size: 1.375rem; line-height: 1.3; }
-  /* Sticky action footer inside the sheet: Back / Confirm always visible */
-  .booking__actions {
-    position: sticky; bottom: 0; z-index: 3;
-    margin: 16px calc(var(--gutter) * -1) calc(max(24px, env(safe-area-inset-bottom)) * -1);
-    padding: 12px var(--gutter) max(12px, env(safe-area-inset-bottom));
-    background: var(--bg-white); border-top: 1px solid var(--border-soft);
-    box-shadow: 0 -12px 24px -18px rgba(19,19,19,.25);
-  }
-  .booking__step[data-step="2"] { padding-bottom: 0; }
-}

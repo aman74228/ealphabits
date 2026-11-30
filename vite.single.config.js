@@ -3,6 +3,7 @@
 // too (browsers restrict file:// font loads); images stay as files next to the HTML.
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import { includePartials } from './vite.partials.js';
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -26,7 +27,7 @@ const inlineFontsInHtml = () => ({
 
 export default defineConfig({
   base: './',
-  plugins: [viteSingleFile({ removeViteModuleLoader: true }), inlineFontsInHtml()],
+  plugins: [includePartials(), viteSingleFile({ removeViteModuleLoader: true }), inlineFontsInHtml()],
   build: {
     outDir: 'dist-single',
     emptyOutDir: true,

@@ -7,6 +7,12 @@ export const CONFIG = {
   // TODO(client): real social URLs (all '#' on the live site). §7 item 6.
   SOCIAL: { linkedin: '#', instagram: '#', youtube: '#', x: '#' },
 
+  // Contact form person card. TODO(client): hi-res photo URL (e.g. 'images/hardik-kamothi.webp'); initials show until set.
+  CONTACT: { photo: '', photoAlt: 'Hardik Kamothi, Founder & CEO of E-Alphabits' },
+
+  // TODO(client): Cloudflare Turnstile site key (the live site uses Turnstile). Empty = widget off.
+  TURNSTILE_SITE_KEY: '',
+
   // TODO(client): demo video embed URL (YouTube/Vimeo embed or .mp4). §7 item 8.
   DEMO_VIDEO_URL: '',
 

@@ -4,7 +4,7 @@ import { gsap, ScrollTrigger } from './motion.js';
 import { initLenis } from './lenis.js';
 import { initHeader } from './header.js';
 import { initAllTabs } from './tabs.js';
-import { initBookingModal } from './modal-booking.js';
+import { initContact } from './contact-form.js';
 import { initVideoModal } from './modal-video.js';
 import { initMagnetic } from './animations/magnetic.js';
 import { initHero } from './hero-rotator.js';
@@ -58,7 +58,7 @@ function init() {
   initLenis();
   initHeader();
   initHero();
-  initBookingModal();
+  initContact();
   initVideoModal();
   initNewsletter();
 
