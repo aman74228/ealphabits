@@ -55,9 +55,11 @@ export function initHero() {
     const k = Math.round(p) + 1;
     rows.forEach((r, n) => {
       r.classList.toggle('is-current', n === k);
-      const d = Math.min(Math.abs(n - 1 - p), 1);          // 0 = active row, 1 = neighbour
-      texts[n].style.opacity = String(1 - 0.6 * d);
-      texts[n].style.filter = d < 0.01 ? 'none' : `blur(${(4 * d).toFixed(2)}px)`;
+      const d = Math.min(Math.abs(n - 1 - p), 1);          // 0 = active row, 1 = neighbour at rest
+      texts[n].style.opacity = String(1 - 0.6 * d);        // fades to 40%
+      // Blur peaks at 4px mid-roll (motion), settles at 1px so the resting neighbours stay legible
+      const blur = d <= 0.5 ? 4 * Math.sin(Math.PI * d) : 4 - 6 * (d - 0.5);   // 0 → 4px (mid) → 1px
+      texts[n].style.filter = d < 0.01 ? 'none' : `blur(${Math.max(blur, 0).toFixed(2)}px)`;
     });
   }
 

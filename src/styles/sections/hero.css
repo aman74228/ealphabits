@@ -42,27 +42,28 @@
 .hero__main { min-width: 0; }
 
 /* --- Headline -------------------------------------------------------------- */
+/* Base (phones, and tablets too narrow for one line at ≥36px): three lines —
+   Smarter / [stack] / Across Every Operation. */
 .hero__title {
-  font-size: clamp(48px, 6.2vw, 104px);
+  font-size: clamp(40px, 10.6vw, 56px);
   line-height: 1.05; font-weight: 500; letter-spacing: -0.025em; color: #fff;
-  --row: 1.36em;                         /* one stack row: box + gap (resolved to px via @property) */
+  --row: 1.38em;                         /* one stack row: box + gap (resolved to px via @property) */
   text-wrap: initial; margin: 0;
 }
-.hero__line { display: flex; align-items: center; gap: 0.28em; white-space: nowrap; }
+.hero__line { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--row) * 0.18); white-space: nowrap; }
 .hero__fixed { display: block; white-space: nowrap; }
-.hero__fixed--end { margin-top: calc(var(--row) * 0.16); }
+.hero__fixed--end { margin-top: calc(var(--row) * 0.16); white-space: normal; }   /* wraps on ≤440px phones rather than shrink below 40px */
 
-/* Fixed-width slot (= "Documentation" + padding, measured in JS). In-flow box = one row;
-   the window shows the previous word above and a sliver of the next below. */
-.hero__slot { position: relative; display: block; flex: none; width: var(--slot-w, 7.2em); height: var(--row); }
-.hero__window {
-  /* Peek of the previous word above (0.55 row), the active row, a sliver of the next below */
-  position: absolute; left: -12px; right: -12px; top: calc(var(--row) * -0.55); height: calc(var(--row) * 1.8);
+/* Fixed-width slot (= "Documentation" + box padding, measured in JS). In-flow box = one row;
+   only the stack inside the window moves. */
+.hero__slot { position: relative; display: block; flex: none; width: var(--slot-w, 7.2em); max-width: 100%; height: var(--row); }
+.hero__window {                          /* stacked layout: "Smarter" sits directly above, so no previous-word peek */
+  position: absolute; left: -12px; right: -12px; top: calc(var(--row) * -0.12); height: calc(var(--row) * 1.36);
   padding-inline: 12px; overflow: hidden; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 18%, #000 30%, #000 86%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 18%, #000 30%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
 }
-.hero__window > .hero__reel { margin-top: calc(var(--row) * -0.45); }   /* row 0 is the clone above; real word i = row i+1 sits on the slot */
+.hero__window > .hero__reel { margin-top: calc(var(--row) * -0.88); }   /* row 0 is the clone above; real word i = row i+1 sits on the slot */
 .hero__reel {
   --p: 0;                                /* active real word index (JS tweens this) */
   display: block; transform: translateY(calc(var(--p) * var(--row) * -1)); will-change: transform;
@@ -78,12 +79,39 @@
   transition: background-color .5s var(--ease-out), border-color .5s var(--ease-out), box-shadow .5s var(--ease-out);
 }
 /* Text layer: JS sets opacity/blur from the distance to the active row (outgoing → 40% + 4px blur) */
-.hero__word-t { display: block; opacity: .4; filter: blur(4px); transition: color .4s var(--ease-out); }
+.hero__word-t { display: block; opacity: .4; filter: blur(1px); transition: color .4s var(--ease-out); }
 .hero__word.is-current {
   background: rgba(255,255,255,.18); border-color: rgba(242,120,63,.45);
   box-shadow: inset 0 0 0 1px rgba(242,120,63,.18), inset 0 0 32px rgba(242,120,63,.28), 0 0 40px rgba(242,120,63,.12);
 }
 .hero__word.is-current .hero__word-t { color: #F2783F; opacity: 1; filter: none; }
+
+/* One line: "Smarter [stack] Across Every Operation." in a 1320px content box.
+   Font = the largest size at which the measured line fits the box, capped at 60px.
+   Measured: line = 20.54em ("Documentation" box incl. padding) → 20.6 with a margin for border/glow.
+   One line needs ≥36px → 36 × 20.6 = 742px of content → from 790px viewports; below that, 3 lines. */
+@media (min-width: 790px) {
+  .hero__inner { max-width: calc(1320px + var(--hero-pad) * 2); }
+  .hero__main { container-type: inline-size; }
+  .hero__title {
+    --hero-line-em: 20.6;               /* measured rendered line width ÷ font-size */
+    display: flex; align-items: center; gap: 0.28em; white-space: nowrap;
+    font-size: min(60px, calc(100cqi / var(--hero-line-em)));
+    --row: 1.37em;                       /* box 1.25em + 0.12em gap */
+  }
+  .hero__line { flex-direction: row; align-items: center; gap: 0.28em; }
+  .hero__fixed--end { margin-top: 0; white-space: nowrap; }
+  .hero__word { font-size: 1em; height: 1.25em; }         /* serif words at the same size as the fixed words */
+  .hero__window {                        /* full previous word above (free space under the header), top of the next word below (inside the 40px gap), both faded */
+    top: calc(var(--row) * -1); height: calc(var(--row) * 2.45);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.9) 16%, #000 30%, #000 84%, rgba(0,0,0,.6) 92%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.9) 16%, #000 30%, #000 84%, rgba(0,0,0,.6) 92%, transparent 100%);
+  }
+  .hero__window > .hero__reel { margin-top: 0.06em; }     /* row 0 (previous word) at the window top; +0.06em centres the box in its row */
+  .hero .hero__controls { max-width: calc(1320px + var(--hero-pad) * 2); }   /* dots align with the H1 */
+  .hero__title { margin-bottom: -0.06em; }               /* measure H1 → chip from the visible box edge */
+  .hero .hero__copy { margin-top: 40px; }
+}
 
 /* --- Chip + sub-line + CTA (one grid cell: height = tallest slide, nothing shifts) --- */
 .hero__copy { display: grid; max-width: 620px; margin-top: var(--space-5); }
@@ -93,18 +121,8 @@
 .hero__sub { font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.85); max-width: 620px; margin: 0; }
 .hero__cta { white-space: normal; text-align: left; margin-top: var(--space-1); }
 
-/* Mobile: Smarter / stack / Across Every Operation. */
+/* Phones: copy block + overlay */
 @media (max-width: 767px) {
-  .hero__title { font-size: clamp(40px, 10.6vw, 56px); --row: 1.38em; }
-  .hero__line { flex-direction: column; align-items: flex-start; gap: calc(var(--row) * 0.18); }
-  .hero__slot { max-width: 100%; }
-  .hero__window {                      /* "Smarter" sits directly above: no previous-word peek on phones */
-    top: calc(var(--row) * -0.12); height: calc(var(--row) * 1.36);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
-  }
-  .hero__window > .hero__reel { margin-top: calc(var(--row) * -0.88); }
-  .hero__fixed--end { white-space: normal; }        /* "Across Every / Operation." wraps on ≤440px phones rather than shrink below 40px */
   .hero__copy { margin-top: var(--space-4); }
   .hero__sub { font-size: 1rem; }
   .hero__shade { background: linear-gradient(to top, rgba(19,19,19,.6) 0%, rgba(19,19,19,0) 40%), rgba(19,19,19,.72); }
