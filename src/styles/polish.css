@@ -178,3 +178,33 @@ h1, h2, h3, h4, .cta-band__title, .card__title, .icon-card__title, .contact__tit
 .section--centered .result__copy--center .result__body { max-width: 880px; font-size: 18px; line-height: 1.6; }
 #what-we-do .section-head__intro, .result .result__body { text-wrap: wrap; }   /* plain wrapping: "pretty" can push a 4th line */
 .section--centered .result__lead { max-width: 820px; }
+
+/* ==========================================================================
+   Spacing audit v2 (all pages): sections 144/104/80 (tokens), head → content 64,
+   card grids 32 (20 mobile), CTA band = one dark component everywhere.
+   ========================================================================== */
+.section-head, .split-head { margin-bottom: var(--space-6); }                 /* intro → content 64 */
+.section-title + .tabs, .section-title + .faq-list, .section-head + .tabs,
+ul.blog-cards, ul.certs__grid, .fit-cols { margin-top: var(--space-6); }
+.wwd-cards, .card-row, .cap-grid, .why__cards, .team-cards, ul.blog-cards, .fit-cols, .prob-points, .step-cards, .dev-cards, .ind-row { gap: 20px; }
+@media (min-width: 768px) {
+  .wwd-cards, .card-row, .cap-grid, .why__cards, .team-cards, ul.blog-cards, .fit-cols, .prob-points, .step-cards, .dev-cards, .ind-row { gap: var(--space-4); }
+}
+.card-row, .cap-grid, .why__cards, .wwd-cards, ul.blog-cards { align-items: stretch; }
+
+/* CTA band: ink, soft orange glow (top right), white headline, white button; no light variant */
+.cta-band { align-items: center; padding: 40px 28px; }
+@media (min-width: 992px) { .cta-band { padding: 56px 64px; grid-template-columns: minmax(0, 1fr) auto; } }
+.cta-band__title {
+  font-family: var(--font-display); font-weight: 400; color: #fff;
+  font-size: clamp(24px, 2.2vw, 32px); line-height: 1.25; letter-spacing: -0.01em; max-width: 640px;
+}
+.cta-band__line { margin-top: var(--space-2); max-width: 640px; }
+.cta-band .btn { --btn-rest-bg: #fff; --btn-rest-bd: #fff; --btn-fg: var(--ink); --btn-bg-h: var(--orange); --btn-fg-h: #fff; --btn-bd-h: var(--orange); }
+/* Text blocks never wider than 880px (centred ones stay centred) */
+.certs__title, .hiw__title { max-width: 880px; margin-inline: auto; }
+.fit-not__title { max-width: 880px; }
+.faq-single { max-width: 880px; margin-inline: auto; }
+.faq .faq-list { max-width: 880px; margin-inline: auto; }
+/* Long band headlines: smaller end of the range so they hold 2 lines at ≥1280 */
+.cta-band__title--long { font-size: clamp(24px, 1.8vw, 26px); }

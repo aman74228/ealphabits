@@ -72,10 +72,6 @@
 .cap-card__title { font-size: var(--fs-h3-lg); line-height: 1.2; font-weight: 500; margin-top: 6px; }
 .cap-card__lead { font-size: var(--fs-body); line-height: 1.65; color: var(--text); margin-bottom: 6px; }
 
-/* S4 / S7 bands sit tight between sections */
-.eai-band { padding-block: 0; }
-/* S7 sits between two cream sections: same background, their padding spaces it evenly */
-.section--cream.eai-band { padding-bottom: var(--section-y); }
 
 /* S6 industry cards: action statement is the largest text; industry = eyebrow pill */
 .ind-card {
@@ -145,7 +141,7 @@
    S1 hero (internal dark hero): workflow card restyled for dark
    ========================================================================== */
 .eai-hero .wf-card {
-  max-width: 460px; padding: 20px 20px 16px; border-radius: 22px;
+  width: 100%; max-width: 520px; padding: 20px 20px 16px; border-radius: 22px;
   background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   box-shadow: 0 40px 80px -40px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
@@ -176,7 +172,7 @@
 .eai-hero .wf-chip small { color: rgba(255,255,255,.6); }
 .eai-hero .wf-chip b { color: #fff; }
 .eai-hero .wf-note { color: #F2783F; }
-@media (min-width: 992px) { .eai-hero .wf-card { margin-right: 0; } }
+@media (min-width: 992px) { .eai-hero .wf-card { margin: 0; } }
 @container (max-width: 420px) { .eai-hero .wf-engine { width: min(40cqi, 136px); } }
 
 /* ==========================================================================
@@ -186,12 +182,9 @@
 .page-eai .section-head__intro { max-width: 880px; font-size: 18px; line-height: 1.6; text-wrap: wrap; }
 .page-eai .section-head h2 { max-width: 880px; }
 /* S5 heading is long: a little smaller + wider so it sits on 2 lines */
-#eai-s5-title { max-width: 1000px; font-size: min(var(--fs-h2), 2.75rem); }
+#eai-s5-title { max-width: 880px; font-size: min(var(--fs-h2), 2.75rem); }
 /* Card grids: no list styling, cards flush with the container edge */
 .page-eai .card-row, .page-eai .cap-grid, .page-eai .why__cards, .page-eai .tick-list, .page-eai .process__steps { list-style: none; margin-left: 0; padding-left: 0; }
-/* No dead space between a section's cards and the band that follows */
-.page-eai .eai-band { padding-top: 0; }
-.page-eai .section:has(+ .eai-band) { padding-bottom: var(--space-6); }
 .page-eai .eai-band .cta-band { margin-top: 0; }
 
 /* Card hover (S2 + S9 + S6): lift 4px, soft shadow, orange-tint border */
@@ -202,7 +195,7 @@
 
 /* S2 hidden cost: 48px tiles, 20px titles, equal heights, closing callout */
 #hidden-cost .card-row { align-items: stretch; }
-#hidden-cost .icon-card { height: 100%; align-content: start; }
+#hidden-cost .icon-card { align-content: start; }
 #hidden-cost .icon-card .icon-tile, .why__cards .icon-card .icon-tile { width: 48px; height: 48px; border-radius: 12px; }
 #hidden-cost .icon-card .icon-tile .icon, .why__cards .icon-card .icon-tile .icon { width: 24px; height: 24px; }
 #hidden-cost .icon-card__title, .why__cards .icon-card__title { font-size: 20px; line-height: 1.3; }
@@ -216,28 +209,16 @@
 
 /* S3: faint big number behind the icon tile, consistent bullets */
 .cap-card { isolation: isolate; text-align: left; }
-.cap-card__num {
-  position: absolute; z-index: -1; top: 14px; right: 18px; pointer-events: none;
-  font-family: var(--font-display); font-size: 96px; line-height: 1; font-weight: 500; letter-spacing: -0.02em;
-  color: rgba(19,19,19,.05);
-}
-.cap-card__num::before { content: attr(data-num); }   /* decorative: drawn by CSS, not page text */
-.cap-card__top .icon-tile { position: relative; z-index: 1; }
 .page-eai .tick-list { gap: 10px; }
 .page-eai .tick-list li { grid-template-columns: 16px 1fr; gap: 10px; line-height: 1.6; }
 .page-eai .tick-list__mark { display: flex; align-items: center; height: 1.6em; padding-top: 0; }   /* arrow centred on the first line */
-
-/* Light CTA band (all pages): 28px headline, ≤640px, button centred on the right */
-.cta-band--light { align-items: center; }
-.cta-band--light .cta-band__title { font-size: 28px; line-height: 1.3; max-width: 640px; }
-@media (max-width: 767px) { .cta-band--light .cta-band__title { font-size: 22px; } }
 
 /* S5 heading + explorer left text alignment */
 .page-eai .step-panel { text-align: left; }
 
 /* S6: pill + icon on one row, H3 ≤3 lines, equal heights */
 .ind-row { align-items: stretch; }
-.ind-card { height: 100%; text-align: left; }
+.ind-card { text-align: left; }
 .ind-card__top { flex-wrap: nowrap; }
 .ind-card__title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -268,8 +249,6 @@
 /* S10: eyebrow → H2 16px (the global rule assumes a grid gap) */
 .eai-closing__copy .eyebrow + .eai-closing__title { margin-top: var(--space-2); }
 
-/* Band sections: the band belongs to the section above; modest space before the next section */
-.section--cream.eai-band { padding-bottom: calc(var(--section-y) * 0.75); }
 
 /* FAQs: 40px from the H2 to the first item */
 .page-eai .faq__inner > .section-title + .faq-list { margin-top: 40px; }
@@ -351,3 +330,44 @@ html:not(.js) .mini__flag { opacity: 1; }
 html:not(.js) .mini__dest:first-child { background: var(--orange-deep); border-color: var(--orange-deep); color: #fff; }
 html:not(.js) .mini__done { opacity: 1; transform: none; }
 html:not(.js) .mini__spin { opacity: 0; }
+
+/* ==========================================================================
+   Design fixes v2
+   ========================================================================== */
+/* S3 cards: header row (eyebrow left, icon right, centred), 40px padding, fixed rhythm */
+.page-eai .cap-card { display: flex; flex-direction: column; gap: 0; padding: 28px; }
+@media (min-width: 768px) { .page-eai .cap-card { padding: 40px; } }
+.cap-card__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; }
+.cap-card__top .eyebrow { margin: 0; }
+.page-eai .cap-card__title { margin-top: 20px; }
+.page-eai .cap-card__lead { margin: 16px 0 0; }
+.page-eai .cap-card .tick-list { margin-top: 24px; gap: 12px; }
+.page-eai .ind-card .tick-list { gap: 12px; }
+
+/* S9: brief's H2 as a normal section H2, the H3 as a sub-heading */
+.why__title { max-width: 880px; }
+.why__statement { margin-top: var(--space-3); font-family: var(--font-display); font-size: 24px; line-height: 1.3; font-weight: 400; color: rgba(19,19,19,.8); }
+.why__body { margin-top: var(--space-3); max-width: 560px; }
+
+/* S10: calm kicker above the H2 (sentence case, no orange) */
+.kicker { font-family: var(--font-display); font-size: 20px; line-height: 1.3; font-weight: 400; color: rgba(19,19,19,.6); text-transform: none; letter-spacing: 0; margin: 0; }
+.eai-closing__copy .kicker + .eai-closing__title { margin-top: var(--space-2); }
+
+/* Text blocks never wider than 880px */
+.page-eai .eai-closing__title, .page-eai .eai-closing__body { max-width: 880px; }
+
+/* S10 card: 40px padding (28 mobile); button fills the card and wraps instead of overflowing */
+.eai-closing__card { padding: 28px; }
+@media (min-width: 768px) { .eai-closing__card { padding: 40px; } }
+.eai-closing__card .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+@media (min-width: 992px) and (max-width: 1199px) { .eai-closing__inner { grid-template-columns: 1.3fr 1fr; gap: 48px; } }
+/* Swipe rows (phones): equal card heights */
+.card-row--swipe { align-items: stretch; }
+/* Step panel: ≥24px inner padding on phones */
+@media (max-width: 767px) { .page-eai .step-panel { padding: 24px; } }
+/* FAQ list ≤ 880px, centred */
+.page-eai .faq-single { max-width: 880px; margin-inline: auto; }
+/* S5 sits on cream: solid tab backgrounds keep the step numbers at ≥4.5:1 */
+.page-eai .step-tab { background: #fff; }
+.page-eai .step-tab[aria-selected="true"] { background: #FCEDE6; }
+.page-eai .step-tab[aria-selected="true"] .step-tab__num { color: #A63D14; }

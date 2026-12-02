@@ -62,7 +62,7 @@ Line numbers refer to v1.0.
 | E3 | Confirm reference-only section labels ("THE HIDDEN COST OF MANUAL WORK", "OUR ENGINEERING APPROACH", "WHY E-ALPHABITS") stay out. | S2, S8, S9 | — |
 | E4 | Approve page meta title + description. | `<head>` | `enterprise-ai-automation.html` |
 | E5 | Breadcrumb "Services" link: there is no services index page yet, so it points to the homepage services overview (`index.html#what-we-do`). Send the URL if a services page is planned (update the link and the BreadcrumbList JSON-LD together). | S1 breadcrumb | `enterprise-ai-automation.html` (S1 comment) |
-| E6 | S4 light band: at 28px / 640px the line *"The right combination of AI, document processing, agents, and automation depends on your workflow and requirements."* sits on **3 lines** (it was 4). Two lines with the button on the right needs ~22px, or a shorter line. Confirm 28px / 3 lines, or choose one of those. | S4 band (same component on every page) | `src/styles/pages/enterprise-ai.css` (light band) |
+| E6 | S4 CTA band (now the dark band, like every band): *"The right combination of AI, document processing, agents, and automation depends on your workflow and requirements."* is 125 characters, so it needs **3 lines** at any size in the band range (24–32px, max 640px wide). Two lines needs a line of ~100 characters or fewer. Send a shorter line, or confirm 3 lines. | S4 band | `enterprise-ai-automation.html` (S4) |
 
 ## 6. Copy edits for approval
 

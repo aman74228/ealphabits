@@ -116,7 +116,7 @@
   /* Layout */
   --container: 1200px;
   --gutter: 20px;
-  --section-y: 72px;                 /* 72 mobile → 96 tablet → 128 desktop */
+  --section-y: 80px;                 /* 80 mobile → 104 tablet → 144 desktop */
   --measure-intro: 640px;
   --measure-h2: 880px;
   --header-h: 112px; /* top bar + nav, updated by JS */
@@ -134,8 +134,8 @@
 }
 
 @media (min-width: 768px) {
-  :root { --gutter: 24px; --section-y: var(--space-7); }
+  :root { --gutter: 24px; --section-y: 104px; }
 }
 @media (min-width: 992px) {
-  :root { --section-y: var(--space-8); }
+  :root { --section-y: 144px; }
 }

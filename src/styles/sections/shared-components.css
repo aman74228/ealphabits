@@ -53,15 +53,11 @@
 }
 
 /* CTA band variants: dark (default, in components.css) · light · stacked */
-.cta-band--light { background: var(--bg-white); color: var(--text); border: 1px solid var(--border-soft); }
-.cta-band--light::before { display: none; }
-.cta-band--light .cta-band__title { color: var(--ink); }
 /* All CTA band variants: the band text is set in the heading font */
 .cta-band__title { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
 .cta-band--stacked { grid-template-columns: 1fr !important; justify-items: start; }
 .cta-band--stacked .cta-band__title { font-size: var(--fs-h2); line-height: 1.15; max-width: 22ch; }
 .cta-band__line { max-width: 60ch; font-size: var(--fs-body-lg); color: rgba(255,255,255,.8); }
-.cta-band--light .cta-band__line { color: var(--text); }
 .section > .container > .cta-band:first-child { margin-top: 0; }
 
 /* Step explorer: step tabs + detail panel (+ visual). Autoplays once in view. */
@@ -147,12 +143,16 @@
    ========================================================================== */
 .page-hero {
   position: relative; isolation: isolate; overflow: clip;
+  display: flex; flex-direction: column; justify-content: center;      /* content centred in the space below the header */
+  min-height: calc(clamp(760px, 92svh, 960px) - var(--topbar-h, 40px));  /* incl. the header */
   margin-top: calc(-1 * var(--nav-h, 72px));
-  padding: calc(var(--nav-h, 72px) + 24px) 0 64px;           /* phones: content 96px from the hero top */
+  padding: calc(var(--nav-h, 72px) + 112px) 0 72px;                    /* phones 112 / 72 below the header */
   background: var(--ink); color: #fff;
   border-bottom: 1px solid rgba(255,255,255,.08);
 }
-@media (min-width: 992px) { .page-hero { padding: calc(var(--nav-h, 72px) + 32px) 0 48px; } }
+@media (min-width: 768px) { .page-hero { padding: calc(var(--nav-h, 72px) + 120px) 0 80px; } }
+@media (min-width: 992px) { .page-hero { padding: calc(var(--nav-h, 72px) + 160px) 0 120px; } }
+@media (max-width: 767px) { .page-hero { min-height: 0; } }
 .page-hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .page-hero__grid {
   position: absolute; inset: 0;
@@ -163,16 +163,17 @@
   -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 35%, transparent 80%);
           mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 35%, transparent 80%);
 }
-.page-hero__glow {
-  position: absolute; width: 760px; height: 760px; right: -120px; top: 50%; transform: translateY(-46%);
-  background: radial-gradient(circle, rgba(232,98,42,.35) 0%, rgba(232,98,42,.12) 38%, rgba(232,98,42,0) 66%);
+.page-hero__glow {                                                     /* larger, softer glow behind the card */
+  position: absolute; width: 1200px; height: 1200px; right: -300px; top: 50%; transform: translateY(-44%);
+  background: radial-gradient(circle, rgba(232,98,42,.26) 0%, rgba(232,98,42,.12) 30%, rgba(232,98,42,.04) 52%, rgba(232,98,42,0) 70%);
 }
-@media (max-width: 991px) { .page-hero__glow { width: 520px; height: 520px; right: 50%; top: auto; bottom: -140px; transform: translateX(50%); } }
+@media (max-width: 991px) { .page-hero__glow { width: 820px; height: 820px; right: 50%; top: auto; bottom: -320px; transform: translateX(50%); } }
 
-.page-hero__inner { display: grid; gap: 48px; align-items: center; }
+.page-hero__inner { display: grid; gap: 56px; align-items: center; }   /* phones: card 56px after the buttons */
 .page-hero__inner > * { min-width: 0; }
-@media (min-width: 992px) { .page-hero__inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; } }
-@media (min-width: 992px) and (max-width: 1199px) { .page-hero__inner { grid-template-columns: minmax(0, 1.3fr) minmax(340px, 0.7fr); gap: 40px; } }
+@media (min-width: 992px) { .page-hero__inner { grid-template-columns: 52% 44%; column-gap: 4%; } }
+.page-hero__visual { display: flex; justify-content: center; }
+@media (min-width: 992px) { .page-hero__visual { justify-content: flex-end; } }
 
 .breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.6); }
 .breadcrumb li { display: inline-flex; align-items: center; gap: 6px; }
@@ -182,21 +183,21 @@
 .breadcrumb [aria-current="page"] { color: #fff; }
 
 .page-hero__eyebrow {
-  display: inline-flex; align-items: center; width: fit-content; margin-top: 24px; padding: 6px 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; width: fit-content; margin-top: 32px; padding: 6px 14px; border-radius: 999px;
   background: rgba(232,98,42,.12); border: 1px solid rgba(232,98,42,.22);
   color: #F2783F; font-size: 13px; font-weight: 600; letter-spacing: .02em; line-height: 1.3;
 }
 .page-hero__title {
-  margin-top: 20px; color: #fff; font-weight: 500;
-  font-size: clamp(40px, 4.4vw, 64px); line-height: 1.08; letter-spacing: -0.01em;
+  margin-top: 24px; color: #fff; font-weight: 500;
+  font-size: clamp(44px, 4.6vw, 72px); line-height: 1.05; letter-spacing: -0.01em;
 }
 /* Max 3 lines: the widest line ("Enterprise AI Automation") measures 10.86em → font ≤ column ÷ 10.95 */
 @media (min-width: 768px) {
   .page-hero__copy { container-type: inline-size; }
-  .page-hero__title { font-size: max(40px, min(64px, 4.4vw, calc(100cqi / var(--ph-title-em, 10.95)))); }
+  .page-hero__title { font-size: max(44px, min(72px, 4.6vw, calc(100cqi / var(--ph-title-em, 10.95)))); }
 }
-.page-hero__intro { margin-top: 20px; max-width: 560px; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.75); }
-.page-hero__actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.page-hero__intro { margin-top: 28px; max-width: 560px; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.75); }
+.page-hero__actions { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px; }
 .page-hero .btn--orange { --btn-bg-h: #fff; --btn-fg-h: var(--ink); --btn-bd-h: #fff; }
 .page-hero :focus-visible { outline-color: #fff; }
 @media (max-width: 767px) {
@@ -217,3 +218,5 @@
 .page-hero__actions.page-hero__in { animation-delay: .24s; }
 .page-hero__card-in { animation: ph-card .7s var(--ease-out) .2s both; }
 @media (prefers-reduced-motion: reduce) { .page-hero__in, .page-hero__card-in { animation: none; } }
+@media (min-width: 992px) and (max-width: 1199px) { .page-hero__intro { font-size: 16px; } }   /* narrow 52% column: keeps the intro at 3 lines */
+@media (min-width: 1280px) { .page-hero__actions { flex-wrap: nowrap; width: max-content; } }   /* one row; may use part of the 4% gap, never reaches the card */

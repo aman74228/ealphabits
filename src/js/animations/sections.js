@@ -15,22 +15,28 @@ import { EASE, REVEAL as RISE, DRAW } from '../motion/presets.js';
 let refreshTimer;
 function refreshSoon() { clearTimeout(refreshTimer); refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 250); }
 
-/** Standard reveal: H2 lines rise (masked), body fades up, then items stagger. */
+/** Standard reveal, one sequence per heading group: kicker → H2 lines → intro → items (stagger 0.06).
+ *  Nothing in the group appears on its own before or after the rest. */
 function revealSections() {
   document.querySelectorAll('[data-reveal]').forEach((section) => {
     const h2 = section.querySelector('[data-split]');
+    const kicker = section.querySelector('[data-kicker]');
     const items = [...section.querySelectorAll(':scope [data-reveal-item]')].filter((el) => !el.closest('[hidden]'));
+    if (kicker) gsap.set(kicker, { y: 12, opacity: 0 });
     if (items.length) gsap.set(items, { y: RISE.y, opacity: 0 });
     ScrollTrigger.create({
       trigger: section, ...ONCE,
       onEnter: () => {
         const tl = gsap.timeline({ onComplete: refreshSoon });
+        let t = 0;
+        if (kicker) { tl.to(kicker, { y: 0, opacity: 1, duration: 0.5, ease: EASE, clearProps: 'transform,opacity' }, 0); t = 0.06; }
         if (h2) {
           // Split only now (not at load): keeps the layout work off the critical path.
           const split = SplitText.create(h2, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
-          tl.from(split.lines, { yPercent: 100, duration: 0.55, stagger: 0.06, ease: EASE });
+          tl.from(split.lines, { yPercent: 100, duration: 0.55, stagger: 0.06, ease: EASE }, t);
+          t += 0.06 * split.lines.length;
         }
-        if (items.length) tl.to(items, { y: 0, opacity: 1, duration: RISE.duration, stagger: RISE.stagger, ease: EASE, clearProps: RISE.clearProps }, h2 ? 0.08 : 0);
+        if (items.length) tl.to(items, { y: 0, opacity: 1, duration: RISE.duration, stagger: RISE.stagger, ease: EASE, clearProps: RISE.clearProps }, t);
       },
     });
   });
@@ -129,7 +135,7 @@ export function initSections() {
   // not-yet-revealed elements start at the right place; offsets are restored afterwards.
   let parked = [];
   ScrollTrigger.addEventListener('refreshInit', () => {
-    parked = gsap.utils.toArray('[data-reveal-item], [data-team-card], [data-blog-card], [data-cert], [data-fit-col]')
+    parked = gsap.utils.toArray('[data-reveal-item], [data-kicker], [data-team-card], [data-blog-card], [data-cert], [data-fit-col]')
       .map((el) => [el, gsap.getProperty(el, 'y')]).filter(([, y]) => y !== 0);
     parked.forEach(([el]) => gsap.set(el, { y: 0 }));
   });
