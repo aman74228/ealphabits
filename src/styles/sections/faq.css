@@ -10,6 +10,7 @@
   font-family: var(--font-display); font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); font-weight: 500; color: var(--ink);
 }
 .faq-item__btn:hover { color: var(--orange); }
+.faq-item__btn[aria-expanded="true"] { color: var(--orange-text); }   /* open question in orange (all pages) */
 .faq-item__icon { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); transition: transform 350ms var(--ease-out), background-color var(--dur-ui), border-color var(--dur-ui); }
 .faq-item__icon::before, .faq-item__icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.6px; margin: -.8px 0 0 -6px; background: currentColor; border-radius: 2px; }
 .faq-item__icon::after { transform: rotate(90deg); }

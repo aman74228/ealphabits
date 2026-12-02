@@ -6,7 +6,7 @@
   <!-- TODO(client): approve meta title + description (drafted from the page's hero copy). -->
   <title>Enterprise AI Automation for Business Workflows | E-Alphabits</title>
   <meta name="description" content="Bring AI models, intelligent document processing, and AI agents into your business workflows. Reduce repetitive tasks and connect the systems your business depends on." />
-  <meta name="theme-color" content="#EFEDEB" />
+  <meta name="theme-color" content="#131313" />
   <!-- TODO(client): replace the staging URL with the production domain (canonical, og:url, og:image, JSON-LD). -->
   <link rel="canonical" href="https://ankits-stupendous-site-e98e2f.webflow.io/enterprise-ai-automation.html" />
   <meta property="og:type" content="website" />
@@ -39,7 +39,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Enterprise AI automation",
+      "name": "Services",
+      "item": "https://ankits-stupendous-site-e98e2f.webflow.io/#what-we-do"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Enterprise AI Automation",
       "item": "https://ankits-stupendous-site-e98e2f.webflow.io/enterprise-ai-automation.html"
     }
   ]
@@ -96,20 +102,33 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="./src/styles/main.css" />
 </head>
-<body class="page-eai">
+<body class="page-eai has-hero">
   <a class="skip-link" href="#main">Skip to content</a>
   <!-- @include site-header current=enterprise-ai -->
 
   <main id="main" tabindex="-1">
     <!-- ============================== S1 HERO ============================== -->
-    <section class="split-hero section--cream eai-hero" id="top" aria-labelledby="eai-title">
-      <div class="container split-hero__inner">
-        <div class="split-hero__copy">
-          <h1 class="split-hero__title" id="eai-title">Enterprise AI automation for smarter business workflows</h1>
-          <p class="split-hero__intro">Bring AI models, intelligent document processing, and AI agents into your business workflows. Reduce repetitive tasks and connect the systems and workflows your business depends on.</p>
-          <div class="split-hero__actions"><button class="btn" type="button" data-book data-source="eai-hero"><span class="btn__label">Discuss your AI automation ambition <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+    <section class="page-hero eai-hero" id="top" aria-labelledby="eai-title" data-page-hero>
+      <div class="page-hero__bg" aria-hidden="true"><span class="page-hero__grid"></span><span class="page-hero__glow"></span></div>
+      <div class="container page-hero__inner">
+        <div class="page-hero__copy">
+          <!-- TODO(client): "Services" links to the homepage services overview until a services index page exists. Keep BreadcrumbList JSON-LD in sync. -->
+          <nav class="breadcrumb page-hero__in" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#what-we-do">Services</a></li>
+              <li><span aria-current="page">Enterprise AI Automation</span></li>
+            </ol>
+          </nav>
+          <p class="page-hero__eyebrow page-hero__in">Enterprise AI Solution</p>
+          <h1 class="page-hero__title page-hero__in" id="eai-title">Enterprise AI automation for smarter business workflows</h1>
+          <p class="page-hero__intro page-hero__in">Bring AI models, intelligent document processing, and AI agents into your business workflows. Reduce repetitive tasks and connect the systems and workflows your business depends on.</p>
+          <div class="page-hero__actions page-hero__in">
+            <button class="btn btn--orange" type="button" data-book data-source="eai-hero"><span class="btn__label">Discuss your AI automation ambition <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <a class="btn btn--outline-light" href="#workflow" data-scroll-to><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
         </div>
-        <div class="split-hero__visual">
+        <div class="page-hero__visual page-hero__card-in">
           <!-- Coded workflow diagram (ref s1). TODO(client): confirm card title "An AI-enabled business workflow" (open item 2). -->
           <figure class="wf-card" data-wf>
             <figcaption class="wf-card__title">An AI-enabled business workflow</figcaption>
@@ -129,7 +148,7 @@
       </div>
     </section>
     <!-- ============================== S2 THE HIDDEN COST ============================== -->
-    <section class="section section--white" id="hidden-cost" aria-labelledby="eai-s2-title" data-reveal>
+    <section class="section section--white section--centered" id="hidden-cost" aria-labelledby="eai-s2-title" data-reveal>
       <div class="container">
         <div class="section-head">
           <h2 id="eai-s2-title" data-split>The hidden cost of manual business workflows</h2>
@@ -157,11 +176,11 @@
             <p>Approvals, exception handling, and follow-ups can stall when each next step depends on someone reviewing or forwarding information.</p>
           </article>
         </div>
-        <p class="eai-closing-line" data-reveal-item>These bottlenecks are opportunities to use <strong>artificial intelligence automation</strong> and workflow engineering in your business to streamline work, rather than adding another tool for your team to manage.</p>
+        <p class="eai-callout" data-reveal-item>These bottlenecks are opportunities to use <strong>artificial intelligence automation</strong> and workflow engineering in your business to streamline work, rather than adding another tool for your team to manage.</p>
       </div>
     </section>
     <!-- ============================== S3 WHAT POWERS THE WORKFLOWS ============================== -->
-    <section class="section section--cream" id="capabilities" aria-labelledby="eai-s3-title" data-reveal>
+    <section class="section section--cream section--centered" id="capabilities" aria-labelledby="eai-s3-title" data-reveal>
       <div class="container">
         <div class="section-head">
           <!-- TODO(client): heading reads awkwardly; suggested "What powers the move from manual processes to AI-powered workflows" (open item 1). Kept verbatim. -->
@@ -170,25 +189,25 @@
         </div>
         <div class="cap-grid" data-stagger>
           <article class="cap-card" data-card>
-            <div class="cap-card__top"><p class="eyebrow">01 / Custom AI models</p><span class="icon-tile"><!-- @icon brain-circuit --></span></div>
+            <span class="cap-card__num" data-num="01" aria-hidden="true"></span><div class="cap-card__top"><p class="eyebrow">01 / Custom AI models</p><span class="icon-tile"><!-- @icon brain-circuit --></span></div>
             <h3 class="cap-card__title">Adapt AI to your business</h3>
             <p class="cap-card__lead">Select and configure language models for your domain, data, and terminology, with fine-tuning and guardrails where appropriate.</p>
             <ul class="tick-list" role="list"><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Select models suited to your use case and performance requirements.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Adapt model responses to your domain and terminology.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Fine-tune models when your use case calls for it.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Use retrieval-augmented generation (RAG) to bring relevant business knowledge into responses.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Apply guardrails to guide outputs and support responsible use.</span></li></ul>
           </article>
           <article class="cap-card" data-card>
-            <div class="cap-card__top"><p class="eyebrow">02 / Document intelligence</p><span class="icon-tile"><!-- @icon file-text --></span></div>
+            <span class="cap-card__num" data-num="02" aria-hidden="true"></span><div class="cap-card__top"><p class="eyebrow">02 / Document intelligence</p><span class="icon-tile"><!-- @icon file-text --></span></div>
             <h3 class="cap-card__title">Turn documents into usable data</h3>
             <p class="cap-card__lead">Extract, classify, and validate information from invoices, forms, claims, contracts, and other documents.</p>
             <ul class="tick-list" role="list"><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Use optical character recognition (OCR) to read digital and scanned documents.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Extract relevant information from text, tables, and layouts.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Classify documents by type and purpose.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Validate extracted information against your requirements.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Route uncertain results for human review.</span></li></ul>
           </article>
           <article class="cap-card" data-card>
-            <div class="cap-card__top"><p class="eyebrow">03 / AI agents and RAG</p><span class="icon-tile"><!-- @icon bot --></span></div>
+            <span class="cap-card__num" data-num="03" aria-hidden="true"></span><div class="cap-card__top"><p class="eyebrow">03 / AI agents and RAG</p><span class="icon-tile"><!-- @icon bot --></span></div>
             <h3 class="cap-card__title">Give workflows context and capability</h3>
             <p class="cap-card__lead">Connect assistants and task-oriented agents to your knowledge sources and selected tools to support multi-step work.</p>
             <ul class="tick-list" role="list"><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Connect AI assistants to your internal documents and knowledge sources.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Retrieve relevant information to answer questions in context.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Build agents that handle defined, multi-step tasks.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Enable agents to use selected tools and applications.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Keep actions traceable and include human review where needed.</span></li></ul>
           </article>
           <article class="cap-card" data-card>
-            <div class="cap-card__top"><p class="eyebrow">04 / Workflow automation</p><span class="icon-tile"><!-- @icon workflow --></span></div>
+            <span class="cap-card__num" data-num="04" aria-hidden="true"></span><div class="cap-card__top"><p class="eyebrow">04 / Workflow automation</p><span class="icon-tile"><!-- @icon workflow --></span></div>
             <h3 class="cap-card__title">Connect tasks into complete workflows</h3>
             <p class="cap-card__lead">Coordinate business rules, applications, approvals, and repetitive tasks through integrations and orchestration.</p>
             <ul class="tick-list" role="list"><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Connect applications and business systems through integrations.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Automate task sequences with workflow orchestration.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Use triggers and events to start workflows at the right time.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Apply business rules to route tasks and make decisions.</span></li><li><span class="tick-list__mark" aria-hidden="true"><!-- @icon arrow-up-right --></span><span>Use robotic process automation (RPA) for repetitive tasks in systems without suitable integrations.</span></li></ul>
@@ -206,7 +225,7 @@
       </div>
     </section>
     <!-- ============================== S5 WORKFLOW STEP EXPLORER ============================== -->
-    <section class="section section--white" id="workflow" aria-labelledby="eai-s5-title" data-reveal>
+    <section class="section section--white section--centered" id="workflow" aria-labelledby="eai-s5-title" data-reveal>
       <div class="container">
         <div class="section-head">
           <h2 id="eai-s5-title" data-split>How AI automation moves work from incoming information to completed action</h2>
@@ -238,8 +257,16 @@
                 <p class="step-panel__body">A document, form, email, or request enters the workflow through a connected channel.</p>
               </div>
               <div class="step-status" data-tab-item>
-                <span class="icon-tile" data-anim="drop"><!-- @icon inbox --></span>
-                <p class="step-status__text">New request received</p>
+                <div class="mini mini--inbox" data-mini="receive" aria-hidden="true">
+                  <div class="mini__head"><span class="mini__dots"><i></i><i></i><i></i></span><span class="mini__icon"><!-- @icon inbox --></span></div>
+                  <ul class="mini__list">
+                    <li class="mini__row mini__row--new" data-mini-new><span class="mini__avatar mini__avatar--hot"><!-- @icon mail --></span><span class="mini__lines"><i class="mini__sk" style="--w:62%"></i><i class="mini__sk" style="--w:40%"></i></span><span class="mini__badge">New</span></li>
+                    <li class="mini__row"><span class="mini__avatar"></span><span class="mini__lines"><i class="mini__sk" style="--w:70%"></i><i class="mini__sk" style="--w:46%"></i></span></li>
+                    <li class="mini__row"><span class="mini__avatar"></span><span class="mini__lines"><i class="mini__sk" style="--w:54%"></i><i class="mini__sk" style="--w:36%"></i></span></li>
+                    <li class="mini__row"><span class="mini__avatar"></span><span class="mini__lines"><i class="mini__sk" style="--w:66%"></i><i class="mini__sk" style="--w:30%"></i></span></li>
+                  </ul>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>New request received</p>
               </div>
             </div>
             <div class="tabs__panel step-panel" role="tabpanel" id="eai-step-2" aria-labelledby="eai-step-tab-2" tabindex="0">
@@ -249,8 +276,11 @@
                 <p class="step-panel__body">AI can extract details, classify content, retrieve relevant context, or prepare a summary.</p>
               </div>
               <div class="step-status" data-tab-item>
-                <span class="icon-tile" data-anim="sparkle"><!-- @icon sparkles --></span>
-                <p class="step-status__text">Information interpreted</p>
+                <div class="mini mini--extract" data-mini="understand" aria-hidden="true">
+                  <div class="mini__doc"><span class="mini__doc-head"><!-- @icon file-text --></span><i class="mini__sk" style="--w:80%"></i><i class="mini__sk mini__sk--hl" style="--w:64%" data-mini-hl></i><i class="mini__sk" style="--w:72%"></i><i class="mini__sk mini__sk--hl" style="--w:48%" data-mini-hl></i><i class="mini__sk" style="--w:76%"></i><i class="mini__sk mini__sk--hl" style="--w:56%" data-mini-hl></i></div>
+                  <div class="mini__fields"><span class="mini__field" data-mini-field><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="mini__sk" style="--w:70%"></i></span><span class="mini__field" data-mini-field><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="mini__sk" style="--w:52%"></i></span><span class="mini__field" data-mini-field><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="mini__sk" style="--w:62%"></i></span></div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Information interpreted</p>
               </div>
             </div>
             <div class="tabs__panel step-panel" role="tabpanel" id="eai-step-3" aria-labelledby="eai-step-tab-3" tabindex="0">
@@ -260,8 +290,15 @@
                 <p class="step-panel__body">The workflow checks required fields and conditions. Exceptions can be flagged for human review.</p>
               </div>
               <div class="step-status" data-tab-item>
-                <span class="icon-tile" data-anim="tick"><!-- @icon circle-check --></span>
-                <p class="step-status__text">Rules and details checked</p>
+                <div class="mini mini--check" data-mini="validate" aria-hidden="true">
+                  <ul class="mini__list">
+                    <li class="mini__rule" data-mini-rule><span class="mini__tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="mini__sk" style="--w:64%"></i></li>
+                    <li class="mini__rule" data-mini-rule><span class="mini__tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="mini__sk" style="--w:52%"></i></li>
+                    <li class="mini__rule" data-mini-rule><span class="mini__tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="mini__sk" style="--w:70%"></i></li>
+                    <li class="mini__rule mini__rule--flag" data-mini-rule><span class="mini__tick mini__tick--flag">!</span><i class="mini__sk" style="--w:44%"></i><span class="mini__flag">Needs review</span></li>
+                  </ul>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Rules and details checked</p>
               </div>
             </div>
             <div class="tabs__panel step-panel" role="tabpanel" id="eai-step-4" aria-labelledby="eai-step-tab-4" tabindex="0">
@@ -271,8 +308,14 @@
                 <p class="step-panel__body">The workflow directs information to the relevant system, team, or approval step.</p>
               </div>
               <div class="step-status" data-tab-item>
-                <span class="icon-tile" data-anim="travel"><!-- @icon route --></span>
-                <p class="step-status__text">Routed to the right designation</p>
+                <div class="mini mini--route" data-mini="route" aria-hidden="true">
+                  <div class="mini__route">
+                    <span class="mini__src"><!-- @icon file-text --></span>
+                    <span class="mini__track"><span class="mini__trunk"></span><span class="mini__branch mini__branch--1"></span><span class="mini__branch mini__branch--2"></span><span class="mini__branch mini__branch--3"></span><span class="mini__dot" data-mini-dot></span></span>
+                    <span class="mini__dests"><span class="mini__dest" data-mini-dest>System</span><span class="mini__dest" data-mini-dest>Team</span><span class="mini__dest" data-mini-dest>Approval</span></span>
+                  </div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Routed to the right designation</p>
               </div>
             </div>
             <div class="tabs__panel step-panel" role="tabpanel" id="eai-step-5" aria-labelledby="eai-step-tab-5" tabindex="0">
@@ -282,8 +325,12 @@
                 <p class="step-panel__body">Connected systems can update records, trigger tasks, or notify the people involved.</p>
               </div>
               <div class="step-status" data-tab-item>
-                <span class="icon-tile" data-anim="flash"><!-- @icon zap --></span>
-                <p class="step-status__text">Next action completed</p>
+                <div class="mini mini--act" data-mini="act" aria-hidden="true">
+                  <div class="mini__toast" data-mini-toast><span class="mini__tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Next action completed</div>
+                  <div class="mini__record"><span class="mini__avatar"></span><span class="mini__lines"><i class="mini__sk" style="--w:64%"></i><i class="mini__sk" style="--w:38%"></i></span><span class="mini__state" data-mini-state><span class="mini__spin"></span><span class="mini__done">Done</span></span></div>
+                  <div class="mini__record mini__record--dim"><span class="mini__avatar"></span><span class="mini__lines"><i class="mini__sk" style="--w:52%"></i><i class="mini__sk" style="--w:30%"></i></span></div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Next action completed</p>
               </div>
             </div>
           </div>
@@ -291,7 +338,7 @@
       </div>
     </section>
     <!-- ============================== S6 WHAT YOU CAN AUTOMATE ============================== -->
-    <section class="section section--cream" id="use-cases" aria-labelledby="eai-s6-title" data-reveal>
+    <section class="section section--cream section--centered" id="use-cases" aria-labelledby="eai-s6-title" data-reveal>
       <div class="container">
         <div class="section-head">
           <h2 id="eai-s6-title" data-split>What can you automate across your business?</h2>
@@ -338,7 +385,7 @@
       </div>
     </section>
     <!-- ============================== S8 HOW WE WORK (process row) ============================== -->
-    <section class="section section--cream" id="process" aria-labelledby="eai-s8-title" data-reveal>
+    <section class="section section--white section--centered" id="process" aria-labelledby="eai-s8-title" data-reveal>
       <div class="container">
         <div class="section-head">
           <h2 id="eai-s8-title" data-split>How we turn your workflow into a working AI solution</h2>
@@ -377,7 +424,7 @@
       </div>
     </section>
     <!-- ============================== S9 WHY CHOOSE E-ALPHABITS ============================== -->
-    <section class="section section--white" id="why" aria-labelledby="eai-s9-title" data-reveal>
+    <section class="section section--cream" id="why" aria-labelledby="eai-s9-title" data-reveal>
       <div class="container why">
         <div class="why__intro">
           <h2 class="eyebrow why__eyebrow" id="eai-s9-title">Why choose E-Alphabits for your enterprise AI automation needs?</h2>
@@ -416,16 +463,16 @@
           <h2 id="eai-s10-title" class="eai-closing__title" data-split>Have a workflow that shouldn’t require so much manual work?</h2>
           <p class="eai-closing__body" data-reveal-item>Tell us which process is slowing your team down. Our engineers can help identify what can be automated, where AI can add value, and how a solution can work with your existing systems. You don’t need a complete technical specification to get started. Just an understanding of the process you want to improve is good to start with.</p>
         </div>
-        <div class="eai-closing__card" data-reveal-item>
+        <div class="eai-closing__card eai-closing__card--dark" data-reveal-item>
           <span class="icon-tile"><!-- @icon message-square-text --></span>
           <h3 class="eai-closing__card-title">Let’s explore the right approach.</h3>
           <p>Discuss your process, challenges, and automation goals with our engineering team.</p>
-          <button class="btn" type="button" data-book data-source="eai-closing"><span class="btn__label">Discuss your workflow <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <button class="btn btn--orange" type="button" data-book data-source="eai-closing"><span class="btn__label">Discuss your workflow <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         </div>
       </div>
     </section>
     <!-- ============================== S11 FAQS ============================== -->
-    <section class="section section--cream faq" id="faqs" aria-labelledby="eai-faq-title" data-reveal>
+    <section class="section section--white faq section--centered" id="faqs" aria-labelledby="eai-faq-title" data-reveal>
       <div class="container faq__inner">
         <h2 id="eai-faq-title" class="section-title" data-split>Understanding enterprise AI automation through FAQs</h2>
         <div class="faq-list faq-single" data-faq data-reveal-item>
@@ -488,7 +535,7 @@
       </div>
     </section>
     <!-- ============================== CONTACT (shared component, inline) ============================== -->
-    <section class="section section--white contact-section" id="contact" aria-labelledby="ct-title">
+    <section class="section section--cream contact-section" id="contact" aria-labelledby="ct-title">
       <div class="container">
         <!-- @include contact p=ct source=eai-inline-footer variant=inline -->
       </div>

@@ -58,6 +58,12 @@ Before going live: replace the staging URL in `index.html` (canonical, `og:url`,
 | Meta title/description, OG/Twitter tags, JSON-LD | `<head>` of `index.html` |
 | FAQ answers | `index.html` §4.12 **and** the `FAQPage` JSON-LD in `<head>` — keep both identical |
 
+## Service pages: internal hero
+
+Service and detail pages use the **page hero** (`.page-hero` in `src/styles/sections/shared-components.css`), not the homepage hero: dark, compact (~640–680px with the header on desktop), 48px grid + one orange glow, breadcrumb → eyebrow pill → H1 (max 3 lines; font fitted to the column) → intro → two buttons, coded visual card on the right. Add `has-hero` to `<body>` and `data-page-hero` to the section and the header turns transparent over it, solid cream after. The entrance is CSS-only (no LCP delay). A button with `data-scroll-to` and `href="#id"` smooth-scrolls to that section and moves focus to it.
+
+Enterprise AI page extras: the step explorer's status boxes are coded mini UIs (`[data-mini]`, animated in `src/js/components/step-explorer.js`); the hero workflow card is dark glass (`.eai-hero .wf-card`).
+
 ## Stock images
 
 Ten Unsplash photos (Unsplash License, self-hosted, never hotlinked) stand in until real photos arrive. **Replace stock images: see `IMAGE_SOURCES.md`.**

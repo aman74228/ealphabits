@@ -2,6 +2,7 @@
 // Uses only the shared motion presets (SPEC_SHARED §2). Reduced motion → static card.
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../motion.js';
 import { reveal, drawLine, float, pauseOffscreen } from '../motion/presets.js';
+import { scrollToTarget } from '../lenis.js';
 
 function initWorkflowCard() {
   const card = document.querySelector('[data-wf]');
@@ -23,6 +24,8 @@ function initWorkflowCard() {
   const wordFor = (i) => (i <= 1 ? 0 : i <= 3 ? 1 : 2); // Understand → Assist → Act across the cycle
   const centre = (el) => {
     const c = card.getBoundingClientRect(); const r = el.getBoundingClientRect();
+    // The engine circle: park the dot on its top rim so it never covers the "AI ENGINE" label
+    if (el.classList.contains('wf-engine')) return { x: r.left - c.left + r.width / 2, y: r.top - c.top + 2 };
     return { x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height / 2 };
   };
   let tl;
@@ -59,6 +62,19 @@ function initStaggers() {
   document.querySelectorAll('.ind-row').forEach((row) => drawLine(row.querySelectorAll('.ind-card__accent'), { trigger: row, delay: 0.1 }));
 }
 
+// "See how it works" → smooth scroll to the step explorer, then move focus there
+function initScrollLinks() {
+  document.querySelectorAll('[data-scroll-to]').forEach((a) => a.addEventListener('click', (e) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    scrollToTarget(target, { onComplete: () => target.focus({ preventScroll: true }) });
+    history.replaceState(null, '', a.getAttribute('href'));
+  }));
+}
+
+initScrollLinks();
 initWorkflowCard();
 // Below-the-fold work at idle (same pattern as main.js)
 ('requestIdleCallback' in window ? requestIdleCallback : (f) => setTimeout(f, 150))(() => { initStaggers(); ScrollTrigger.refresh(); });

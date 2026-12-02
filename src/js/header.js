@@ -12,7 +12,7 @@ export function initHeader() {
   let lastY = window.scrollY;
   let ticking = false;
   const THRESH = 6;
-  const hero = document.body.classList.contains('has-hero') ? document.querySelector('[data-hero]') : null;
+  const hero = document.body.classList.contains('has-hero') ? document.querySelector('[data-hero], [data-page-hero]') : null;
   const navbar = header.querySelector('.navbar');
   const onScroll = () => {
     const y = window.scrollY;
