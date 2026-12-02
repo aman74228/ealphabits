@@ -134,10 +134,10 @@ h1, h2, h3, h4, .cta-band__title, .card__title, .icon-card__title, .contact__tit
 @keyframes fob-pulse { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fob-ring i { animation: none; opacity: .8; } .fob-ring i:nth-child(2) { display: none; } }
 
-.spec-panel__body { min-width: 0; display: grid; gap: var(--space-4); }
+.spec-panel__body { min-width: 0; display: grid; gap: var(--space-4); container-type: inline-size; }
 .spec-stats { display: grid; grid-template-columns: 1fr; border-bottom: 1px solid var(--border); padding-bottom: var(--space-4); gap: var(--space-3); }
-@media (min-width: 480px) { .spec-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } }
-.spec-stat { padding-inline: var(--space-3); min-width: 0; }
+@media (min-width: 480px) { .spec-stats { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0; } }  /* tracks fit their numbers: long values (36×36×10 mm) never collide */
+.spec-stat { padding-inline: var(--space-3); }
 .spec-stat:first-child { padding-left: 0; }
 @media (min-width: 480px) { .spec-stat + .spec-stat { border-left: 1px solid var(--border); } }
 @media (max-width: 479px) { .spec-stat { padding: 0; } }
@@ -145,7 +145,10 @@ h1, h2, h3, h4, .cta-band__title, .card__title, .icon-card__title, .contact__tit
   font-family: var(--font-display); font-weight: 400; color: var(--ink); line-height: 1; letter-spacing: -0.02em;
   font-size: clamp(2rem, 1.4rem + 2.2vw, 3.5rem); white-space: nowrap; font-variant-numeric: tabular-nums;
 }
-.spec-panel--media .spec-stat__num { font-size: clamp(2rem, 1.2rem + 2vw, 3rem); }
+@media (min-width: 480px) {
+  /* Three numbers share one row: size them to the column (longest set ≈ 11.5em + 4 paddings) */
+  .spec-panel--media .spec-stat__num { font-size: clamp(1.25rem, calc((100cqi - 6rem) / 11.5), 2.5rem); }
+}
 .spec-stat__num em, .spec-stat__num strong { font-style: normal; font-weight: inherit; }
 .spec-stat__num em { color: var(--orange-deep); }
 .spec-stat__label { margin-top: var(--space-1); font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
