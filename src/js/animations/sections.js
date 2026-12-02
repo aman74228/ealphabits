@@ -6,7 +6,7 @@ import { initBeforeAfter } from '../before-after.js';
 
 gsap.registerPlugin(SplitText);
 
-const ONCE = { start: 'top 80%', once: true };
+const ONCE = { start: 'top 92%', once: true }; // same as presets: reveal as soon as content enters
 // One reveal rhythm for every page: shared presets (SPEC_SHARED §2).
 import { EASE, REVEAL as RISE, DRAW } from '../motion/presets.js';
 
@@ -28,9 +28,9 @@ function revealSections() {
         if (h2) {
           // Split only now (not at load): keeps the layout work off the critical path.
           const split = SplitText.create(h2, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
-          tl.from(split.lines, { yPercent: 100, duration: 0.8, stagger: 0.1, ease: EASE });
+          tl.from(split.lines, { yPercent: 100, duration: 0.55, stagger: 0.06, ease: EASE });
         }
-        if (items.length) tl.to(items, { y: 0, opacity: 1, duration: RISE.duration, stagger: RISE.stagger, ease: EASE, clearProps: RISE.clearProps }, h2 ? '-=0.5' : 0);
+        if (items.length) tl.to(items, { y: 0, opacity: 1, duration: RISE.duration, stagger: RISE.stagger, ease: EASE, clearProps: RISE.clearProps }, h2 ? 0.08 : 0);
       },
     });
   });
@@ -104,9 +104,9 @@ function setupHowItWorks(hiw) {
     gsap.set([mock, num], { autoAlpha: 0, y: RISE.y });
     triggers.push(ScrollTrigger.create({
       trigger: desktop ? hiw.querySelector('.hiw__track') : step,
-      start: desktop ? `top ${75 - i * 11}%` : 'top 78%',
+      start: 'top 92%',
       once: true,
-      onEnter: () => gsap.to([num, mock], { autoAlpha: 1, y: 0, duration: RISE.duration, stagger: RISE.stagger, ease: EASE }),
+      onEnter: () => gsap.to([num, mock], { autoAlpha: 1, y: 0, duration: RISE.duration, stagger: RISE.stagger, delay: desktop ? i * 0.06 : 0, ease: EASE }),
     }));
   });
   hiwTriggers.set(hiw, triggers);
@@ -141,7 +141,7 @@ export function initSections() {
   // Problem: rules draw on reveal (active panel) and on every tab switch
   const problem = document.querySelector('#problem');
   if (problem) {
-    ScrollTrigger.create({ trigger: problem, ...ONCE, onEnter: () => drawRules(problem.querySelector('.tabs__panel:not([hidden])'), 0.4) });
+    ScrollTrigger.create({ trigger: problem, ...ONCE, onEnter: () => drawRules(problem.querySelector('.tabs__panel:not([hidden])'), 0.15) });
     gsap.set(problem.querySelectorAll('.rule-top'), { '--rule': 0 });
   }
   const solution = document.querySelector('#solution');
@@ -155,7 +155,7 @@ export function initSections() {
 
   // What we do: overlays pop on reveal
   const wwd = document.querySelector('#what-we-do');
-  if (wwd) ScrollTrigger.create({ trigger: wwd.querySelector('.tabs__panels'), ...ONCE, onEnter: () => popOverlays(wwd.querySelector('.tabs__panel:not([hidden])'), 0.5) });
+  if (wwd) ScrollTrigger.create({ trigger: wwd.querySelector('.tabs__panels'), ...ONCE, onEnter: () => popOverlays(wwd.querySelector('.tabs__panel:not([hidden])'), 0.2) });
 
   // Certifications: subtle stagger
   const certs = document.querySelectorAll('[data-cert]');
@@ -205,7 +205,7 @@ export function initSections() {
     const section = panel.closest('section');
     if (!section) return;
     if (section.id === 'problem') drawRules(panel, 0.25);
-    if (section.id === 'solution') { drawRules(panel, 0.3); drawSolutionBox(panel); }
+    if (section.id === 'solution') { drawRules(panel, 0.15); drawSolutionBox(panel); }
     if (section.id === 'what-we-do') popOverlays(panel, 0.4);
     if (section.id === 'result') {
       gsap.fromTo(panel.querySelectorAll('.tile'), { autoAlpha: 0, y: RISE.y }, { autoAlpha: 1, y: 0, duration: RISE.duration, stagger: 0.05, delay: 0.2, ease: EASE });

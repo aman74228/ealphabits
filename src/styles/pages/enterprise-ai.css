@@ -74,6 +74,7 @@
 
 /* S4 / S7 bands sit tight between sections */
 .eai-band { padding-block: 0; }
+/* S7 sits between two cream sections: same background, their padding spaces it evenly */
 .section--cream.eai-band { padding-bottom: var(--section-y); }
 
 /* S6 industry cards: action statement is the largest text; industry = eyebrow pill */
@@ -86,9 +87,12 @@
 .ind-card--02 .ind-card__accent { background: #F08A5D; }
 .ind-card--03 .ind-card__accent { background: #F5A882; }
 .ind-card--04 .ind-card__accent { background: var(--orange-deep); }
-.ind-card__top .eyebrow--pill { font-size: 12px; }
+.ind-card__top { gap: 10px; }
+.ind-card__top .eyebrow--pill { font-size: 12px; letter-spacing: .04em; white-space: nowrap; min-width: 0; } /* label stays on one line */
 .ind-card__title { font-size: var(--fs-h3-lg); line-height: 1.2; font-weight: 500; }
-@media (min-width: 1200px) { .ind-row .ind-card__title { font-size: clamp(1.375rem, 1rem + .8vw, 1.75rem); } }
+/* S6: 2×2 at ≥992px; statement (largest text) stays ≤3 lines */
+@media (max-width: 991px) { .ind-card__title { font-size: 1.375rem; } } /* keeps the statement ≤3 lines on narrow cards */
+@media (min-width: 992px) { .card-row--4.ind-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ind-card { padding: 32px 32px 34px; } }
 
 /* S9 why: sticky left column on desktop */
 .why { display: grid; gap: 40px; }
@@ -104,8 +108,8 @@
 /* S10 closing CTA: tinted section, white card */
 .eai-closing { background: linear-gradient(0deg, rgba(232,98,42,.07), rgba(232,98,42,.07)), var(--bg-white); }
 .eai-closing__inner { display: grid; gap: 32px; align-items: center; }
-@media (min-width: 992px) { .eai-closing__inner { grid-template-columns: 1.25fr 0.75fr; gap: 64px; } }
-.eai-closing__title { margin-top: 14px; font-size: var(--fs-h2); line-height: 1.12; max-width: 20ch; }
+@media (min-width: 992px) { .eai-closing__inner { grid-template-columns: 1.55fr 0.75fr; gap: 56px; } }
+.eai-closing__title { margin-top: 14px; font-size: var(--fs-h2); line-height: 1.12; max-width: 880px; }
 .eai-closing__body { margin-top: 20px; font-size: var(--fs-body-lg); line-height: 1.7; max-width: 62ch; }
 .eai-closing__card { display: grid; gap: 14px; justify-items: start; padding: 32px 28px; border-radius: var(--radius-card); background: var(--bg-white); border: 1px solid var(--border-soft); box-shadow: 0 30px 60px -40px rgba(19,19,19,.35); }
 .eai-closing__card-title { font-size: var(--fs-h3); font-weight: 500; line-height: 1.3; }
@@ -113,3 +117,26 @@
 
 /* Hero spacing on this page */
 .page-eai .split-hero__title { max-width: 16ch; }
+
+/* Narrow screens: cards never grow past their swipe slot; label pill stays one line but tighter */
+.card-row--swipe > *, .ind-card, .ind-card__top { min-width: 0; }
+.ind-card__top .eyebrow--pill { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 479px) {
+  .ind-card { padding: 24px 20px 26px; }
+  .ind-card__top .eyebrow--pill { font-size: 11px; letter-spacing: .02em; padding: 5px 10px; }
+  .ind-card .icon-tile { width: 40px; height: 40px; }
+}
+/* AI ENGINE: bigger circle on small cards so "Understand · Assist · Act" fits inside */
+@container (max-width: 420px) {
+  .wf-engine { width: min(56cqi, 190px); }
+  .wf-engine__sub { font-size: clamp(9px, 2.7cqi, 11px); }
+}
+.wf-engine__core { padding: 0 8%; }
+@media (max-width: 479px) {
+  .card-row--swipe.ind-row > * { flex-basis: 88%; }
+  .ind-card { padding: 22px 18px 24px; }
+  .ind-card__top .eyebrow--pill { letter-spacing: 0; padding: 5px 9px; }
+  .ind-card .icon-tile { width: 36px; height: 36px; border-radius: 10px; }
+  .ind-card .icon-tile .icon { width: 20px; height: 20px; }
+}
+@media (max-width: 479px) { .ind-card__title { font-size: 1.25rem; line-height: 1.25; } }

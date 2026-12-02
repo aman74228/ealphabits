@@ -3,14 +3,15 @@
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../motion.js';
 
 export const EASE = 'power3.out';
-/** reveal: fade + 24px rise, stagger 0.08 */
-export const REVEAL = { y: 24, opacity: 0, duration: 0.7, stagger: 0.08, ease: EASE, clearProps: 'transform,opacity' };
+/** reveal: fade + 24px rise. Short and early so nothing sits invisible on screen (≤300ms). */
+export const REVEAL = { y: 24, opacity: 0, duration: 0.5, stagger: 0.06, ease: EASE, clearProps: 'transform,opacity' };
 /** drawLine: scaleX from 0 (top rules, connectors) */
-export const DRAW = { duration: 0.8, stagger: 0.08, ease: 'power2.inOut' };
+export const DRAW = { duration: 0.6, stagger: 0.06, ease: 'power2.inOut' };
 /** panelSwap timings (used by tabs.js / step explorer) */
 export const PANEL_SWAP = { out: 0.3, in: 0.45 };
 
-const ONCE = { start: 'top 80%', once: true };
+// Fire as soon as the element's top is 8% into the viewport.
+export const ONCE = { start: 'top 92%', once: true };
 
 /** Reveal elements once when `trigger` enters. Uses opacity only (content stays focusable). */
 export function reveal(targets, { trigger, delay = 0 } = {}) {

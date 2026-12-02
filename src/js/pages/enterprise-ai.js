@@ -54,9 +54,9 @@ function initStaggers() {
   // Card rows: reveal stagger
   document.querySelectorAll('[data-stagger]').forEach((row) => reveal(row.querySelectorAll(':scope > *'), { trigger: row }));
   // S3: bullets stagger in per card
-  document.querySelectorAll('.cap-card').forEach((card) => reveal(card.querySelectorAll('.tick-list li'), { trigger: card, delay: 0.25 }));
+  document.querySelectorAll('.cap-card').forEach((card) => reveal(card.querySelectorAll('.tick-list li'), { trigger: card, delay: 0.1 }));
   // S6: accent bars draw in
-  document.querySelectorAll('.ind-row').forEach((row) => drawLine(row.querySelectorAll('.ind-card__accent'), { trigger: row, delay: 0.3 }));
+  document.querySelectorAll('.ind-row').forEach((row) => drawLine(row.querySelectorAll('.ind-card__accent'), { trigger: row, delay: 0.1 }));
 }
 
 initWorkflowCard();

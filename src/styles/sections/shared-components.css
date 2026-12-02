@@ -3,7 +3,8 @@
    ========================================================================== */
 .section--dark { background: var(--ink); color: rgba(255,255,255,.78); }
 .section--dark h2, .section--dark h3 { color: #fff; }
-.section-head { display: grid; gap: 16px; max-width: 760px; margin-bottom: 48px; }
+.section-head { display: grid; gap: 16px; max-width: 1000px; margin-bottom: 48px; }
+.section-head__intro { max-width: 760px; }
 .section-head__intro { font-size: var(--fs-body-lg); line-height: 1.65; }
 @media (min-width: 992px) { .section-head { margin-bottom: 64px; } }
 
@@ -55,6 +56,8 @@
 .cta-band--light { background: var(--bg-white); color: var(--text); border: 1px solid var(--border-soft); }
 .cta-band--light::before { display: none; }
 .cta-band--light .cta-band__title { color: var(--ink); }
+/* All CTA band variants: the band text is set in the heading font */
+.cta-band__title { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
 .cta-band--stacked { grid-template-columns: 1fr !important; justify-items: start; }
 .cta-band--stacked .cta-band__title { font-size: var(--fs-h2); line-height: 1.15; max-width: 22ch; }
 .cta-band__line { max-width: 60ch; font-size: var(--fs-body-lg); color: rgba(255,255,255,.8); }
@@ -112,7 +115,7 @@
 }
 .section--cream .process__num { box-shadow: 0 0 0 6px var(--bg-cream); }
 .process__title { font-size: var(--fs-h3); font-weight: 500; line-height: 1.3; margin-top: 8px; }
-.process__step p { font-size: .9375rem; line-height: 1.65; }
+.process__step p { font-size: .9375rem; line-height: 1.65; text-wrap: wrap; } /* no 'pretty' balancing: avoids odd breaks */
 @media (min-width: 992px) {
   .process__rail { left: 22px; top: 21px; height: 2px; width: var(--rail-len, 0px); }
   .process__fill { transform-origin: left center; }
@@ -131,6 +134,7 @@
 
 /* FAQ list on service pages: single accordion (reuses .faq-item from faq.css) */
 .faq-single { max-width: 960px; }
+.section-title + .faq-list { margin-top: 44px; } /* ≈36px visible gap (mask padding overlaps 8px) */ /* H2 → first question */
 .split-hero__inner > * { min-width: 0; }
 @media (max-width: 479px) { .split-hero__actions .btn { white-space: normal; text-align: left; } }
 .cta-band > * { min-width: 0; }

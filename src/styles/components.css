@@ -146,7 +146,7 @@ html.js .tabs:not(.is-ready) .tabs__panel { margin-top: 0; }
 }
 
 /* Section heads ------------------------------------------------------- */
-.section-title { max-width: 24ch; }
+.section-title { max-width: 880px; }
 .split-head { display: grid; gap: 20px; margin-bottom: 48px; }
 .split-head__body { max-width: 62ch; font-size: 1.0625rem; line-height: 1.7; }
 @media (min-width: 992px) {
@@ -267,4 +267,5 @@ html.js .tabs:not(.is-ready) .tabs__panel { margin-top: 0; }
 
 /* Rules use a custom property so GSAP can draw them (default: drawn) */
 .rule-top::before { transform: scaleX(var(--rule, 1)); }
-.split-line { padding-bottom: 0.06em; margin-bottom: -0.06em; } /* room for descenders inside the mask */
+/* Room for descenders (g, y, p) inside the line-reveal mask so they never clip mid-animation */
+.split-line, .split-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
