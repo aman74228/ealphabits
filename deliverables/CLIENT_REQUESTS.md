@@ -62,6 +62,19 @@ Line numbers refer to v1.0.
 | E3 | Confirm reference-only section labels ("THE HIDDEN COST OF MANUAL WORK", "OUR ENGINEERING APPROACH", "WHY E-ALPHABITS") stay out. | S2, S8, S9 | — |
 | E4 | Approve page meta title + description. | `<head>` | `enterprise-ai-automation.html` |
 
+## 6. Copy edits for approval
+
+Tightened so intro/body paragraphs stay within 3 lines (880px, 18px, line-height 1.6). The live build uses the **new** text; the original is kept here for comparison.
+
+| # | Where | Original | New (live) |
+|---|---|---|---|
+| CE1 | What we do › intro (`index.html` L296) | E-Alphabits helps industries fix safety lapses, fire risks, unauthorized entry, and operational inefficiencies before they escalate into costly problems. Guided by the mantra “Fix before it costs more!”, E-Alphabits uses camera AI to detect issues in real time, implements IoT and cybersecurity solutions to secure access, and leverages enterprise AI to automate complex workflows. We aim to help you identify risks early, act fast, and fix problems before they become costly. | E-Alphabits helps industries fix safety lapses, fire risks, unauthorized entry, and operational inefficiencies before they become costly. Guided by our mantra, “Fix before it costs more!”, we detect issues in real time with Camera AI, secure access with IoT and cybersecurity, and automate complex workflows with Enterprise AI. |
+| CE2 | The result › Camera AI › body | Most sites already have IP cameras that only record. Our edge device plugs into them and adds AI, enabling real-time detection of people, vehicles, and events, and sending instant alerts as they happen. Every AI model runs locally, ensuring detection and alerts continue even if the internet goes down. | Most sites already have IP cameras that only record. Our edge device plugs into them and adds AI, detecting people, vehicles, and events in real time and sending instant alerts. Every model runs locally, so detection continues even if the internet goes down. |
+
+**Still 4 lines (needs a decision):** CE1 as supplied is 327 characters, which renders as **4 lines** at 1440 and 1920 (only “Enterprise AI.” wraps). The smallest edit verified to fit 3 lines at both widths: *“E-Alphabits **fixes** safety lapses, … and automate workflows with Enterprise AI.”* (“helps industries fix” → “fixes”, drop “complex”).
+
+**Pending:** The result › IoT and Cybersecurity and › Enterprise AI tightened text (the instruction was cut off). Current text: IoT 4 lines, Enterprise AI 3 lines.
+
 ## Already resolved (for reference)
 
 - Product name is **EVIRA** everywhere (footer "Arjun 1.0" replaced).

@@ -69,7 +69,7 @@ Ten Unsplash photos (Unsplash License, self-hosted, never hotlinked) stand in un
 
 ## Hero
 
-Four slides, all in static HTML (word, sub-line, CTA, proof chip, background photo). `src/js/hero-rotator.js` switches them: glass word reel in a fixed-width slot (the fixed words never move), 0.8s photo crossfade with a 1 → 1.06 Ken Burns zoom, proof panel crossfade. Pauses on hover, focus, tap, the pause button, off-screen, hidden tab and open modals. Reduced motion shows slide 1, static. Slide 1's photo is preloaded (`fetchpriority="high"`); slides 2–4 load after `window.load`.
+Four slides, all in static HTML (word, chip, sub-line, CTA, background photo). Layout: left-aligned, no side panel — line 1 "Smarter [word stack]", line 2 "Across Every Operation.", then the slide's chip, sub-line and CTA. `src/js/hero-rotator.js` switches them: the glass stack sits in a fixed-width slot sized to the longest word, so the fixed words never move; the stack slides up one row (0.8s), the outgoing word blurs and fades to 40%, the active box gets an orange inner glow. The photo (symmetric 0.8s crossfade + 1 → 1.06 Ken Burns), word and copy are driven by one index and flip at the same midpoint, so they always belong to the same slide. Pauses on hover, focus, tap, the pause button, off-screen, hidden tab and open modals. Reduced motion shows slide 1, static. Slide 1's photo is preloaded (`fetchpriority="high"`); slides 2–4 load after `window.load`.
 
 `src/js/boot.js` imports the main bundle only after the hero photo has painted, so script work never delays the LCP image.
 

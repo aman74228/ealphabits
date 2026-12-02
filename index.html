@@ -209,40 +209,41 @@
 
       <div class="hero__inner">
         <div class="hero__main">
-          <!-- All four words, sub-lines, CTAs and proof chips are in the HTML (crawlable). JS only switches the active one. -->
+          <!-- All four words, chips, sub-lines and CTAs are in the HTML (crawlable). JS only switches the active one. -->
           <!-- TODO(client): brief says "six things" but lists four. Build has 4; add the other 2 here when supplied (§7 item 1). -->
           <h1 class="hero__title" id="hero-title">
-            <span class="hero__fixed hero__fixed--start">Smarter</span>
-            <!-- Fixed-width slot (longest word): only the glass reel inside moves. Neighbour rows are aria-hidden duplicates. -->
-            <span class="hero__slot" data-hero-slot><span class="hero__window"><span class="hero__reel" data-hero-reel><span class="hero__word" data-clone aria-hidden="true">workflows</span> <span class="hero__word is-active" data-index="0">detections</span> <span class="hero__word" data-index="1" aria-hidden="true">access</span> <span class="hero__word" data-index="2" aria-hidden="true">documentation</span> <span class="hero__word" data-index="3" aria-hidden="true">workflows</span> <span class="hero__word" data-clone aria-hidden="true">detections</span> <span class="hero__word" data-clone aria-hidden="true">access</span> <span class="hero__word" data-clone aria-hidden="true">documentation</span></span></span></span>
+            <span class="hero__line"><span class="hero__fixed hero__fixed--start">Smarter</span>
+            <!-- Fixed-width slot (sized to the longest word): only the glass stack inside moves. Neighbour rows are aria-hidden duplicates. -->
+            <span class="hero__slot" data-hero-slot><span class="hero__window"><span class="hero__reel" data-hero-reel><span class="hero__word" data-clone aria-hidden="true"><span class="hero__word-t">workflows</span></span> <span class="hero__word is-active" data-index="0"><span class="hero__word-t">detections</span></span> <span class="hero__word" data-index="1" aria-hidden="true"><span class="hero__word-t">access</span></span> <span class="hero__word" data-index="2" aria-hidden="true"><span class="hero__word-t">documentation</span></span> <span class="hero__word" data-index="3" aria-hidden="true"><span class="hero__word-t">workflows</span></span> <span class="hero__word" data-clone aria-hidden="true"><span class="hero__word-t">detections</span></span> <span class="hero__word" data-clone aria-hidden="true"><span class="hero__word-t">access</span></span> <span class="hero__word" data-clone aria-hidden="true"><span class="hero__word-t">documentation</span></span></span></span></span></span>
             <span class="hero__fixed hero__fixed--end">across every operation.</span>
           </h1>
-        </div>
-        <div class="hero__panel" data-hero-copy>
+          <!-- Per-slide chip (eyebrow) + sub-line + CTA, stacked in one grid cell so the block keeps the tallest slide's height (no shift) -->
+          <div class="hero__copy" data-hero-copy>
             <div class="hero__slide is-active" data-index="0" id="hero-slide-1" role="group" aria-roledescription="slide" aria-label="1 of 4: detections">
-              <div class="hero__proof" aria-hidden="true"><span class="hp-tag">NO SAFETY GLOVES</span><span class="hp-chip"><span class="hp-chip__icon hp-chip__icon--wa"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg></span>Alert sent via WhatsApp</span></div>
+              <div class="hero__chip" aria-hidden="true"><span class="hp-tag">NO SAFETY GLOVES</span></div>
               <p class="hero__sub">EVIRA transforms your existing cameras into intelligent eyes for safety, security, production quality, and operational counts, while delivering instant alerts.</p>
               <!-- TODO(client): target page for "Learn about EVIRA" (§7 item 3). Opens booking modal until confirmed. -->
               <button class="btn btn--orange hero__cta" type="button" data-book data-source="hero-detections"><span class="btn__label">Learn about EVIRA <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
             </div>
             <div class="hero__slide" data-index="1" id="hero-slide-2" role="group" aria-roledescription="slide" aria-label="2 of 4: access">
-              <div class="hero__proof" aria-hidden="true"><span class="hp-chip"><span class="hp-chip__icon"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fingerprint matched on the device</span><span class="hp-mini">FIDO</span><span class="hp-mini">FIPS</span></div>
+              <div class="hero__chip" aria-hidden="true"><span class="hp-chip"><span class="hp-chip__icon"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fingerprint matched on the device</span></div>
               <p class="hero__sub">We are experts in building PKI tokens and key fob devices, with FIPS and FIDO certifications. A granted password or card ≠ accessibility approved.</p>
               <!-- TODO(client): target page for "Explore our expertise in cybersecurity" (§7 item 3). Opens booking modal until confirmed. -->
               <button class="btn btn--orange hero__cta" type="button" data-book data-source="hero-access"><span class="btn__label">Explore our expertise in cybersecurity <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
             </div>
             <div class="hero__slide" data-index="2" id="hero-slide-3" role="group" aria-roledescription="slide" aria-label="3 of 4: documentation">
-              <div class="hero__proof" aria-hidden="true"><span class="hp-evidence"><b>Evidence</b> Page 4 · Section 2.1</span><span class="hp-chip"><span class="hp-chip__icon"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Rules verified</span></div>
+              <div class="hero__chip" aria-hidden="true"><span class="hp-evidence"><b>Evidence</b> Page 4 · Section 2.1</span></div>
               <p class="hero__sub">Deploy custom AI on-premises with zero maintenance overhead. It reads your documents, extracts key information, and verifies compliance with your rules.</p>
               <!-- TODO(client): target page for "Learn about our edge in custom AI development" (§7 item 3). Opens booking modal until confirmed. -->
               <button class="btn btn--orange hero__cta" type="button" data-book data-source="hero-documentation"><span class="btn__label">Learn about our edge in custom AI development <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
             </div>
             <div class="hero__slide" data-index="3" id="hero-slide-4" role="group" aria-roledescription="slide" aria-label="4 of 4: workflows">
-              <div class="hero__proof" aria-hidden="true"><span class="hp-chip">Review <span aria-hidden="true">→</span> <b class="hp-accepted"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Accepted</b></span></div>
+              <div class="hero__chip" aria-hidden="true"><span class="hp-chip">Review <span aria-hidden="true">→</span> <b class="hp-accepted"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Accepted</b></span></div>
               <p class="hero__sub">Custom LLMs, trained on your data, flow through your workflows, apply your business rules, and deliver results. All customized for your operations.</p>
               <!-- TODO(client): target page for "Talk to us about your workflows" (§7 item 3). Opens booking modal until confirmed. -->
               <button class="btn btn--orange hero__cta" type="button" data-book data-source="hero-workflows"><span class="btn__label">Talk to us about your workflows <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
             </div>
+          </div>
         </div>
       </div>
 
@@ -292,7 +293,7 @@
       <div class="container">
         <div class="section-head section-head--center">
           <h2 id="wwd-title" data-split>What does E-Alphabits do?</h2>
-          <p class="section-head__intro" data-reveal-item>E-Alphabits helps industries fix safety lapses, fire risks, unauthorized entry, and operational inefficiencies before they escalate into costly problems. Guided by the mantra “Fix before it costs more!”, E-Alphabits uses camera AI to detect issues in real time, implements IoT and cybersecurity solutions to secure access, and leverages enterprise AI to automate complex workflows. We aim to help you identify risks early, act fast, and fix problems before they become costly.</p>
+          <p class="section-head__intro" data-reveal-item>E-Alphabits helps industries fix safety lapses, fire risks, unauthorized entry, and operational inefficiencies before they become costly. Guided by our mantra, “Fix before it costs more!”, we detect issues in real time with Camera AI, secure access with IoT and cybersecurity, and automate complex workflows with Enterprise AI.</p>
         </div>
 
         <div class="tabs" id="wwd-tabs" data-tabs data-reveal-item>
@@ -709,7 +710,7 @@
             <div class="tabs__panel" role="tabpanel" id="res-panel-camera-ai" aria-labelledby="res-tab-camera-ai" tabindex="0">
             <div class="result__copy result__copy--center" data-tab-item>
                 <h3 class="h3-lg result__lead">Your cameras + our AI layer = see how smart they can become.</h3>
-                <p class="result__body">Most sites already have IP cameras that only record. Our edge device plugs into them and adds AI, enabling real-time detection of people, vehicles, and events, and sending instant alerts as they happen. Every AI model runs locally, ensuring detection and alerts continue even if the internet goes down.</p>
+                <p class="result__body">Most sites already have IP cameras that only record. Our edge device plugs into them and adds AI, detecting people, vehicles, and events in real time and sending instant alerts. Every model runs locally, so detection continues even if the internet goes down.</p>
               </div>
             <div class="spec-panel spec-panel--media" data-tab-item>
         <figure class="spec-panel__media spec-panel__media--device" aria-hidden="true">

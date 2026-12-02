@@ -1,10 +1,13 @@
 // Hero (§4.1, full-bleed). All four slides (word, sub-line, CTA, proof chip) are in the
 // static HTML; this only switches the active one.
-//  - Word: BetterUp-style glass reel inside a FIXED-width slot (longest word), so
-//    "Smarter" and "across every operation." never move. Rolls up one row per change
-//    (0.7s, power3.inOut); clone rows make the loop seamless.
-//  - Background photo crossfades (0.8s) with a slow Ken Burns zoom (1 → 1.06).
-//  - Proof panel crossfades and rises 12px in sync.
+//  - Word: glass stack inside a FIXED-width slot (sized to the longest word), so
+//    "Smarter" and "across every operation." never move. The whole stack slides up one
+//    row per change (0.8s, power3.inOut); the outgoing word blurs (4px) and fades to
+//    40%, the incoming box brightens with an orange inner glow. Clones make the loop seamless.
+//  - Background photo crossfades (0.8s, symmetric ease) with a slow Ken Burns zoom (1 → 1.06).
+//  - Chip, sub-line and CTA crossfade and rise 12px.
+//  - Sync: one index drives everything, all started in the same frame; the photo, the
+//    word and the copy all flip at the same midpoint (~0.4s).
 //  - CONFIG.HERO_INTERVAL per slide; progress drives the active dot and the pause ring.
 //  - Pauses on hover, focus, tap, the pause button, off-screen, hidden tab, open modal.
 //  - Reduced motion: static slide 1; dots still switch (instantly).
@@ -36,20 +39,26 @@ export function initHero() {
   // ---- Fixed slot width = widest word (serif italic) + padding, measured once fonts load
   function sizeSlot() {
     const probe = words[0].cloneNode(true);
-    probe.removeAttribute('data-index'); probe.classList.remove('is-active', 'is-current');
+    probe.removeAttribute('data-index'); probe.classList.remove('is-active', 'is-current'); probe.removeAttribute('style');
     probe.style.cssText = 'position:absolute;visibility:hidden;width:auto;display:inline-flex;padding-inline:0';
     reel.appendChild(probe);
     const fsTitle = parseFloat(getComputedStyle(title).fontSize);
     const widest = Math.max(...words.map((w) => { probe.textContent = w.textContent; return probe.getBoundingClientRect().width; }));
     probe.remove();
-    title.style.setProperty('--slot-w', `${(widest / fsTitle + 0.9).toFixed(3)}em`); // ≈0.45em each side
+    title.style.setProperty('--slot-w', `${(widest / fsTitle + 0.7).toFixed(3)}em`); // ≈0.35em each side
   }
 
   // ---- Reel position: --p = active word index; current row gets the bright glass
+  const texts = rows.map((r) => r.querySelector('.hero__word-t') || r);
   function renderReel(p) {
     reel.style.setProperty('--p', p);
     const k = Math.round(p) + 1;
-    rows.forEach((r, n) => r.classList.toggle('is-current', n === k));
+    rows.forEach((r, n) => {
+      r.classList.toggle('is-current', n === k);
+      const d = Math.min(Math.abs(n - 1 - p), 1);          // 0 = active row, 1 = neighbour
+      texts[n].style.opacity = String(1 - 0.6 * d);
+      texts[n].style.filter = d < 0.01 ? 'none' : `blur(${(4 * d).toFixed(2)}px)`;
+    });
   }
 
   function applyA11y(i) {
@@ -97,10 +106,10 @@ export function initHero() {
     if (!animate || reduce) { pos.p = next; finish(); return; }
 
     switching = gsap.timeline({ onComplete: finish })
-      .to(pos, { p: target, duration: 0.7, ease: 'power3.inOut', onUpdate: () => renderReel(pos.p) }, 0)
-      .to(sOut, { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power2.in' }, 0)
-      .add(() => sIn.classList.add('is-active'), 0.25)
-      .fromTo(sIn, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', immediateRender: false }, 0.25);
+      .to(pos, { p: target, duration: 0.8, ease: 'power3.inOut', onUpdate: () => renderReel(pos.p) }, 0)
+      .to(sOut, { autoAlpha: 0, y: -12, duration: 0.4, ease: 'power2.in' }, 0)
+      .add(() => { sOut.classList.remove('is-active'); sIn.classList.add('is-active'); }, 0.4)   // same midpoint as word + photo
+      .fromTo(sIn, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out', immediateRender: false }, 0.4);
   }
 
   // ---- Timer: one progress drives the dot fill and the pause ring ---------------

@@ -1,7 +1,8 @@
 /* ==========================================================================
-   4.1 Hero — full-bleed, BetterUp-style.
-   Photo per slide (crossfade + slow Ken Burns) · "Smarter [glass word reel]
-   across every operation." · proof panel on a darker glass band (right).
+   4.1 Hero — full-bleed, left-aligned, no side panel.
+   Photo per slide (crossfade + slow Ken Burns) ·
+   Line 1 "Smarter [glass word stack]" · Line 2 "Across Every Operation." ·
+   then chip (eyebrow) → sub-line → CTA, all switching with the word.
    ========================================================================== */
 @property --row { syntax: '<length>'; inherits: true; initial-value: 0px; }
 
@@ -9,17 +10,17 @@
   --hero-pad: var(--gutter);
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; flex-direction: column;
-  min-height: 560px;
-  height: calc(100svh - var(--topbar-h, 40px));
+  min-height: max(560px, calc(100svh - var(--topbar-h, 40px)));   /* grows if content needs more (short phones) */
   margin-top: calc(-1 * var(--nav-h, 72px));   /* sits under the transparent navbar */
   padding-top: var(--nav-h, 72px);
   background: var(--ink); color: #fff;
 }
-@media (min-width: 992px) { .hero { min-height: 640px; } }
+@media (min-width: 992px) { .hero { min-height: max(640px, calc(100svh - var(--topbar-h, 40px))); } }
 
-/* Background photos */
+/* Background photos. Crossfade uses a symmetric ease so the photo flips at the
+   same midpoint as the word stack (both 0.8s) — never a photo from another slide. */
 .hero__media { position: absolute; inset: 0; z-index: -2; }
-.hero__bg { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s var(--ease-out); }
+.hero__bg { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s cubic-bezier(.65,0,.35,1); }
 .hero__bg.is-active { opacity: 1; }
 .hero__bg img {
   width: 100%; height: 100%; object-fit: cover; object-position: var(--focal, 50% 50%);
@@ -28,96 +29,85 @@
 .hero__shade {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(to top, rgba(19,19,19,.72) 0%, rgba(19,19,19,0) 34%),
-    linear-gradient(90deg, rgba(19,19,19,.85) 0%, rgba(19,19,19,.62) 45%, rgba(19,19,19,.35) 100%);
+    linear-gradient(to top, rgba(19,19,19,.7) 0%, rgba(19,19,19,0) 32%),
+    linear-gradient(90deg, rgba(19,19,19,.8) 0%, rgba(19,19,19,.55) 50%, rgba(19,19,19,.3) 100%);
 }
 
-/* Layout */
+/* Layout: one left-aligned column, vertically centred, on the site grid */
 .hero__inner {
-  position: relative; flex: 1; display: grid; align-content: center; gap: var(--space-4);
-  width: 100%; max-width: calc(var(--container) + var(--hero-pad) * 2); margin-inline: auto;  /* same grid as header + sections */
-  padding: var(--space-4) var(--hero-pad) 104px;
+  position: relative; flex: 1; display: grid; align-content: center;
+  width: 100%; max-width: calc(var(--container) + var(--hero-pad) * 2); margin-inline: auto;
+  padding: var(--space-6) var(--hero-pad) 112px;      /* bottom: clears dots + pause */
 }
-@media (min-width: 992px) {
-  .hero__inner { grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 320px); grid-template-rows: 1fr; align-content: stretch; align-items: center; gap: 0; padding-block: 0; }
-}
+.hero__main { min-width: 0; }
 
 /* --- Headline -------------------------------------------------------------- */
-.hero__main { min-width: 0; container-type: inline-size; }
 .hero__title {
-  /* Mobile: "across every operation." (10.07em) fits one line → 3 lines total */
-  font-size: clamp(1.75rem, calc((100vw - 40px) / 10.4), 2.75rem);
-  line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; color: #fff;
-  --row: 1.42em;                       /* one reel row: box + gap (resolved to px via @property) */
-  text-wrap: initial;
+  font-size: clamp(48px, 6.2vw, 104px);
+  line-height: 1.05; font-weight: 500; letter-spacing: -0.025em; color: #fff;
+  --row: 1.36em;                         /* one stack row: box + gap (resolved to px via @property) */
+  text-wrap: initial; margin: 0;
 }
+.hero__line { display: flex; align-items: center; gap: 0.28em; white-space: nowrap; }
 .hero__fixed { display: block; white-space: nowrap; }
+.hero__fixed--end { margin-top: calc(var(--row) * 0.16); }
 
-/* Fixed-width slot. In-flow box = exactly one row; the window extends above/below it,
-   so the fixed words never move and are vertically centred on the active row. */
-.hero__slot {
-  position: relative; display: block; width: 100%; height: var(--row);
-  margin-block: calc(var(--row) * 0.8);
-}
+/* Fixed-width slot (= "Documentation" + padding, measured in JS). In-flow box = one row;
+   the window shows the previous word above and a sliver of the next below. */
+.hero__slot { position: relative; display: block; flex: none; width: var(--slot-w, 7.2em); height: var(--row); }
 .hero__window {
-  position: absolute; left: 0; right: 0; top: calc(var(--row) * -1); height: calc(var(--row) * 3);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 64%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 64%, transparent 100%);
+  /* Peek of the previous word above (0.55 row), the active row, a sliver of the next below */
+  position: absolute; left: -12px; right: -12px; top: calc(var(--row) * -0.55); height: calc(var(--row) * 1.8);
+  padding-inline: 12px; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 18%, #000 30%, #000 86%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 18%, #000 30%, #000 86%, transparent 100%);
 }
+.hero__window > .hero__reel { margin-top: calc(var(--row) * -0.45); }   /* row 0 is the clone above; real word i = row i+1 sits on the slot */
 .hero__reel {
   --p: 0;                                /* active real word index (JS tweens this) */
   display: block; transform: translateY(calc(var(--p) * var(--row) * -1)); will-change: transform;
 }
 .hero__word {
-  display: flex; align-items: center; justify-content: flex-start;
-  height: calc(var(--row) - 0.14em); margin-bottom: 0.14em; padding: 0 0.42em 0.06em;
+  display: flex; align-items: center; justify-content: center;
+  height: calc(var(--row) - 0.12em); margin-bottom: 0.12em; padding: 0 0.3em 0.05em;
   border-radius: 8px; border: 1px solid rgba(255,255,255,.14);
   background: rgba(255,255,255,.10);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400;
-  font-size: 1.16em; letter-spacing: 0; line-height: 1;
-  color: rgba(255,255,255,.45); white-space: nowrap;
-  transition: background-color .4s var(--ease-out), color .4s var(--ease-out), border-color .4s var(--ease-out);
+  font-size: 1.1em; letter-spacing: 0; line-height: 1; color: #fff; white-space: nowrap;
+  transition: background-color .5s var(--ease-out), border-color .5s var(--ease-out), box-shadow .5s var(--ease-out);
 }
-.hero__word.is-current { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.24); color: #F2783F; }
+/* Text layer: JS sets opacity/blur from the distance to the active row (outgoing → 40% + 4px blur) */
+.hero__word-t { display: block; opacity: .4; filter: blur(4px); transition: color .4s var(--ease-out); }
+.hero__word.is-current {
+  background: rgba(255,255,255,.18); border-color: rgba(242,120,63,.45);
+  box-shadow: inset 0 0 0 1px rgba(242,120,63,.18), inset 0 0 32px rgba(242,120,63,.28), 0 0 40px rgba(242,120,63,.12);
+}
+.hero__word.is-current .hero__word-t { color: #F2783F; opacity: 1; filter: none; }
 
-@media (min-width: 992px) and (max-width: 1199px) {
-  /* Narrow desktop: three-line headline beside the panel (bigger type than one line would allow) */
-  .hero__title { font-size: min(4rem, calc((100cqi - var(--space-5)) / 10.4)); padding-right: var(--space-5); }
-}
-@media (min-width: 1200px) {
-  /* One line: Smarter [slot] across every operation. Font fits the left column
-     (measured: 3.39 + 0.3 + slot ≈7.0 + 0.3 + 10.07 ≈ 21.1em). */
-  .hero__title {
-    display: flex; align-items: center; gap: 0.3em; white-space: nowrap;
-    font-size: min(3.5rem, calc((100cqi - var(--space-5)) / 21.4)); padding-right: var(--space-5);
-  }
-  .hero__slot { width: var(--slot-w, 7em); flex: none; margin: 0; }
-  .hero__window {
-    top: calc(var(--row) * -1); height: calc(var(--row) * 4);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 52%, rgba(0,0,0,.55) 70%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 52%, rgba(0,0,0,.55) 70%, transparent 100%);
-  }
-  .hero__word { justify-content: center; padding-inline: 0; }
-}
-
-/* --- Proof panel (right glass band) ------------------------------------- */
-.hero__panel { position: relative; display: grid; min-width: 0; }
+/* --- Chip + sub-line + CTA (one grid cell: height = tallest slide, nothing shifts) --- */
+.hero__copy { display: grid; max-width: 620px; margin-top: var(--space-5); }
 .hero__slide { grid-area: 1 / 1; display: grid; gap: var(--space-3); align-content: start; justify-items: start; }
 .hero__slide:not(.is-active) { visibility: hidden; opacity: 0; }
-.hero__sub { font-size: 1rem; line-height: 1.65; color: rgba(255,255,255,.85); max-width: 46ch; }
-.hero__cta { white-space: normal; text-align: left; }
-.hero__proof { display: none; }
-@media (min-width: 992px) {
-  .hero__panel { align-self: stretch; align-content: center; padding: var(--space-5) 0 var(--space-5) var(--space-5); }
-  .hero__panel::before {               /* the darker glass band, runs to the viewport edge */
-    content: ''; position: absolute; z-index: -1; top: calc(-1 * var(--nav-h, 72px)); bottom: -200px; left: 0; right: -50vw;
-    background: rgba(19,19,19,.38); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    border-left: 1px solid rgba(255,255,255,.12);
+.hero__chip { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.hero__sub { font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.85); max-width: 620px; margin: 0; }
+.hero__cta { white-space: normal; text-align: left; margin-top: var(--space-1); }
+
+/* Mobile: Smarter / stack / Across Every Operation. */
+@media (max-width: 767px) {
+  .hero__title { font-size: clamp(40px, 10.6vw, 56px); --row: 1.38em; }
+  .hero__line { flex-direction: column; align-items: flex-start; gap: calc(var(--row) * 0.18); }
+  .hero__slot { max-width: 100%; }
+  .hero__window {                      /* "Smarter" sits directly above: no previous-word peek on phones */
+    top: calc(var(--row) * -0.12); height: calc(var(--row) * 1.36);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
   }
-  .hero__proof { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-  .hero__sub { font-size: 1.0625rem; }
+  .hero__window > .hero__reel { margin-top: calc(var(--row) * -0.88); }
+  .hero__fixed--end { white-space: normal; }        /* "Across Every / Operation." wraps on ≤440px phones rather than shrink below 40px */
+  .hero__copy { margin-top: var(--space-4); }
+  .hero__sub { font-size: 1rem; }
+  .hero__shade { background: linear-gradient(to top, rgba(19,19,19,.6) 0%, rgba(19,19,19,0) 40%), rgba(19,19,19,.72); }
 }
 
 /* Proof chips (from the old coded visuals) */
@@ -161,9 +151,4 @@
 .hero.is-static .hero__pause { display: none; }
 .hero :focus-visible { outline-color: #fff; }
 
-/* Mobile: stronger, even overlay */
-@media (max-width: 767px) {
-  .hero__shade { background: linear-gradient(to top, rgba(19,19,19,.6) 0%, rgba(19,19,19,0) 40%), rgba(19,19,19,.75); }
-  .hero__inner { align-content: center; }
-}
 @media (prefers-reduced-motion: reduce) { .hero__bg { transition: none; } }
