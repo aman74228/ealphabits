@@ -4,7 +4,7 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from '../motion.js';
 
 export const EASE = 'power3.out';
 /** reveal: fade + 24px rise. Short and early so nothing sits invisible on screen (≤300ms). */
-export const REVEAL = { y: 24, opacity: 0, duration: 0.5, stagger: 0.06, ease: EASE, clearProps: 'transform,opacity' };
+export const REVEAL = { y: 24, opacity: 0, duration: 0.6, stagger: 0.06, ease: EASE, clearProps: 'transform,opacity' };
 /** drawLine: scaleX from 0 (top rules, connectors) */
 export const DRAW = { duration: 0.6, stagger: 0.06, ease: 'power2.inOut' };
 /** panelSwap timings (used by tabs.js / step explorer) */

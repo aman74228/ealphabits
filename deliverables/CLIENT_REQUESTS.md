@@ -1,6 +1,6 @@
 # E-Alphabits homepage — Client requests (v1.0)
 
-Everything below is a placeholder in the build, marked `TODO(client)` in the code (several markers point at the same request, so they are grouped here into 25 asks). Search the code with:
+Everything below is a placeholder in the build, marked `TODO(client)` in the code (several markers point at the same request, so they are grouped here into 25 asks; stock photos are one ask, A0). Search the code with:
 
 ```bash
 grep -rn "TODO(client)" index.html src public
@@ -12,26 +12,25 @@ Line numbers refer to v1.0.
 
 | # | Request | Affects | Where |
 |---|---|---|---|
-| A1 | Real EVIRA deployment still (rig floor, worker without gloves) to replace the coded rig scene | Hero slide 1 "detections"; What we do › Camera AI › Oil and gas card | `index.html` L376, L530 |
-| A2 | Real ANPR screenshot (gate, plate readout) | What we do › Camera AI › Logistics and ports card | `index.html` L553 |
-| A3 | EVIRA setup app screenshots (4 screens: set up, select algorithms, connect cameras, alerts) | The result › Camera AI › How it works | `index.html` L977 |
-| A4 | Brochure page 27 (IoT step visuals: connect, authenticate, generate keys, sign) | The result › IoT and Cybersecurity › How it works | `index.html` L1042 |
-| A5 | Photo of the support / engineering team | One company, one team › SUPPORT card | `index.html` L1202 |
-| A6 | Clean Flo Mobility logo (current PNG has a baked-in checkerboard; logo hidden until supplied) | Client logo marquee | `index.html` L494 |
+| A0 | **Replace stock images: see [IMAGE_SOURCES.md](IMAGE_SOURCES.md).** Ten Unsplash photos stand in for real ones, including the **4 hi-res hero photos** (≥2400 px wide, one per slide: detections, access, documentation, workflows), the 4 Camera AI use-case cards (rig floor, fire bay, ANPR gate, perimeter), the team banner and the SUPPORT card. Swap the file in `assets-src/stock/` and run `npm run images:stock`. | Hero, What we do, One company one team | `src/stock-manifest.json` · `public/images/stock/` |
+| A9 | EVIRA product shot (clean device photo, transparent or plain background). A crop of the What we do photo is used for now. | The result › Camera AI spec panel | `index.html` L716 |
+| A3 | EVIRA setup app screenshots (4 screens: set up, select algorithms, connect cameras, alerts) | The result › Camera AI › How it works | `index.html` L725 |
+| A4 | Brochure page 27 (IoT step visuals: connect, authenticate, generate keys, sign) | The result › IoT and Cybersecurity › How it works | `index.html` L790 |
+| A6 | Clean Flo Mobility logo (current PNG has a baked-in checkerboard; logo hidden until supplied) | Client logo marquee | `index.html` L273 |
 | A8 | Hi-res photo of Hardik Kamothi (Founder & CEO). The live site's newsletter photo is used for now. | Contact form (modal + inline `#contact`) › person card | `src/js/config.js` → `CONTACT.photo` · `src/partials/contact.html` L6 |
-| A7 | Demo video (YouTube/Vimeo embed URL or .mp4) | Final CTA › "Watch the Demo" (video modal) | `src/js/config.js` L16 · `index.html` L1266, L1595 · `src/js/modal-video.js` L16 |
+| A7 | Demo video (YouTube/Vimeo embed URL or .mp4) **and where to place it.** The Final CTA was removed, so "Watch the Demo" has no button on the page; the video modal is kept in code, ready to attach to any button with `data-video`. | Placement to confirm (e.g. hero panel, The result, or the contact section) | `src/js/config.js` L23 · `index.html` L994 · `src/partials/site-overlays.html` L26 · `src/js/modal-video.js` L16 |
 
 ## 2. Links & numbers
 
 | # | Request | Affects | Where |
 |---|---|---|---|
 | L1 | WhatsApp number (international format, digits only) | Top bar "Talk on Whatsapp", footer "Chat on WhatsApp", floating button | `src/js/config.js` L3 |
-| L2 | Social profile URLs (LinkedIn, Instagram, YouTube, X) | Top bar icons | `src/js/config.js` L7 · `index.html` L227 |
-| L3 | Product page URLs (Campus AI, Workplace AI, Safety AI) | Header › Product dropdown | `index.html` L268 |
-| L4 | Service page URLs (Camera AI, IoT – Cyber security, Enterprise AI Solution) | Header › Services dropdown | `index.html` L280 |
-| L5 | Target pages for the 4 hero CTAs ("Learn about EVIRA", "Explore our expertise in cybersecurity", "Learn about our edge in custom AI development", "Talk to us about your workflows"). Until then they open the booking modal. | Hero | `index.html` L330, L337, L344, L351 |
-| L6 | Blog post URLs (3) and the blog index URL | Latest insights | `index.html` L1277, L1282, L1293, L1304 |
-| L7 | Footer link URLs (Product, Solution, Company columns, Privacy Policy, Terms) | Footer | `index.html` L1527 |
+| L2 | Social profile URLs (LinkedIn, Instagram, YouTube, X) | Top bar icons | `src/js/config.js` L7 · `src/partials/site-header.html` L7 |
+| L3 | Product page URLs (Campus AI, Workplace AI, Safety AI) | Header › Product dropdown | `src/partials/site-header.html` L49 |
+| L4 | Service page URLs (Camera AI, IoT – Cyber security, Enterprise AI Solution) | Header › Services dropdown | `src/partials/site-header.html` L61 |
+| L5 | Target pages for the 4 hero CTAs ("Learn about EVIRA", "Explore our expertise in cybersecurity", "Learn about our edge in custom AI development", "Talk to us about your workflows"). Until then they open the booking modal. | Hero | `index.html` L225, L231, L237, L243 |
+| L6 | Blog post URLs (3) and the blog index URL | Latest insights | `index.html` L1001, L1006, L1017, L1028 |
+| L7 | Footer link URLs (Product, Solution, Company columns, Privacy Policy, Terms) | Footer | `src/partials/site-footer.html` L30 |
 | L8 | Production domain (canonical, `og:url`, `og:image`, Organization JSON-LD) | `<head>` / SEO and social sharing | `index.html` L10 |
 | L9 | Sitemap URL (and go-live: set `STAGING=false`) | production `robots.txt` | `vite.partials.js` → `stagingGuard()` |
 
@@ -49,9 +48,10 @@ Line numbers refer to v1.0.
 | # | Request | Affects | Where |
 |---|---|---|---|
 | C1 | Approve meta title and description (drafted from the brief's hero copy): **"E-Alphabits \| Smarter detections, access & workflows"** / "Camera AI for your existing cameras, PKI tokens and biometric key fobs, and custom on-premise AI for documents and workflows. Smarter across every operation." | Search results, social shares | `index.html` L6 |
-| C2 | Hero: the brief says "six things" but lists four. Send the other two (word + sub-line + visual idea + CTA), or confirm four. | Hero rotator | `index.html` L318 |
+| C2 | Hero: the brief says "six things" but lists four. Send the other two (word + sub-line + visual idea + CTA), or confirm four. | Hero rotator | `index.html` L213 |
 | C4 | Confirm the contact headline **"Build a smarter tomorrow!"** replaces "Ready to build innovation?" | Contact form (modal + inline) | `src/partials/contact.html` L33 |
-| C3 | Grammar: "Does one of these **sounds** like your site?" → "sound". Kept verbatim until approved. | What we do › CTA band | `index.html` L710 |
+| C3 | Grammar: "Does one of these **sounds** like your site?" → "sound". Kept verbatim until approved. | What we do › CTA band | `index.html` L460 |
+| C5 | Heading case: H1/H2/H3, CTA-band headlines and card titles now render in Title Case (CSS `text-transform: capitalize`; acronyms like AI, IoT, PKI stay intact). FAQ questions are left in sentence case. Confirm FAQ questions should stay as written, or switch them to Title Case too (one line in `polish.css`). | FAQs (all pages) | `src/styles/polish.css` L37 |
 
 ## 5. Enterprise AI automation page
 
@@ -67,4 +67,6 @@ Line numbers refer to v1.0.
 - Product name is **EVIRA** everywhere (footer "Arjun 1.0" replaced).
 - Webflow (not Framer) is the style reference.
 - Mock UI labels inside the coded visuals were approved in review.
+- Coded rig scene, ANPR mock and support-team placeholder (old A1, A2, A5) are replaced by graded stock photos; real photos are now one ask (A0).
+- Final CTA section (4.10) removed; the inline contact form is the closing section.
 - Testimonials, "88+ detections" and Industries sections from the live site are not in the brief and were left out (spec §7 item 4).

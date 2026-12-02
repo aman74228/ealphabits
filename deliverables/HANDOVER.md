@@ -9,8 +9,9 @@ Stack: Vite 6 · plain HTML/CSS/vanilla JS (ES modules) · GSAP 3 + ScrollTrigge
 |---|---|
 | `ealphabits-homepage-hosting.zip` | Contents of `/dist`. Upload to any static host (Netlify, Cloudflare Pages, S3, Webflow hosting via embed, cPanel). |
 | `ealphabits-homepage-single.zip` | `index.html` with CSS, JS and fonts inlined, plus its `images/` folder. Unzip and **double-click `index.html`** — no server needed. Keep `images/` next to it. For review only; use the hosting build for production. |
-| `lighthouse-mobile.html` | Lighthouse mobile report from the production build. |
+| `lighthouse-mobile.html` | Lighthouse mobile report from the production build (homepage). |
 | `CLIENT_REQUESTS.md` | Everything still needed from the client (assets, links, integrations, approvals). |
+| `IMAGE_SOURCES.md` | Every stock photo: file → where it's used → Unsplash source → licence → what to replace it with. |
 
 ## Run locally
 
@@ -27,7 +28,8 @@ Requires Node 18+ (built and tested on Node 22).
 npm run build        # → dist/        static site, relative paths, fonts + images included
 npm run preview      # serves dist/ at http://localhost:4173
 npm run build:file   # → dist-single/ single HTML file (CSS/JS/fonts inlined) + images/
-npm run images       # regenerate AVIF/WebP in public/images from originals in assets-src/images
+npm run images       # regenerate AVIF/WebP in public/images (originals in assets-src/images) + stock
+npm run images:stock # stock only: grade + resize assets-src/stock/*.jpg → public/images/stock/
 ```
 
 ## Deploy
@@ -50,8 +52,26 @@ Before going live: replace the staging URL in `index.html` (canonical, `og:url`,
 | All page copy | `index.html` — everything is static HTML (crawlable, readable without JS) |
 | Colours, fonts, spacing tokens | `src/styles/tokens.css` |
 | Section styles | `src/styles/sections/*.css` (one file per section) |
+| Global polish (spacing overrides, heading case, centred tab sections, button sweep, link underline, card hover, Result spec panel) | `src/styles/polish.css` (loaded last) |
+| Hero slide interval | `src/js/config.js` → `HERO_INTERVAL` (ms, default 3000) |
+| Stock photos (crop focus, sizes, alt) | `src/stock-manifest.json` |
 | Meta title/description, OG/Twitter tags, JSON-LD | `<head>` of `index.html` |
 | FAQ answers | `index.html` §4.12 **and** the `FAQPage` JSON-LD in `<head>` — keep both identical |
+
+## Stock images
+
+Ten Unsplash photos (Unsplash License, self-hosted, never hotlinked) stand in until real photos arrive. **Replace stock images: see `IMAGE_SOURCES.md`.**
+
+- Originals: `assets-src/stock/<name>.jpg` (≥2400 px wide for full-bleed).
+- `npm run images:stock` (`scripts/stock-images.mjs`) applies one shared grade (≈15% desaturation, gentle S-curve, warm highlights) and writes AVIF + WebP: 768/1280/1920/2560 for full-bleed, 480/960 for cards → `public/images/stock/<name>-<w>.{avif,webp}`.
+- `src/stock-manifest.json` holds each image's `object-position`, sizes and alt. Any `<picture data-stock="name">` gets `--focal` injected at build time, so a new crop is a one-line change.
+- To swap: drop a new JPG under the same name, adjust its `position` if needed, run the script. No HTML changes.
+
+## Hero
+
+Four slides, all in static HTML (word, sub-line, CTA, proof chip, background photo). `src/js/hero-rotator.js` switches them: glass word reel in a fixed-width slot (the fixed words never move), 0.8s photo crossfade with a 1 → 1.06 Ken Burns zoom, proof panel crossfade. Pauses on hover, focus, tap, the pause button, off-screen, hidden tab and open modals. Reduced motion shows slide 1, static. Slide 1's photo is preloaded (`fetchpriority="high"`); slides 2–4 load after `window.load`.
+
+`src/js/boot.js` imports the main bundle only after the hero photo has painted, so script work never delays the LCP image.
 
 ## Contact form (modal + inline `#contact`)
 
@@ -64,7 +84,7 @@ One shared component, `src/partials/contact.html`, injected at build time by `vi
 
 `p` prefixes every id, so a page can hold more than one instance. **Service pages**: add the same `section#contact` block with the inline include (and the `<dialog>` block if the page has booking CTAs) — nothing else to wire.
 
-Flow: **step 1** details (name, company, email, phone, message) → `submitBooking()` captures the lead → **step 2 (optional)** pick a 30-min slot → `bookSlot()`, or **Skip** → **confirmation**. Every booking CTA (`[data-book]`) opens the modal and passes its `data-source` (e.g. `hero-detections`, `final-cta-consultation`); the inline form sends `source="inline-footer"`.
+Flow: **step 1** details (name, company, email, phone, message) → `submitBooking()` captures the lead → **step 2 (optional)** pick a 30-min slot → `bookSlot()`, or **Skip** → **confirmation**. Every booking CTA (`[data-book]`) opens the modal and passes its `data-source` (e.g. `hero-detections`, `header-book-a-call`); the inline form sends `source="inline-footer"`.
 
 ## Connect the backend
 

@@ -23,6 +23,9 @@ function expand(html, depth = 0) {
     return expand(src, depth + 1);
   });
   out = out.replace(/<!--\s*@icon\s+([\w-]+)\s*-->/g, (_, name) => lucide(name));
+  // Stock image focal points from src/stock-manifest.json → style="--focal: X Y" (no CSS edits to re-crop)
+  const manifest = JSON.parse(readFileSync(resolve('src/stock-manifest.json'), 'utf8'));
+  out = out.replace(/data-stock="([\w-]+)"/g, (m, name) => (manifest[name]?.position ? `${m} style="--focal: ${manifest[name].position}"` : m));
   return out;
 }
 

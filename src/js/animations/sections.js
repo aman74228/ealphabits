@@ -43,7 +43,7 @@ function drawRules(scope, delay = 0) {
   gsap.fromTo(rules, { '--rule': 0 }, { '--rule': 1, ...DRAW, delay });
 }
 
-/** Count-ups for spec tiles ("50+" up, "0" counts down from data-from). */
+/** Count-ups for spec panel stats (numbers in [data-count]). */
 function countUp(scope) {
   scope.querySelectorAll('[data-count]').forEach((el) => {
     const to = Number(el.dataset.count);
@@ -165,10 +165,10 @@ export function initSections() {
   const result = document.querySelector('#result');
   if (result) {
     const first = result.querySelector('.tabs__panel:not([hidden])');
-    gsap.set(result.querySelectorAll('.tile'), { opacity: 0, y: RISE.y });
+    gsap.set(result.querySelectorAll('.spec-row'), { opacity: 0, y: 12 });
     ScrollTrigger.create({ trigger: result.querySelector('.tabs__panels'), ...ONCE, onEnter: () => {
-      gsap.to(first.querySelectorAll('.tile'), { opacity: 1, y: 0, duration: RISE.duration, stagger: 0.05, ease: EASE });
-      countUp(first);
+      countUp(first); // stats count up, then spec rows stagger in (0.05s)
+      gsap.to(first.querySelectorAll('.spec-row'), { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, delay: 0.15, ease: EASE });
     } });
     result.querySelectorAll('[data-hiw]').forEach((hiw) => { if (!hiw.closest('[hidden]')) setupHowItWorks(hiw); });
   }
@@ -208,7 +208,7 @@ export function initSections() {
     if (section.id === 'solution') { drawRules(panel, 0.15); drawSolutionBox(panel); }
     if (section.id === 'what-we-do') popOverlays(panel, 0.4);
     if (section.id === 'result') {
-      gsap.fromTo(panel.querySelectorAll('.tile'), { autoAlpha: 0, y: RISE.y }, { autoAlpha: 1, y: 0, duration: RISE.duration, stagger: 0.05, delay: 0.2, ease: EASE });
+      gsap.fromTo(panel.querySelectorAll('.spec-row'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, delay: 0.2, ease: EASE });
       countUp(panel);
     }
   });

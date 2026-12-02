@@ -1,0 +1,13 @@
+{
+  "_readme": "Stock image manifest. Replace a file in assets-src/stock/ with the same name and run `npm run images`; all sizes regenerate. `position` = CSS object-position (focal point). `sizes` = output widths. Sources and licences: deliverables/IMAGE_SOURCES.md",
+  "hero-1-detections": { "position": "35% 50%", "sizes": [768, 1280, 1920, 2560], "alt": "" },
+  "hero-2-access": { "position": "30% 50%", "sizes": [768, 1280, 1920, 2560], "alt": "" },
+  "hero-3-documentation": { "position": "30% 45%", "sizes": [768, 1280, 1920, 2560], "alt": "" },
+  "hero-4-workflows": { "position": "40% 50%", "sizes": [768, 1280, 1920, 2560], "alt": "" },
+  "wwd-gloves-rig": { "position": "35% 45%", "sizes": [480, 960], "alt": "" },
+  "wwd-fire-bay": { "position": "50% 50%", "sizes": [480, 960], "alt": "" },
+  "wwd-anpr-gate": { "position": "62% 60%", "sizes": [480, 960], "alt": "" },
+  "wwd-perimeter": { "position": "50% 50%", "sizes": [480, 960], "alt": "" },
+  "team-lab-banner": { "position": "50% 45%", "sizes": [768, 1280, 1920, 2560], "alt": "" },
+  "team-support": { "position": "50% 35%", "sizes": [480, 960], "alt": "" }
+}

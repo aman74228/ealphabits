@@ -1,5 +1,8 @@
 // Single place for client-supplied values (BUILD_SPEC §7).
 export const CONFIG = {
+  // Hero: ms per word/slide (BetterUp-style roll). Tune freely.
+  HERO_INTERVAL: 3000,
+
   // TODO(client): real WhatsApp number in international format, digits only (e.g. '9198XXXXXXXX'). §7 item 6.
   WHATSAPP_NUMBER: '',
   WHATSAPP_MESSAGE: 'Hi E-Alphabits, I would like to talk to your team.',

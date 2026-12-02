@@ -12,10 +12,16 @@ export function initHeader() {
   let lastY = window.scrollY;
   let ticking = false;
   const THRESH = 6;
+  const hero = document.body.classList.contains('has-hero') ? document.querySelector('[data-hero]') : null;
+  const navbar = header.querySelector('.navbar');
   const onScroll = () => {
     const y = window.scrollY;
     const menuOpen = header.querySelector('[data-nav-menu].is-open');
     header.classList.toggle('is-scrolled', y > 8);
+    header.classList.toggle('is-compact', y > 80);
+    // Homepage: transparent over the hero, solid cream once the hero has scrolled under the bar.
+    const pastHero = !hero || hero.getBoundingClientRect().bottom <= navbar.getBoundingClientRect().bottom + 1;
+    header.classList.toggle('is-solid', pastHero || Boolean(menuOpen));
     if (!menuOpen && Math.abs(y - lastY) > THRESH) {
       const down = y > lastY && y > header.offsetHeight * 1.5;
       header.classList.toggle('is-hidden', down);
@@ -27,6 +33,7 @@ export function initHeader() {
   window.addEventListener('scroll', () => {
     if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
   }, { passive: true });
+  onScroll();
 
   // Mobile menu
   const toggle = header.querySelector('[data-nav-toggle]');
@@ -41,6 +48,7 @@ export function initHeader() {
     // Full-screen overlay: lock page scroll (pauses Lenis) and make the page behind inert.
     outside().forEach((el) => { el.inert = open; });
     if (open) { header.classList.remove('is-hidden'); lockScroll('menu'); } else { unlockScroll('menu'); }
+    onScroll();
   };
   toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
   desktop.addEventListener('change', () => setMenu(false));

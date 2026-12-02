@@ -21,15 +21,38 @@
 }
 .topbar__wa:hover span { text-decoration: underline; text-underline-offset: 3px; }
 
-.navbar {
-  background: var(--bg-cream);
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--dur-ui), background-color var(--dur-ui);
+/* Navbar: the box is a fixed 72px (no layout shift). The visible bar is a ::before layer,
+   so "compact" (after 80px of scroll) shrinks it to 64px with a transform only. */
+.navbar { position: relative; height: var(--nav-h); }
+.navbar::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: rgba(239, 237, 235, .94); -webkit-backdrop-filter: saturate(1.2) blur(10px); backdrop-filter: saturate(1.2) blur(10px);
+  box-shadow: 0 1px 0 var(--border-soft);
+  transform-origin: top center;
+  transition: transform .3s var(--ease-out), opacity .3s var(--ease-out), box-shadow .3s;
 }
-.site-header.is-scrolled .navbar { border-bottom-color: var(--border-soft); background: rgba(239, 237, 235, .92); backdrop-filter: saturate(1.2) blur(10px); }
-.navbar__inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 24px; }
-.navbar__logo img { width: 150px; height: auto; }
+.site-header:not(.is-scrolled) .navbar::before { box-shadow: none; }
+.navbar__inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 24px; transition: transform .3s var(--ease-out); }
+.site-header.is-compact .navbar::before { transform: scaleY(calc(64 / 72)); }
+.site-header.is-compact .navbar__inner { transform: translateY(-4px); }
+.navbar__logo { position: relative; display: block; }
+.navbar__logo img { width: 150px; height: auto; transition: opacity .3s var(--ease-out); }
 @media (min-width: 992px) { .navbar__logo img { width: 168px; } }
+.navbar__logo-light { position: absolute; left: 0; top: 50%; transform: translateY(-50%); opacity: 0; }
+
+/* Transparent over the homepage hero: white logo + white nav. Solid cream once past the hero (0.3s). */
+.has-hero .site-header:not(.is-solid) .navbar::before { opacity: 0; }
+.has-hero .site-header:not(.is-solid) .navbar__logo-dark { opacity: 0; }
+.has-hero .site-header:not(.is-solid) .navbar__logo-light { opacity: 1; }
+.has-hero .site-header:not(.is-solid) .navbar__toggle { border-color: rgba(255,255,255,.4); }
+.has-hero .site-header:not(.is-solid) .navbar__burger span { background: #fff; }
+@media (min-width: 992px) {
+  .has-hero .site-header:not(.is-solid) .navbar__links > li > .navbar__link { color: #fff; }
+  .has-hero .site-header:not(.is-solid) .navbar__link[aria-current="page"] { text-decoration-color: #F2783F; }
+  .has-hero .site-header:not(.is-solid) .navbar__cta { --btn-bg: #fff; --btn-fg: var(--ink); --btn-bd: #fff; }
+  .has-hero .site-header:not(.is-solid) .navbar__cta:hover { --btn-bg: var(--orange); --btn-fg: #fff; --btn-bd: var(--orange); }
+}
+.navbar__link, .navbar__burger span { transition: color .3s var(--ease-out), background-color .3s var(--ease-out); }
 
 /* Mobile menu */
 .navbar__toggle {

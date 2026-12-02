@@ -26,6 +26,19 @@ function applyConfig() {
   });
 }
 
+// Swipe rows (mobile): when a row actually scrolls sideways, make it a focusable, labelled
+// region so keyboard users can scroll it with the arrow keys (WCAG 2.1.1).
+function initSwipeRows() {
+  document.querySelectorAll('.wwd-cards, .card-row--swipe, ul.team-cards, ul.blog-cards').forEach((row) => {
+    const label = row.closest('section')?.querySelector('h2')?.textContent.trim() || 'Cards';
+    const update = () => {
+      if (row.scrollWidth > row.clientWidth + 1) { row.tabIndex = 0; if (row.tagName !== 'UL') row.setAttribute('role', 'region'); row.setAttribute('aria-label', `${label}: scrollable cards`); }
+      else { row.removeAttribute('tabindex'); row.removeAttribute('role'); row.removeAttribute('aria-label'); }
+    };
+    update(); new ResizeObserver(update).observe(row);
+  });
+}
+
 function initNewsletter() {
   const form = document.querySelector('[data-newsletter]');
   if (!form) return;
@@ -67,6 +80,7 @@ function init() {
   // Deferred: everything below the fold. Inactive panels / closed answers are already
   // hidden by CSS, so these inits cause no layout shift.
   chain(
+    initSwipeRows,
     // Step explorers wrap tabs.js, so they initialise their own tablists first.
     initStepExplorers,
     initAllTabs,

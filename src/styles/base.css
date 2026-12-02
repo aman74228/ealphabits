@@ -93,3 +93,6 @@ body.is-locked { overscroll-behavior: none; }
 .modal, .navbar__menu { -webkit-overflow-scrolling: touch; }
 .wwd-cards, .team-cards, .blog-cards, .tabs__list { overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
 @supports not (height: 100dvh) { .navbar__menu { height: -webkit-fill-available; } }
+
+/* Stock images: focal point from src/stock-manifest.json (set at build time as --focal) */
+[data-stock] img { object-position: var(--focal, 50% 50%); }
