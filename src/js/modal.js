@@ -19,8 +19,8 @@ export function createModal(dialog, { onOpen, onClosed, initialFocus } = {}) {
     const focusEl = typeof initialFocus === 'function' ? initialFocus() : dialog.querySelector(initialFocus || 'input, button:not([data-modal-close])');
     focusEl?.focus({ preventScroll: true });
     if (!prefersReducedMotion()) {
-      gsap.fromTo(dialog, { '--bd': 0, opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power1.out' });
-      gsap.fromTo(panel, { scale: 0.96, opacity: 0, y: 8 }, { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', clearProps: 'transform' });
+      gsap.fromTo(dialog, { '--bd': 0, opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'eaOut' });
+      gsap.fromTo(panel, { scale: 0.96, opacity: 0, y: 8 }, { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: 'eaOut', clearProps: 'transform' });
     }
   }
 
@@ -44,7 +44,7 @@ export function createModal(dialog, { onOpen, onClosed, initialFocus } = {}) {
     closing = true;
     if (prefersReducedMotion()) return finish();
     gsap.timeline({ onComplete: finish })
-      .to(panel, { scale: 0.97, opacity: 0, y: 6, duration: 0.22, ease: 'power2.in' })
+      .to(panel, { scale: 0.97, opacity: 0, y: 6, duration: 0.22, ease: 'eaOut' })
       .to(dialog, { opacity: 0, duration: 0.2 }, '<0.05');
   }
 

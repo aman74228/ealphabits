@@ -36,7 +36,7 @@ export function initTabs(root) {
     // unless CSS has turned the list into a horizontal pill row (phones): then fall back to x/width.
     const vertical = list.getAttribute('aria-orientation') === 'vertical' && getComputedStyle(list).flexDirection !== 'row';
     const vars = vertical ? { x: 0, y: tab.offsetTop, height: tab.offsetHeight, width: '' } : { y: 0, height: '', x: tab.offsetLeft - 4, width: tab.offsetWidth };
-    if (animate && !prefersReducedMotion()) gsap.to(indicator, { ...vars, duration: 0.45, ease: 'power3.inOut' });
+    if (animate && !prefersReducedMotion()) gsap.to(indicator, { ...vars, duration: 0.5, ease: 'eaInOut', overwrite: 'auto' });
     else gsap.set(indicator, vars);
   };
   placeIndicator(false);
@@ -83,9 +83,17 @@ export function initTabs(root) {
     placeIndicator(animate);
     revealTab(animate);
 
-    const outPanel = panels[prev];
+    // Interruption-safe: if a swap is still running, stop it where it is (no jump to its end) and
+    // fade out whichever panel is currently on screen; every other panel is hidden at once.
+    let outPanel = panels[prev];
     const inPanel = panels[next];
-    busy?.progress(1).kill();
+    if (busy && busy.isActive()) {
+      busy.kill();
+      const shown = panels.find((pnl) => !pnl.hidden && pnl !== inPanel) || outPanel;
+      panels.forEach((pnl) => { if (pnl !== shown) { pnl.hidden = true; gsap.set(items(pnl), { clearProps: 'all' }); } });
+      outPanel = shown;
+    }
+    busy = null;
 
     const done = () => {
       ScrollTrigger.refresh();
@@ -103,15 +111,15 @@ export function initTabs(root) {
     const startH = panelsWrap.offsetHeight;
     const tl = gsap.timeline({ onComplete: () => { gsap.set(panelsWrap, { clearProps: 'height,overflow' }); done(); } });
     busy = tl;
-    tl.to(items(outPanel), { autoAlpha: 0, y: 16, duration: 0.3, stagger: 0.06, ease: 'power2.in' })
+    tl.to(items(outPanel), { autoAlpha: 0, y: 12, duration: 0.25, stagger: 0.03, ease: 'eaOut' })
       .add(() => {
         outPanel.hidden = true;
         gsap.set(items(outPanel), { clearProps: 'all' });
         inPanel.hidden = false;
         announce();
         const endH = inPanel.offsetHeight;
-        gsap.fromTo(panelsWrap, { height: startH, overflow: 'hidden' }, { height: endH, duration: 0.45, ease: 'power3.inOut' });
-        tl.add(gsap.fromTo(items(inPanel), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.06, clearProps: 'opacity,visibility,transform' }), tl.time());
+        tl.add(gsap.fromTo(panelsWrap, { height: startH, overflow: 'hidden' }, { height: endH, duration: 0.5, ease: 'eaInOut' }), tl.time());
+        tl.add(gsap.fromTo(items(inPanel), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'eaOut', clearProps: 'opacity,visibility,transform' }), tl.time());
       });
   }
 

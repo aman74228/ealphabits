@@ -6,7 +6,7 @@ let lenis = null;
 
 export function initLenis() {
   if (prefersReducedMotion()) return null;
-  lenis = new Lenis({ duration: 1.1, smoothWheel: true, wheelMultiplier: 1 });
+  lenis = new Lenis({ lerp: 0.08, smoothWheel: true, wheelMultiplier: 1 });   // synced to the GSAP ticker below
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);

@@ -1,6 +1,6 @@
 /* Footer (§4.13) — as on the live site: ink background, white + light grey. */
 .site-footer { background: var(--ink); color: var(--text-light); padding-block: 72px 32px; }
-.site-footer a { transition: color var(--dur-ui); }
+.site-footer a { transition: color var(--dur-ui) var(--ease-out); }
 .site-footer a:hover { color: var(--on-dark); }
 
 .footer__newsletter {

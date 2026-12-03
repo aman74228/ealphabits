@@ -1,15 +1,13 @@
-// Homepage refinement (Part A) behaviour. Content is all static HTML; this only adds behaviour.
-//  A1 side tabs: arrow keys follow the visual orientation (vertical list on desktop, pill row on phones).
-//  A3 expanding cards: one card open at a time; GSAP Flip on desktop, accordion on phones/tablets.
-import { gsap, ScrollTrigger, prefersReducedMotion } from './motion.js';
-import { Flip } from 'gsap/Flip';
+// Homepage section behaviour (content is all static HTML; this only adds behaviour + motion).
+//  What we do side tabs · Problem image cards · Solution expanding cards · Result thumbnail tabs.
+// Motion: only the site eases ('eaOut' / 'eaInOut', see motion.js); every tween is interruption-safe.
+import { gsap, ScrollTrigger, prefersReducedMotion, DUR } from './motion.js';
 import { ONCE } from './motion/presets.js';
 import { scrollToTarget } from './lenis.js';
 
-gsap.registerPlugin(Flip);
 const RM = () => prefersReducedMotion();
 
-/* ---------- A1 -------------------------------------------------------------------- */
+/* ---------- What we do: arrow keys follow the visual orientation --------------------- */
 export function initSideTabs() {
   const list = document.querySelector('[data-side-tabs] [role="tablist"]');
   if (!list) return;
@@ -19,94 +17,177 @@ export function initSideTabs() {
   apply();
 }
 
-/* ---------- A3 -------------------------------------------------------------------- */
+/* ---------- Problem: entrance + swipe dots (phones) ---------------------------------- */
+export function initProbCards() {
+  const row = document.querySelector('[data-prob-cards]');
+  if (!row) return;
+  const cards = [...row.querySelectorAll('[data-prob-card]')];
+  const dots = [...document.querySelectorAll('[data-prob-dot]')];
+  if (!RM()) {
+    gsap.set(cards, { y: 40, autoAlpha: 0 });
+    ScrollTrigger.create({
+      trigger: row, ...ONCE,
+      onEnter: () => gsap.to(cards, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'eaOut', stagger: 0.12, clearProps: 'transform,opacity,visibility' }),
+    });
+  }
+  // dots: follow the card in view; clicking scrolls the row smoothly
+  const setDot = (i) => dots.forEach((d, n) => { if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting && en.intersectionRatio > 0.6) setDot(cards.indexOf(en.target)); });
+  }, { root: row, threshold: [0.6] });
+  cards.forEach((c) => io.observe(c));
+  dots.forEach((d, i) => d.addEventListener('click', () => {
+    const pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+    row.scrollTo({ left: cards[i].offsetLeft - pad, behavior: RM() ? 'auto' : 'smooth' });
+  }));
+}
+
+/* ---------- Solution: expanding cards ------------------------------------------------- */
+// Desktop: the column fractions tween (4.2 / 1 / 1 → 1 / 4.2 / 1, 0.9s eaInOut); each card gets its width +
+// translateX from them (positions by transform → zero layout shift).
+// The open card's content sits in a fixed-width inner wrapper (= the expanded width), so the
+// card widens to reveal it and nothing re-wraps mid-animation. Phones/tablets: accordion.
 export function initXcards() {
   const root = document.querySelector('[data-xcards]');
   if (!root) return;
   const cards = [...root.querySelectorAll('.xcard')];
   const heads = cards.map((c) => c.querySelector('.xcard__head'));
   const bodies = cards.map((c) => c.querySelector('.xcard__body'));
+  const inners = cards.map((c) => c.querySelector('.xcard__inner'));
+  const items = (i) => [...inners[i].children];
   const desktop = window.matchMedia('(min-width: 992px)');
-  let current = Math.max(0, cards.findIndex((c) => c.classList.contains('is-open')));
-  let touched = false;
+  const OPEN = 4.2; const SHUT = 1;
+  let current = 0; let tl = null; let touched = false;
+  const cols = { c0: OPEN, c1: SHUT, c2: SHUT };
+  const keys = Object.keys(cols);
 
+  // geometry from the column fractions: width + translateX per card (no layout shift), label centred by transform
+  let rowW = 0; let gap = 16; let shutW = 188;
+  const measure = () => {
+    rowW = root.clientWidth;
+    const total = OPEN + SHUT * (cards.length - 1);
+    shutW = (rowW - gap * (cards.length - 1)) * (SHUT / total);
+    root.style.setProperty('--xopen-w', `${Math.round((rowW - gap * (cards.length - 1)) * (OPEN / total))}px`);
+    root.style.setProperty('--xshut-w', `${Math.round(shutW)}px`);
+  };
+  const writeCols = () => {
+    const fr = keys.map((k) => cols[k]); const sum = fr.reduce((a, v) => a + v, 0);
+    let x = 0;
+    fr.forEach((f, n) => {
+      const w = (rowW - gap * (cards.length - 1)) * (f / sum);
+      cards[n].style.width = `${w}px`;
+      cards[n].style.transform = `translate3d(${x}px,0,0)`;
+      cards[n].querySelector('.xcard__heading').style.transform = `translate3d(${(w - shutW) / 2}px,0,0)`;
+      x += w + gap;
+    });
+  };
   const announce = (i) => root.dispatchEvent(new CustomEvent('tabs:show', { bubbles: true, detail: { key: cards[i].dataset.xcard, panel: bodies[i] } }));
-  const paint = () => cards.forEach((c, n) => {
-    const on = n === current;
-    c.classList.toggle('is-open', on);
-    heads[n].setAttribute('aria-expanded', String(on));
-    bodies[n].hidden = !on;
-  });
+  const setState = (i) => cards.forEach((c, n) => { c.classList.toggle('is-open', n === i); heads[n].setAttribute('aria-expanded', String(n === i)); });
 
-  function open(i, { animate = true } = {}) {
-    if (desktop.matches) {
-      if (i === current) return;
-      const state = !RM() && animate ? Flip.getState(cards) : null;
-      current = i; paint();
-      if (state) {
-        Flip.from(state, { duration: 0.6, ease: 'power3.inOut', scale: false, absolute: false, onComplete: () => ScrollTrigger.refresh() });
-        gsap.fromTo(bodies[i].children, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, delay: 0.3, ease: 'power3.out', clearProps: 'opacity,transform' });
-      } else ScrollTrigger.refresh();
-      announce(i);
-      return;
+  /* desktop */
+  function openDesktop(i) {
+    if (i === current) return;
+    current = i;
+    tl?.kill();                                     // interrupt: everything continues from where it is
+    setState(i);
+    const target = {}; keys.forEach((k, n) => { target[k] = n === i ? OPEN : SHUT; });
+    if (bodies[i].hidden) { bodies[i].hidden = false; gsap.set(bodies[i], { autoAlpha: 0 }); gsap.set(items(i), { autoAlpha: 0, y: 16 }); }
+    if (RM()) {
+      Object.assign(cols, target); writeCols();
+      bodies.forEach((b, n) => { b.hidden = n !== i; gsap.set(b, { clearProps: 'all' }); gsap.set(items(n), { clearProps: 'all' }); });
+      heads.forEach((h, n) => gsap.set(h, { autoAlpha: n === i ? 0 : 1 }));
+      bodies.forEach((b) => { b.style.pointerEvents = ''; });
+      announce(i); return;
     }
-    // accordion: toggle, at most one open
-    const closing = i === current && !bodies[i].hidden;
-    current = closing ? -1 : i;
-    paint();
-    if (!closing && animate && !RM()) {
-      gsap.fromTo(bodies[i], { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.45, ease: 'power3.out', clearProps: 'height,opacity', onComplete: () => ScrollTrigger.refresh() });
-    } else ScrollTrigger.refresh();
-    if (!closing) announce(i);
+    tl = gsap.timeline({
+      onComplete: () => {
+        bodies.forEach((b, n) => { b.style.pointerEvents = ''; if (n !== current) { b.hidden = true; gsap.set(b, { clearProps: 'opacity,visibility' }); gsap.set(items(n), { clearProps: 'all' }); } });
+        announce(current);                            // demos (slider sweep, step rules) start only now
+        // no ScrollTrigger.refresh(): the row is a fixed 600px, nothing on the page moved
+      },
+    });
+    // collapsing cards are clickable immediately: their label is live again and their white layer lets clicks through
+    heads.forEach((h, n) => { if (n !== i) gsap.set(h, { visibility: 'visible' }); });
+    bodies.forEach((b, n) => { b.style.pointerEvents = n === i ? '' : 'none'; });
+    // a) outgoing content fades out + slides down 12px, then its white layer goes
+    bodies.forEach((b, n) => {
+      if (n === i || b.hidden) return;
+      tl.to(items(n), { autoAlpha: 0, y: 12, duration: DUR.micro, ease: 'eaOut' }, 0);
+      tl.to(b, { autoAlpha: 0, duration: 0.35, ease: 'eaOut' }, 0.15);
+    });
+    // b) the columns tween; labels swap at the same time
+    tl.to(cols, { ...target, duration: DUR.layout, ease: 'eaInOut', onUpdate: writeCols }, 0.1);
+    tl.to(heads[i], { autoAlpha: 0, duration: 0.3, ease: 'eaOut' }, 0.05);
+    heads.forEach((h, n) => { if (n !== i) tl.to(h, { opacity: 1, duration: DUR.ui, ease: 'eaOut' }, 0.4); });
+    // c) incoming: white layer, then label → H3 → demo → steps → button
+    // (white layer starts once the card is already widening → no narrow white sliver)
+    tl.to(bodies[i], { autoAlpha: 1, duration: 0.35, ease: 'eaOut' }, 0.1);
+    tl.to(items(i), { autoAlpha: 1, y: 0, duration: 0.6, ease: 'eaOut', stagger: 0.06 }, 0.45);
   }
 
-  heads.forEach((h, i) => h.addEventListener('click', () => { touched = true; open(i); }));
-  // desktop: the whole collapsed card is clickable; hover (with a short intent delay) expands too
-  cards.forEach((c, i) => {
-    c.addEventListener('click', (e) => { if (desktop.matches && i !== current && !e.target.closest('.xcard__head')) { touched = true; open(i); } });
-    // hover intent needs real pointer movement: content scrolling under a resting cursor must not open cards
-    let t = null;
-    c.addEventListener('pointermove', (e) => {
-      if (t || e.pointerType !== 'mouse' || !desktop.matches || i === current) return;
-      t = setTimeout(() => { t = null; touched = true; open(i); }, 220);
+  /* phones / tablets: accordion (one open at a time, height 0.6s eaInOut) */
+  function toggleAccordion(i) {
+    const closing = !bodies[i].hidden;
+    const next = closing ? -1 : i;
+    bodies.forEach((b, n) => {
+      if (n === next || b.hidden) return;
+      heads[n].setAttribute('aria-expanded', 'false'); cards[n].classList.remove('is-open');
+      if (RM()) { b.hidden = true; return; }
+      gsap.to(b, { height: 0, duration: 0.6, ease: 'eaInOut', overwrite: 'auto', onComplete: () => { b.hidden = true; gsap.set(b, { clearProps: 'height' }); ScrollTrigger.refresh(); } });
     });
-    c.addEventListener('pointerleave', () => { clearTimeout(t); t = null; });
-  });
-  // arrow keys move between the card buttons
-  root.addEventListener('keydown', (e) => {
-    const k = heads.indexOf(document.activeElement);
-    if (k < 0) return;
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    heads[(k + step + heads.length) % heads.length].focus();
-  });
+    current = next;
+    if (next < 0) return;
+    heads[next].setAttribute('aria-expanded', 'true'); cards[next].classList.add('is-open');
+    bodies[next].hidden = false;
+    if (!RM()) gsap.fromTo(bodies[next], { height: 0 }, { height: 'auto', duration: 0.6, ease: 'eaInOut', overwrite: 'auto', clearProps: 'height', onComplete: () => { announce(next); ScrollTrigger.refresh(); } });
+    else announce(next);
+  }
 
   const mode = () => {
+    tl?.kill(); tl = null;
     if (current < 0) current = 0;
-    paint();
+    setState(current);
+    bodies.forEach((b, n) => { b.hidden = n !== current; gsap.set(b, { clearProps: 'all' }); gsap.set(items(n), { clearProps: 'all' }); });
+    if (desktop.matches) {
+      keys.forEach((k, n) => { cols[k] = n === current ? OPEN : SHUT; }); measure(); writeCols();
+      heads.forEach((h, n) => gsap.set(h, { autoAlpha: n === current ? 0 : 1 }));
+    } else {
+      cards.forEach((c) => { c.style.width = ''; c.style.transform = ''; c.querySelector('.xcard__heading').style.transform = ''; });
+      heads.forEach((h) => gsap.set(h, { clearProps: 'all' }));
+    }
     ScrollTrigger.refresh();
   };
+
+  heads.forEach((h, i) => h.addEventListener('click', () => { touched = true; (desktop.matches ? openDesktop : toggleAccordion)(i); }));
+  // arrows move focus between the card buttons (Enter / Space expand, native button behaviour)
+  root.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    const k = heads.indexOf(document.activeElement);
+    if (!step || k < 0) return;
+    e.preventDefault();
+    for (let n = 1; n <= heads.length; n++) {
+      const h = heads[(k + step * n + heads.length * 2) % heads.length];
+      if (getComputedStyle(h).visibility !== 'hidden') { h.focus(); break; }
+    }
+  });
+  new ResizeObserver(() => { if (desktop.matches) { measure(); writeCols(); } }).observe(root);
   desktop.addEventListener('change', mode);
   root.classList.add('is-ready');
   mode();
 
-  // one-time hint: the next card pulses once when the row first comes into view (desktop)
-  if (!RM()) {
-    ScrollTrigger.create({
-      trigger: root, ...ONCE,
-      onEnter: () => setTimeout(() => {
-        if (touched || !desktop.matches) return;
-        const next = cards[(current + 1) % cards.length];
-        next.classList.add('is-hint');
-        next.addEventListener('animationend', () => next.classList.remove('is-hint'), { once: true });
-      }, 1400),
-    });
-  }
+  // one-time hint that the cards are interactive: the next card pulses once (desktop)
+  if (!RM()) ScrollTrigger.create({
+    trigger: root, ...ONCE,
+    onEnter: () => setTimeout(() => {
+      if (touched || !desktop.matches) return;
+      const next = cards[(current + 1) % cards.length];
+      next.classList.add('is-hint');
+      next.addEventListener('animationend', () => next.classList.remove('is-hint'), { once: true });
+    }, 1400),
+  });
 }
 
-/* ---------- A4 -------------------------------------------------------------------- */
-// The thumbnails sit below a tall panel: after a thumbnail click, bring the panel's top into view if it is above the fold.
+/* ---------- Result: after a thumbnail click, bring the panel top into view --------------- */
 export function initThumbTabs() {
   const root = document.querySelector('.thumb-tabs');
   if (!root) return;

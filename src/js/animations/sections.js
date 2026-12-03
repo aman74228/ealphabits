@@ -56,7 +56,7 @@ function countUp(scope) {
     const from = Number(el.dataset.from ?? 0);
     const suffix = el.dataset.suffix ?? '';
     const obj = { v: from };
-    gsap.to(obj, { v: to, duration: 1.4, ease: 'power2.out', onUpdate: () => { el.textContent = `${Math.round(obj.v)}${suffix}`; } });
+    gsap.to(obj, { v: to, duration: 1.4, ease: 'eaOut', onUpdate: () => { el.textContent = `${Math.round(obj.v)}${suffix}`; } });
   });
 }
 
@@ -87,7 +87,7 @@ export function sizeRails() {
 function popOverlays(scope, delay = 0) {
   const els = scope.querySelectorAll('.wwd-card .ov-box, .wwd-card .ov-tag, .wwd-card .ov-chip, .wwd-card .ov-stack, .wwd-card .ov-readout, .wwd-card .ov-code, .wwd-card .ov-fields, .wwd-card .ov-clause, .wwd-card .ov-pin, .wwd-card .ov-keybadge, .wwd-card .ov-ring');
   if (!els.length) return;
-  gsap.fromTo(els, { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.45, stagger: 0.05, delay, ease: 'back.out(1.6)', clearProps: 'transform' });
+  gsap.fromTo(els, { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.45, stagger: 0.05, delay, ease: 'eaOut', clearProps: 'transform' });
 }
 
 /** How it works: rail fills with scroll (scrub); each step's mockup rises as the rail reaches it. */
@@ -145,11 +145,7 @@ export function initSections() {
   });
 
   // Problem: rules draw on reveal (active panel) and on every tab switch
-  const problem = document.querySelector('#problem');
-  if (problem) {
-    ScrollTrigger.create({ trigger: problem, ...ONCE, onEnter: () => drawRules(problem.querySelector('.tabs__panel:not([hidden])'), 0.15) });
-    gsap.set(problem.querySelectorAll('.rule-top'), { '--rule': 0 });
-  }
+  // Problem: three image cards; their entrance lives in home-refine.js (initProbCards)
   const solution = document.querySelector('#solution');
   if (solution) {
     gsap.set(solution.querySelectorAll('.rule-top'), { '--rule': 0 });
@@ -198,7 +194,7 @@ export function initSections() {
     gsap.timeline({ scrollTrigger: { trigger: '.fit-cols', ...ONCE } })
       .from(fitCols, RISE)
       .to(fitCols, { '--rule': 1, ...DRAW }, 0.1)
-      .to(ticks, { '--draw': 0, duration: 0.45, stagger: DRAW.stagger, ease: 'power2.out' }, 0.4);
+      .to(ticks, { '--draw': 0, duration: 0.45, stagger: DRAW.stagger, ease: 'eaOut' }, 0.4);
   }
 
   // 4.11 Insights: cards stagger
@@ -210,7 +206,6 @@ export function initSections() {
     const { panel } = e.detail;
     const section = panel.closest('section');
     if (!section) return;
-    if (section.id === 'problem') drawRules(panel, 0.25);
     if (section.id === 'solution') { drawRules(panel, 0.15); drawSolutionBox(panel); }
     if (section.id === 'what-we-do') popOverlays(panel, 0.4);
     if (section.id === 'result') {

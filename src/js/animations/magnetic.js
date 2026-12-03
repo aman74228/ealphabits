@@ -6,10 +6,10 @@ export function initMagnetic(scope = document) {
   const cleanups = [];
   els.forEach((el) => {
     const label = el.querySelector('.btn__label');
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' });
-    const lx = label && gsap.quickTo(label, 'x', { duration: 0.5, ease: 'power3.out' });
-    const ly = label && gsap.quickTo(label, 'y', { duration: 0.5, ease: 'power3.out' });
+    const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'eaOut' });
+    const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'eaOut' });
+    const lx = label && gsap.quickTo(label, 'x', { duration: 0.5, ease: 'eaOut' });
+    const ly = label && gsap.quickTo(label, 'y', { duration: 0.5, ease: 'eaOut' });
     const move = (e) => {
       const r = el.getBoundingClientRect();
       const dx = (e.clientX - (r.left + r.width / 2)) / r.width;

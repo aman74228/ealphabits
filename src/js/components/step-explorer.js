@@ -7,11 +7,11 @@ import { initTabs } from '../tabs.js';
 
 // Per-step status icon micro-animations (data-anim on .step-status .icon-tile)
 const ANIMS = {
-  drop: (el) => gsap.fromTo(el, { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'bounce.out' }),
-  sparkle: (el) => gsap.fromTo(el, { scale: 0.6, rotate: -20, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.6, ease: 'back.out(2.2)' }),
-  tick: (el) => { const p = el.querySelectorAll('path, polyline'); gsap.fromTo(el, { scale: 0.85 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' }); gsap.fromTo(p, { strokeDasharray: 40, strokeDashoffset: 40 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out', stagger: 0.1 }); },
-  travel: (el) => gsap.fromTo(el.querySelector('.icon'), { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }),
-  flash: (el) => gsap.fromTo(el, { boxShadow: '0 0 0 0 rgba(232,98,42,.55)' }, { boxShadow: '0 0 0 16px rgba(232,98,42,0)', duration: 0.8, ease: 'power2.out' }),
+  drop: (el) => gsap.fromTo(el, { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'eaOut' }),
+  sparkle: (el) => gsap.fromTo(el, { scale: 0.6, rotate: -20, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.6, ease: 'eaOut' }),
+  tick: (el) => { const p = el.querySelectorAll('path, polyline'); gsap.fromTo(el, { scale: 0.85 }, { scale: 1, duration: 0.4, ease: 'eaOut' }); gsap.fromTo(p, { strokeDasharray: 40, strokeDashoffset: 40 }, { strokeDashoffset: 0, duration: 0.6, ease: 'eaOut', stagger: 0.1 }); },
+  travel: (el) => gsap.fromTo(el.querySelector('.icon'), { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'eaOut' }),
+  flash: (el) => gsap.fromTo(el, { boxShadow: '0 0 0 0 rgba(232,98,42,.55)' }, { boxShadow: '0 0 0 16px rgba(232,98,42,0)', duration: 0.8, ease: 'eaOut' }),
 };
 
 // Per-step mini UIs ([data-mini] inside .step-status). Each resets, then plays its little story.
@@ -22,9 +22,9 @@ const MINI = {
     const rows = [...el.querySelectorAll('.mini__row')]; const fresh = el.querySelector('[data-mini-new]');
     if (rm) return;
     const h = fresh.offsetHeight + 8;
-    gsap.fromTo(rows.slice(1), { y: -h }, { y: 0, duration: 0.55, ease: 'power3.out', clearProps: 'transform' });
-    gsap.fromTo(fresh, { y: -h * 0.6, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.6)', clearProps: 'transform,opacity' });
-    gsap.fromTo(fresh.querySelector('.mini__badge'), { scale: 0 }, { scale: 1, duration: 0.4, delay: 0.35, ease: 'back.out(2.4)', clearProps: 'transform' });
+    gsap.fromTo(rows.slice(1), { y: -h }, { y: 0, duration: 0.55, ease: 'eaOut', clearProps: 'transform' });
+    gsap.fromTo(fresh, { y: -h * 0.6, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'eaOut', clearProps: 'transform,opacity' });
+    gsap.fromTo(fresh.querySelector('.mini__badge'), { scale: 0 }, { scale: 1, duration: 0.4, delay: 0.35, ease: 'eaOut', clearProps: 'transform' });
   },
   understand(el, rm) {
     const hl = [...el.querySelectorAll('[data-mini-hl]')]; const fields = [...el.querySelectorAll('[data-mini-field]')];
@@ -33,7 +33,7 @@ const MINI = {
     const tl = gsap.timeline({ delay: 0.25 });
     fields.forEach((f, i) => {
       tl.add(() => { hl.forEach((h, k) => h.classList.toggle('is-on', k === i)); }, i * 0.45)
-        .fromTo(f, { x: -10, opacity: 0.4 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform,opacity', onStart: () => f.classList.add('is-filled') }, i * 0.45 + 0.15);
+        .fromTo(f, { x: -10, opacity: 0.4 }, { x: 0, opacity: 1, duration: 0.35, ease: 'eaOut', clearProps: 'transform,opacity', onStart: () => f.classList.add('is-filled') }, i * 0.45 + 0.15);
     });
     tl.add(() => hl.forEach((h) => h.classList.add('is-on')));
   },
@@ -43,7 +43,7 @@ const MINI = {
     if (rm) { rules.forEach((r) => r.classList.add('is-ok')); return; }
     rules.forEach((r, i) => gsap.delayedCall(0.25 + i * 0.35, () => {
       r.classList.add('is-ok');
-      gsap.fromTo(r.querySelector('.mini__tick'), { scale: 0.6 }, { scale: 1, duration: 0.35, ease: 'back.out(3)', clearProps: 'transform' });
+      gsap.fromTo(r.querySelector('.mini__tick'), { scale: 0.6 }, { scale: 1, duration: 0.35, ease: 'eaOut', clearProps: 'transform' });
     }));
   },
   route(el, rm) {
@@ -58,15 +58,15 @@ const MINI = {
     if (rm) { gsap.set(dot, { x: end.x, y: end.y }); finish(); return; }
     gsap.timeline({ delay: 0.2 })
       .set(dot, { x: 0, y: 0, opacity: 1 })
-      .to(dot, { x: W * 0.45, duration: 0.5, ease: 'power2.inOut', onComplete: () => trunk.classList.add('is-on') })
-      .to(dot, { x: end.x, y: end.y, duration: 0.55, ease: 'power2.inOut', onStart: () => branches[pick].classList.add('is-on') })
-      .add(() => { dests[pick].classList.add('is-on'); gsap.fromTo(dests[pick], { scale: 0.9 }, { scale: 1, duration: 0.4, ease: 'back.out(2.5)', clearProps: 'transform' }); });
+      .to(dot, { x: W * 0.45, duration: 0.5, ease: 'eaInOut', onComplete: () => trunk.classList.add('is-on') })
+      .to(dot, { x: end.x, y: end.y, duration: 0.55, ease: 'eaInOut', onStart: () => branches[pick].classList.add('is-on') })
+      .add(() => { dests[pick].classList.add('is-on'); gsap.fromTo(dests[pick], { scale: 0.9 }, { scale: 1, duration: 0.4, ease: 'eaOut', clearProps: 'transform' }); });
   },
   act(el, rm) {
     const toast = el.querySelector('[data-mini-toast]'); const state = el.querySelector('[data-mini-state]');
     state.classList.remove('is-done');
     if (rm) { state.classList.add('is-done'); return; }
-    gsap.fromTo(toast, { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, delay: 0.15, ease: 'back.out(1.8)', clearProps: 'transform,opacity' });
+    gsap.fromTo(toast, { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, delay: 0.15, ease: 'eaOut', clearProps: 'transform,opacity' });
     gsap.delayedCall(0.95, () => state.classList.add('is-done'));
   },
 };

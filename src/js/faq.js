@@ -17,9 +17,9 @@ export function initFaq() {
       if (prefersReducedMotion()) { panel.hidden = !open; ScrollTrigger.refresh(); return; }
       if (open) {
         panel.hidden = false;
-        gsap.fromTo(panel, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.45, ease: 'power3.out', clearProps: 'height,opacity', onComplete: () => ScrollTrigger.refresh() });
+        gsap.fromTo(panel, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.5, ease: 'eaInOut', clearProps: 'height,opacity', onComplete: () => ScrollTrigger.refresh() });
       } else {
-        gsap.to(panel, { height: 0, opacity: 0, duration: 0.35, ease: 'power2.inOut', onComplete: () => { panel.hidden = true; gsap.set(panel, { clearProps: 'height,opacity' }); ScrollTrigger.refresh(); } });
+        gsap.to(panel, { height: 0, opacity: 0, duration: 0.5, ease: 'eaInOut', onComplete: () => { panel.hidden = true; gsap.set(panel, { clearProps: 'height,opacity' }); ScrollTrigger.refresh(); } });
       }
     };
 

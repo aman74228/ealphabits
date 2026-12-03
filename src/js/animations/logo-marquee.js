@@ -30,8 +30,8 @@ export function initLogoMarquee() {
   list.querySelectorAll('img').forEach((img) => { if (!img.complete) img.addEventListener('load', () => { clearTimeout(build.t); build.t = setTimeout(build, 150); }, { once: true }); });
   new ResizeObserver(() => { clearTimeout(build.t); build.t = setTimeout(build, 150); }).observe(list);
 
-  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') gsap.to(tween, { timeScale: 0, duration: 0.6, ease: 'power2.out', overwrite: true }); });
-  root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') gsap.to(tween, { timeScale: 1, duration: 0.6, ease: 'power2.in', overwrite: true }); });
+  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') gsap.to(tween, { timeScale: 0, duration: 0.6, ease: 'eaOut', overwrite: true }); });
+  root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') gsap.to(tween, { timeScale: 1, duration: 0.6, ease: 'eaOut', overwrite: true }); });
 
   ScrollTrigger.create({ trigger: root, start: 'top bottom', end: 'bottom top', onToggle: (self) => (self.isActive ? tween.resume() : tween.pause()) });
 }

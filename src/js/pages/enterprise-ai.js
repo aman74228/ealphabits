@@ -16,9 +16,9 @@ function initWorkflowCard() {
   if (prefersReducedMotion()) return; // static card, all boxes visible
 
   // On load: boxes stagger in, then the loop starts.
-  gsap.from(boxes, { y: 12, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' });
+  gsap.from(boxes, { y: 12, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'eaOut', clearProps: 'transform,opacity' });
   float(card);
-  const pulse = gsap.fromTo(glow, { scale: 0.92, opacity: 0.7 }, { scale: 1.12, opacity: 1, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  const pulse = gsap.fromTo(glow, { scale: 0.92, opacity: 0.7 }, { scale: 1.12, opacity: 1, duration: 1.6, ease: 'eaInOut', yoyo: true, repeat: -1 });
   pauseOffscreen(card, pulse);
 
   const wordFor = (i) => (i <= 1 ? 0 : i <= 3 ? 1 : 2); // Understand → Assist → Act across the cycle
@@ -37,12 +37,12 @@ function initWorkflowCard() {
       .set(token, { opacity: 1, ...centre(stops[0]) }, 0);
     stops.forEach((stop, i) => {
       const p = centre(stop);
-      tl.to(token, { x: p.x, y: p.y, duration: i === 0 ? 0.01 : 0.38, ease: 'power2.inOut' })
+      tl.to(token, { x: p.x, y: p.y, duration: i === 0 ? 0.01 : 0.38, ease: 'eaInOut' })
         .add(() => {
           stops.forEach((s) => s.classList.toggle('is-active', s === stop));
           words.forEach((w, k) => w.classList.toggle('is-on', k === wordFor(i)));
         });
-      if (bars[i]) tl.to(bars[i], { scaleX: 1, duration: 0.42, ease: 'power1.inOut' });
+      if (bars[i]) tl.to(bars[i], { scaleX: 1, duration: 0.42, ease: 'eaInOut' });
       else tl.to({}, { duration: 0.42 }); // engine: dwell
     });
     tl.add(() => stops.forEach((s) => s.classList.remove('is-active'))).to(token, { opacity: 0, duration: 0.25 }).to({}, { duration: 0.3 });

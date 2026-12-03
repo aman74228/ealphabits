@@ -25,8 +25,13 @@ Stock photos used until the client supplies real ones. **All are from Unsplash**
 | `iot-tab-firmware.jpg` | IoT › What we build › 02 Software and firmware engineering | Code on a dark editor: `https://images.unsplash.com/photo-1515879218367-8466d910aaa4` | to confirm* | Unsplash License | ≥1600×900; firmware on screen next to a dev board (no brand marks) |
 | `iot-tab-enclosure.jpg` | IoT › What we build › 03 Enclosure engineering | 3D printer, printed parts, CAD on laptop: `https://images.unsplash.com/photo-1563520239648-a24e51d4b570` | to confirm* | Unsplash License | ≥1600×900; an E-Alphabits enclosure prototype or CAD render |
 | `iot-tab-experience.jpg` | IoT › What we build › 04 Experience engineering | Phone app in hand, laptop behind: `https://images.unsplash.com/photo-1551650975-87deedd944c3` | to confirm* | Unsplash License | ≥1600×900; the client's own device app + dashboard |
+| `prob-camera-ai.jpg` | Home › Problem › Camera AI card (dark, brightness .62) | Large operations floor with monitors: `https://images.unsplash.com/photo-1504384308090-c894fdcc538d` | to confirm* | Unsplash License | ≥1280×1600; a real CCTV control room / video wall |
+| `prob-iot.jpg` | Home › Problem › IoT and Cybersecurity card | Smart lock opened with a phone: `https://images.unsplash.com/photo-1558002038-1055907df827` | to confirm* | Unsplash License | ≥1280×1600; shared login terminal or access card reader |
+| `prob-enterprise-ai.jpg` | Home › Problem › Enterprise AI card | Forms and paperwork on a desk: `https://images.unsplash.com/photo-1554224155-6726b3ff858f` | to confirm* | Unsplash License | ≥1280×1600; stacks of documents beside a review screen |
 
 \* The Unsplash photo pages sit behind a bot check from the build environment, so the photographer names could not be read automatically. Open each source URL in a browser to see the photo page and photographer. Credit is optional under the Unsplash License.
+
+Solution collapsed cards (`public/images/solution/xcard-*`): not stock; made from the existing E-Alphabits images (`industry.png`, `hero-iot.png`, `what-we-do-enterprise-ai.png`) with blur + darkening baked in by `scripts/solution-cards.mjs`.
 
 Not stock (kept as product images): key fob / PKI token (`hero-iot`, `what-we-do-iot`, `innovated-iot`), EVIRA device crop, enterprise AI visuals, client logos, certification badges, Hardik Kamothi photo.
 

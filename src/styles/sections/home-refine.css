@@ -50,100 +50,133 @@
   .side-tab[aria-selected="true"] .side-tab__num { color: #F2783F; }
 }
 
-/* ---------- A2. The problem: big typographic tabs on a dark section ------------------- */
-.problem--type { position: relative; overflow: hidden; isolation: isolate; }
-.problem--type::before {                 /* subtle orange glow */
-  content: ''; position: absolute; z-index: -1; left: 50%; top: 38%; width: 1100px; height: 1100px; transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(232,98,42,.16) 0%, rgba(232,98,42,.06) 35%, rgba(232,98,42,0) 65%); pointer-events: none;
+/* ---------- Problem: three dark image cards (all content visible) ---------------------- */
+.problem--cards { position: relative; overflow: hidden; isolation: isolate; }
+.problem--cards::before {                 /* subtle orange glow */
+  content: ''; position: absolute; z-index: -1; left: 50%; top: 45%; width: 1200px; height: 1200px; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(232,98,42,.14) 0%, rgba(232,98,42,.05) 38%, rgba(232,98,42,0) 66%); pointer-events: none;
 }
-.problem--type .section-title { color: #fff; }
-.type-tabs .type-tabs__list {
-  display: flex; flex-wrap: nowrap; justify-content: center; gap: clamp(24px, 4vw, 56px);
-  max-width: none; width: 100%; padding: 0 0 14px; margin: 0 auto; background: none; border: 0; border-radius: 0;
+.problem--cards .section-title { color: #fff; }
+.prob-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-6); text-align: left; }
+.prob-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 600px; padding: 32px; border-radius: 24px; overflow: hidden;
+  background: #1b1918; border: 1px solid rgba(255,255,255,.08);
+  transition: transform var(--dur-layout) var(--ease-out), border-color var(--dur-change) var(--ease-out), box-shadow var(--dur-layout) var(--ease-out);
 }
-.type-tabs__list::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.1); }
-.type-tab {
-  flex: none; min-height: 0; padding: 0; background: none !important; border-radius: 0;
-  font-family: var(--font-display); font-weight: 500; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; letter-spacing: -0.01em;
-  color: rgba(255,255,255,.35); white-space: nowrap; transition: color .3s var(--ease-out);
+.prob-card__media { position: absolute; inset: 0; z-index: -2; display: block; }
+.prob-card__media img {
+  width: 100%; height: 100%; object-fit: cover; object-position: var(--focal, 50% 50%);
+  filter: brightness(.62) saturate(.85); transform: scale(1.001);
+  transition: transform var(--dur-layout) var(--ease-out), filter var(--dur-layout) var(--ease-out);
 }
-.type-tab:hover { color: rgba(255,255,255,.7); }
-.type-tab[aria-selected="true"], .tabs:not(.is-ready) .type-tab[aria-selected="true"] { color: #fff; background: none; }
-.type-tabs .type-tabs__line {          /* orange underline; tabs.js slides x + width */
-  top: auto; bottom: -1px; left: 0; height: 3px; border-radius: 3px; background: var(--orange); z-index: 1;
+.prob-card::after {                       /* transparent at the top → ink 95% at the bottom */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(19,19,19,0) 0%, rgba(19,19,19,.35) 30%, rgba(19,19,19,.88) 58%, rgba(19,19,19,.95) 100%);
 }
-.type-tabs .tabs__panels { margin-top: 56px; text-align: left; }
-.problem--type .panel-lead { color: #fff; max-width: 820px; margin: 0 auto 48px; text-align: center; }
-.problem--type .prob-point strong { color: #fff; }
-.problem--type .prob-point p { color: rgba(255,255,255,.72); }
-.problem--type .rule-top::before { background: var(--orange); height: 2px; }
-.problem--type .tabs__panel:focus-visible { outline-color: #fff; }
+.prob-card__pill {
+  position: absolute; top: 24px; left: 24px; padding: 7px 14px; border-radius: 999px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: #fff; font-size: 13px; font-weight: 600; line-height: 1.2;
+}
+.prob-card__title { font-size: clamp(22px, 1.75vw, 24px); line-height: 1.3; font-weight: 500; color: #fff; }
+.prob-card .prob-card__points { list-style: none; margin: 20px 0 0; padding: 20px 0 0; border-top: 1px solid rgba(255,255,255,.14); display: grid; gap: 14px; }
+.prob-card__point { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; }
+.prob-card__x { display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: rgba(232,98,42,.18); border: 1px solid rgba(232,98,42,.45); color: #F2783F; }
+.prob-card__point p { font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.72); }
+.prob-card__point strong { display: block; margin-bottom: 2px; color: #fff; font-family: var(--font-display); font-size: 16px; font-weight: 500; text-transform: none; }
+@media (hover: hover) and (min-width: 992px) {
+  .prob-card:hover { transform: translateY(-6px); border-color: rgba(232,98,42,.45); box-shadow: 0 40px 70px -40px rgba(232,98,42,.45); }
+  .prob-card:hover .prob-card__media img { transform: scale(1.05); filter: brightness(.7) saturate(.9); }
+}
+.prob-dots { display: none; }
+/* tablet: one column of wide cards would be too tall → 3 cards stay in a row from 992; below, swipe */
+@media (max-width: 991px) {
+  .prob-cards {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; scroll-padding-inline: var(--gutter);
+  }
+  .prob-cards::-webkit-scrollbar { display: none; }
+  .prob-card { flex: 0 0 85vw; max-width: 420px; min-height: 560px; padding: 24px; scroll-snap-align: start; }
+  .prob-dots { display: flex; justify-content: center; gap: 4px; margin-top: 16px; }
+  .prob-dots__dot { position: relative; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .prob-dots__dot::before { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 99px; background: rgba(255,255,255,.35); transition: width var(--dur-change) var(--ease-out), margin var(--dur-change) var(--ease-out), background-color var(--dur-change) var(--ease-out); }
+  .prob-dots__dot[aria-current="true"]::before { width: 22px; margin-left: -11px; background: #fff; }
+}
 
-@media (max-width: 767px) {
-  .type-tabs .type-tabs__list { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 14px; scroll-padding-inline: var(--gutter); border-radius: 0; }
-  .type-tabs .type-tabs__list::-webkit-scrollbar { display: none; }
-  .type-tabs__list::after { left: var(--gutter); right: var(--gutter); }
-  .type-tab { height: auto; border-radius: 0; font-size: 28px; }
-  .type-tabs .type-tabs__line { border-radius: 3px; }
-  .problem--type .panel-lead { text-align: left; }
-}
-
-/* ---------- A3. The solution: expanding cards (each card is a tab) --------------------- */
+/* ---------- Solution: expanding cards (grid columns tweened, content never reflows) -------- */
 .xcards { display: grid; gap: 16px; text-align: left; }
 .section-title + .xcards { margin-top: var(--space-6); }
-.xcard { position: relative; border-radius: 24px; border: 1px solid var(--border-soft); background: #fff; overflow: hidden; min-width: 0; }
-.xcard__heading { margin: 0; }
+.xcard { position: relative; isolation: isolate; border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid var(--border-soft); min-width: 0; }
+.xcard__heading { position: relative; z-index: 2; margin: 0; }
 .xcard__head {
-  display: flex; align-items: center; gap: 14px; width: 100%; padding: 20px 24px; border: 0; background: none; cursor: pointer;
-  text-align: left; color: var(--ink); font: 600 18px/1.3 var(--font-body);
+  position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 18px 20px; border: 0;
+  background: none; cursor: pointer; text-align: left; color: #fff; font: 600 18px/1.3 var(--font-body);
 }
-.xcard__num { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--orange-text); }
-.xcard__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--orange-tint); color: var(--orange-deep); flex: none; }
-.xcard__icon .icon { width: 22px; height: 22px; }
+.xcard__bg { position: absolute; z-index: 0; inset: 0 0 auto 0; height: 76px; display: block; overflow: hidden; pointer-events: none; }
+.xcard__bg img { width: 100%; height: 100%; object-fit: cover; }   /* blur + darkening are baked in (scripts/solution-cards.mjs) */
+.xcard__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(19,19,19,.45), rgba(19,19,19,0)); transition: opacity var(--dur-change) var(--ease-out); }
+.xcard__num { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #F2783F; }
+.xcard__icon { display: none; }
 .xcard__label { flex: 1; }
-.xcard__chev { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); flex: none; }
-.xcard__chev::before, .xcard__chev::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; margin: -.75px 0 0 -5px; background: var(--ink); transition: transform .3s var(--ease-out); }
-.xcard__chev::after { transform: rotate(90deg); }
-.xcard__head[aria-expanded="true"] .xcard__chev::after { transform: rotate(0deg); }
-.xcard__body { padding: 0 24px 28px; }
+.xcard__plus { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); transition: transform var(--dur-change) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+.xcard__plus::before, .xcard__plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; margin: -.75px 0 0 -6px; background: #fff; transition: transform var(--dur-change) var(--ease-in-out); }
+.xcard__plus::after { transform: rotate(90deg); }
+.xcard__head[aria-expanded="true"] .xcard__plus::after { transform: rotate(0deg); }
+.xcard__body { position: relative; z-index: 1; }
 .xcard__body[hidden] { display: none; }
-.xcard__domain { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-text); margin-bottom: 12px; }
-.xcard .panel-lead { margin: 0 0 24px; text-align: left; max-width: 640px; font-size: clamp(22px, 2vw, 28px); line-height: 1.25; }
-.xcard .sol-visual { margin: 0 0 24px; }
-.xcard .sol-iot svg { width: 100%; max-height: 240px; }
-/* steps: compact numbered row */
-.xcard .step-cards { counter-reset: xstep; display: grid; gap: 16px; margin: 0 0 24px; padding: 0; list-style: none; }
+.xcard__inner { padding: 24px 20px 28px; }
+.xcard__domain { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-text); margin-bottom: 10px; }
+.xcard .panel-lead { margin: 0 0 20px; text-align: left; max-width: 640px; font-size: clamp(20px, 1.6vw, 22px); line-height: 1.28; }
+.xcard .sol-visual { margin: 0 0 20px; }
+.xcard .step-cards { counter-reset: xstep; display: grid; gap: 14px; margin: 0 0 20px; padding: 0; list-style: none; }
 @media (min-width: 768px) { .xcard .step-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
-.xcard .step-card { counter-increment: xstep; padding: 16px 0 0; border: 0; background: none; }
+.xcard .step-card { counter-increment: xstep; padding: 14px 0 0; border: 0; background: none; }
 .xcard .step-card__title::before { content: counter(xstep, decimal-leading-zero) '  '; color: var(--orange-text); font-size: 13px; font-weight: 700; letter-spacing: .06em; white-space: pre; }
-.xcard .step-card__title { font-size: 17px; }
-.xcard .step-card p { font-size: 14px; line-height: 1.55; margin-top: 4px; }
+.xcard .step-card__title { font-size: 16px; }
+.xcard .step-card p { font-size: 13.5px; line-height: 1.5; margin-top: 4px; }
 .xcard .sol-cta { display: inline-flex; margin: 0; }
+@media (max-width: 991px) { .xcard__domain { display: none; } }   /* the accordion header already names the domain */
 
-/* Desktop (≥992, JS ready): one row; open card ~64%, the others ~18% with a vertical label */
+/* Desktop, JS ready: a fixed 600px row. Each card is absolutely positioned: JS animates its width
+   (left edge fixed) and moves it with transform: translateX, so nothing counts as a layout shift.
+   The collapsed face has a fixed width and is centred by transform; the open content has the
+   fixed expanded width (--xopen-w) and is revealed as the card widens: no reflow, no re-wrap. */
 @media (min-width: 992px) {
-  .xcards.is-ready { display: flex; gap: 16px; align-items: stretch; min-height: 540px; }
-  .xcards.is-ready .xcard { flex: 0 0 calc((100% - 32px) * .17); display: flex; flex-direction: column; transition: border-color .3s, box-shadow .3s; }
-  .xcards.is-ready .xcard.is-open { flex: 1 1 auto; box-shadow: 0 30px 60px -40px rgba(19,19,19,.35); }
-  .xcards.is-ready .xcard:not(.is-open) { background: var(--bg-cream); cursor: pointer; }
-  .xcards.is-ready .xcard:not(.is-open):hover { border-color: rgba(232,98,42,.45); }
-  .xcards.is-ready .xcard:not(.is-open) .xcard__head {
-    flex: 1; flex-direction: column; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 12px;
+  .xcards.is-ready { display: block; position: relative; height: 600px; }
+  .xcards.is-ready .xcard {
+    position: absolute; top: 0; left: 0; height: 600px; width: var(--xshut-w, 188px);
+    background: #151413; border-color: rgba(19,19,19,.08); will-change: transform; contain: layout paint style;
+    translate: 0 0; transition: translate var(--dur-change) var(--ease-out), box-shadow var(--dur-change) var(--ease-out);
   }
-  .xcards.is-ready .xcard:not(.is-open) .xcard__label {
-    flex: 1; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-display); font-size: 24px; font-weight: 500;
-    white-space: nowrap; display: flex; align-items: center; justify-content: center;
+  .xcards.is-ready .xcard__bg { inset: 0 auto 0 0; width: var(--xopen-w, 760px); height: auto; }
+  .xcards.is-ready .xcard__bg::after { background: linear-gradient(to bottom, rgba(19,19,19,.25), rgba(19,19,19,.15) 40%, rgba(19,19,19,.75)); }
+  .xcards.is-ready .xcard__heading { position: absolute; top: 0; left: 0; bottom: 0; width: var(--xshut-w, 188px); }
+  .xcards.is-ready .xcard__head { height: 100%; flex-direction: column; justify-content: space-between; padding: 28px 0 24px; text-align: center; }
+  .xcards.is-ready .xcard__label {
+    flex: 1; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: var(--font-display); font-size: 24px; font-weight: 500; white-space: nowrap;
   }
-  .xcards.is-ready .xcard:not(.is-open) .xcard__chev { display: none; }
-  /* open card: its button stays in the DOM (accessible name, focus) but is visually hidden; the domain line replaces it */
-  .xcards.is-ready .xcard.is-open .xcard__heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-  .xcards.is-ready .xcard.is-open .xcard__body { padding: 40px; }
-  /* one-time hint that the cards are interactive */
-  .xcard.is-hint { animation: xcard-hint 1.2s var(--ease-out) 1; }
-  @keyframes xcard-hint { 0%, 100% { box-shadow: 0 0 0 0 rgba(232,98,42,0); } 35% { box-shadow: 0 0 0 6px rgba(232,98,42,.25); } }
+  .xcards.is-ready .xcard__plus { width: 44px; height: 44px; }
+  @media (hover: hover) {
+    .xcards.is-ready .xcard:not(.is-open):hover { translate: 0 -4px; box-shadow: 0 30px 50px -36px rgba(19,19,19,.6); }
+    .xcards.is-ready .xcard:not(.is-open):hover .xcard__bg::after { opacity: .45; }   /* image brightens: the shade lifts */
+    .xcards.is-ready .xcard:not(.is-open):hover .xcard__plus { transform: rotate(90deg); background: rgba(255,255,255,.12); }
+  }
+  /* open card: white content layer; the inner wrapper keeps the expanded width */
+  .xcards.is-ready .xcard__body { position: absolute; inset: -1px; z-index: 3; background: #fff; overflow: hidden; border-radius: inherit; }
+  .xcards.is-ready .xcard__inner { width: var(--xopen-w, 760px); height: 100%; display: flex; flex-direction: column; padding: 36px 40px; }
+  .xcards.is-ready .xcard .sol-visual { height: 212px; flex: none; }
+  .xcards.is-ready .xcard .ba { aspect-ratio: auto; height: 100%; }
+  .xcards.is-ready .xcard .sol-cam { height: calc((var(--xopen-w, 760px) - 80px) / 3); }   /* the photo is 3:1: no letterbox */
+  .xcards.is-ready .xcard .sol-iot svg { max-height: 212px; }
+  .xcards.is-ready .xcard .sol-cta { margin-top: auto; align-self: flex-start; }
+  .xcards.is-ready .xcard.is-open .xcard__heading { pointer-events: none; }
+  .xcard.is-hint { animation: xcard-hint 1.4s var(--ease-out) 1; }
+  @keyframes xcard-hint { 0%, 100% { box-shadow: 0 0 0 0 rgba(232,98,42,0); } 40% { box-shadow: 0 0 0 6px rgba(232,98,42,.3); } }
 }
 @media (prefers-reduced-motion: reduce) { .xcard.is-hint { animation: none; } }
-@media (max-width: 991px) { .xcard__domain { display: none; } }   /* the accordion header already names the domain */
 
 /* ---------- A4. The result: product thumbnail tabs ------------------------------------ */
 .thumb-tabs { display: flex; flex-direction: column; }
@@ -160,7 +193,7 @@
 }
 /* inactive: the photo fades to 60% and the name softens (text stays at AA contrast) */
 .thumb-tab .thumb-tab__media { opacity: .6; transition: opacity .3s var(--ease-out); }
-.thumb-tab .thumb-tab__name { color: var(--text-muted); transition: color .3s; }
+.thumb-tab .thumb-tab__name { color: var(--text-muted); transition: color .3s var(--ease-out); }
 .thumb-tab:hover .thumb-tab__media { opacity: .85; }
 .thumb-tab[aria-selected="true"] .thumb-tab__media { opacity: 1; }
 .thumb-tab[aria-selected="true"] .thumb-tab__name { color: var(--ink); }
@@ -183,12 +216,5 @@
   .thumb-tab[aria-selected="true"] { transform: none; }
 }
 
-/* ---------- A5. FAQs: one accordion, three group headings -------------------------- */
-.faq-grouped { text-align: left; }
-.section-title + .faq-grouped { margin-top: var(--space-6); }
-.faq-group {
-  margin: var(--space-6) 0 var(--space-2); font-family: var(--font-body); font-size: 13px; font-weight: 700;
-  letter-spacing: .08em; text-transform: uppercase !important; color: var(--orange-text);
-}
-.faq-group:first-child { margin-top: 0; }
-.faq-group + .faq-item { border-top: 1px solid var(--border); }
+/* Hero is locked: keep its original easing curve even though the site token changed */
+.hero { --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); }

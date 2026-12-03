@@ -35,10 +35,10 @@ function initOrbit() {
     const [x1, y1, x2, y2] = links[i].getAttribute('d').match(/[\d.]+/g).map(Number);
     gsap.timeline()
       .add(() => { links[i].classList.add('is-on'); boxes[i].classList.add('is-sending'); })
-      .fromTo(pulse, { attr: { cx: x1, cy: y1 }, opacity: 0 }, { attr: { cx: x2, cy: y2 }, opacity: 1, duration: 0.9, ease: 'power2.in' })
+      .fromTo(pulse, { attr: { cx: x1, cy: y1 }, opacity: 0 }, { attr: { cx: x2, cy: y2 }, opacity: 1, duration: 0.9, ease: 'eaOut' })
       .to(pulse, { opacity: 0, duration: 0.15 })
       .add(() => { links[i].classList.remove('is-on'); boxes[i].classList.remove('is-sending'); })
-      .fromTo(core, { fill: '#E8622A' }, { fill: 'rgba(232,98,42,.18)', duration: 0.9, ease: 'power2.out' }, '-=0.15');
+      .fromTo(core, { fill: '#E8622A' }, { fill: 'rgba(232,98,42,.18)', duration: 0.9, ease: 'eaOut' }, '-=0.15');
   };
   flow.add(send).to({}, { duration: 1.4 });
   loops.push(flow);
@@ -57,7 +57,7 @@ function initChallenges() {
     onEnter: () => parts.forEach(({ q, arrow, a }, i) => {
       gsap.timeline({ delay: 0.15 + i * 0.06 })
         .to(q, { opacity: 1, y: 0, duration: 0.45, ease: EASE, clearProps: 'transform,opacity' })
-        .to(arrow, { opacity: 1, x: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform,opacity' }, '-=0.15')
+        .to(arrow, { opacity: 1, x: 0, duration: 0.35, ease: 'eaOut', clearProps: 'transform,opacity' }, '-=0.15')
         .to(a, { opacity: 1, y: 0, duration: 0.45, ease: EASE, clearProps: 'transform,opacity' }, '-=0.1');
     }),
   });
@@ -81,7 +81,7 @@ function initVtabs() {
       accs[n].setAttribute('aria-expanded', String(on));
       if (on && animate && !RM) {
         b.hidden = false;
-        gsap.fromTo(b, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.45, ease: 'power3.out', clearProps: 'height,opacity', onComplete: () => ScrollTrigger.refresh() });
+        gsap.fromTo(b, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.45, ease: 'eaOut', clearProps: 'height,opacity', onComplete: () => ScrollTrigger.refresh() });
       } else b.hidden = !on;
     });
   };
@@ -119,7 +119,7 @@ function initLayers() {
     const tl = gsap.timeline({ scrollTrigger: { trigger: stack, start: 'top 85%', end: 'center 50%', scrub: 0.6 } });
     slabs.forEach((s, i) => {
       const d = i - mid;
-      tl.fromTo(s, { y: d * 44, x: (i % 2 ? 1 : -1) * 26, opacity: 0.55 }, { y: 0, x: 0, opacity: 1, ease: 'power2.out' }, 0);
+      tl.fromTo(s, { y: d * 44, x: (i % 2 ? 1 : -1) * 26, opacity: 0.55 }, { y: 0, x: 0, opacity: 1, ease: 'eaOut' }, 0);
     });
     tl.fromTo(stack, { '--joined': 0 }, { '--joined': 1, ease: 'none' }, 0);
     return () => gsap.set(slabs, { clearProps: 'all' });

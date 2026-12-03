@@ -54,7 +54,7 @@
 .m-row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; background: #fff; border: 1px solid var(--border-soft); }
 .m-row i { display: block; height: 5px; width: var(--w); border-radius: 99px; background: #D9D5D0; }
 .m-row b { margin-left: auto; flex: none; width: 22px; height: 12px; border-radius: 99px; background: #DAD6D1; position: relative; }
-.m-row b::after { content: ''; position: absolute; left: 2px; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: #fff; transition: transform 300ms; }
+.m-row b::after { content: ''; position: absolute; left: 2px; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: #fff; transition: transform 300ms var(--ease-out); }
 .m-row b.on { background: var(--orange); }
 .m-row b.on::after { transform: translateX(10px); }
 .m-row b.ok, .m-row b.person { width: 16px; height: 16px; display: grid; place-items: center; background: var(--orange); color: #fff; }

@@ -2,11 +2,11 @@
 // All presets respect prefers-reduced-motion (static end state) and pause off-screen.
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../motion.js';
 
-export const EASE = 'power3.out';
+export const EASE = 'eaOut';
 /** reveal: fade + 24px rise. Short and early so nothing sits invisible on screen (≤300ms). */
-export const REVEAL = { y: 24, opacity: 0, duration: 0.6, stagger: 0.06, ease: EASE, clearProps: 'transform,opacity' };
+export const REVEAL = { y: 24, opacity: 0, duration: 0.7, stagger: 0.06, ease: EASE, clearProps: 'transform,opacity' };
 /** drawLine: scaleX from 0 (top rules, connectors) */
-export const DRAW = { duration: 0.6, stagger: 0.06, ease: 'power2.inOut' };
+export const DRAW = { duration: 0.6, stagger: 0.06, ease: 'eaInOut' };
 /** panelSwap timings (used by tabs.js / step explorer) */
 export const PANEL_SWAP = { out: 0.3, in: 0.45 };
 
@@ -38,7 +38,7 @@ export function countUp(el, { duration = 1.4 } = {}) {
   const to = Number(el.dataset.count); const suffix = el.dataset.suffix ?? '';
   if (prefersReducedMotion()) { el.textContent = `${to}${suffix}`; return; }
   const o = { v: Number(el.dataset.from ?? 0) };
-  gsap.to(o, { v: to, duration, ease: 'power2.out', onUpdate: () => { el.textContent = `${Math.round(o.v)}${suffix}`; } });
+  gsap.to(o, { v: to, duration, ease: 'eaOut', onUpdate: () => { el.textContent = `${Math.round(o.v)}${suffix}`; } });
 }
 
 /** Pause/resume a timeline (or any {pause, resume}) when `el` leaves/enters the viewport. */
@@ -50,7 +50,7 @@ export function pauseOffscreen(el, tl) {
 /** float: ±6px loop, 5s, sine (diagrams). */
 export function float(el, { amp = 6, duration = 5 } = {}) {
   if (!el || prefersReducedMotion()) return null;
-  const tl = gsap.to(el, { y: -amp, duration: duration / 2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  const tl = gsap.to(el, { y: -amp, duration: duration / 2, ease: 'eaInOut', yoyo: true, repeat: -1 });
   pauseOffscreen(el, tl);
   return tl;
 }

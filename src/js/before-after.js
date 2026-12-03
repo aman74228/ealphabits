@@ -52,8 +52,8 @@ export function initBeforeAfter() {
       if (prefersReducedMotion()) { set(SETTLE); return; }
       state.v = 100; set(100);
       gsap.timeline()
-        .to(state, { v: SETTLE, duration: 1.6, ease: 'power2.inOut', delay: 0.3, onUpdate: () => set(state.v) })
-        .fromTo(box, { scale: 1.3, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.45, ease: 'back.out(2)', clearProps: 'transform' }, '-=0.5');
+        .to(state, { v: SETTLE, duration: 1.6, ease: 'eaInOut', delay: 0.3, onUpdate: () => set(state.v) })
+        .fromTo(box, { scale: 1.3, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.45, ease: 'eaOut', clearProps: 'transform' }, '-=0.5');
     }
     return { el, autoSweep, set };
   });

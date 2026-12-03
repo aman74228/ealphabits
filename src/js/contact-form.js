@@ -102,9 +102,9 @@ function createContact(root) {
     };
     if (prefersReducedMotion() || from === to) { swap(); return; }
     gsap.timeline()
-      .to(from, { x: -32 * dir, opacity: 0, duration: 0.22, ease: 'power2.in' })
+      .to(from, { x: -32 * dir, opacity: 0, duration: 0.22, ease: 'eaOut' })
       .add(() => { swap(); gsap.set(from, { clearProps: 'all' }); })
-      .fromTo(to, { x: 32 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out', immediateRender: false, clearProps: 'all' });
+      .fromTo(to, { x: 32 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'eaOut', immediateRender: false, clearProps: 'all' });
   }
 
   function reset() {

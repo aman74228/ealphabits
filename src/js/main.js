@@ -14,7 +14,7 @@ import { initFaq } from './faq.js';
 import { initStepExplorers } from './components/step-explorer.js';
 import { initProcessRows } from './components/process.js';
 import { CONFIG, whatsappHref } from './config.js';
-import { initSideTabs, initXcards, initThumbTabs } from './home-refine.js';
+import { initSideTabs, initXcards, initThumbTabs, initProbCards } from './home-refine.js';
 
 function applyConfig() {
   const wa = whatsappHref();
@@ -30,7 +30,7 @@ function applyConfig() {
 // Swipe rows (mobile): when a row actually scrolls sideways, make it a focusable, labelled
 // region so keyboard users can scroll it with the arrow keys (WCAG 2.1.1).
 function initSwipeRows() {
-  document.querySelectorAll('.wwd-cards, .card-row--swipe, ul.team-cards, ul.blog-cards').forEach((row) => {
+  document.querySelectorAll('.wwd-cards, .card-row--swipe, ul.team-cards, ul.blog-cards, .prob-cards').forEach((row) => {
     const label = row.closest('section')?.querySelector('h2')?.textContent.trim() || 'Cards';
     const update = () => {
       if (row.scrollWidth > row.clientWidth + 1) { row.tabIndex = 0; if (row.tagName !== 'UL') row.setAttribute('role', 'region'); row.setAttribute('aria-label', `${label}: scrollable cards`); }
@@ -85,7 +85,7 @@ function init() {
     // Step explorers wrap tabs.js, so they initialise their own tablists first.
     initStepExplorers,
     initAllTabs,
-    () => { initSideTabs(); initXcards(); initThumbTabs(); },
+    () => { initSideTabs(); initXcards(); initThumbTabs(); initProbCards(); },
     initProcessRows,
     initFaq,
     initLogoMarquee,
