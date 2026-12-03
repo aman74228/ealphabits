@@ -7,7 +7,8 @@ const KEYS = ['camera-ai', 'iot', 'enterprise-ai'];
 
 function go(key, { push = true, immediate = false } = {}) {
   const tabs = getTabs('result-tabs');
-  const target = document.getElementById(`how-it-works-${key}`);
+  // Scroll to the Result panel (A4 thumbnail tabs: the panel sits above the thumbnails); the hash stays how-it-works-*
+  const target = document.getElementById(`res-panel-${key}`) || document.getElementById(`how-it-works-${key}`);
   if (!tabs || !target) return;
   // Swap instantly: the panel must be laid out before we measure the scroll target,
   // and the visitor is about to scroll there anyway.

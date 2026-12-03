@@ -14,6 +14,7 @@ import { initFaq } from './faq.js';
 import { initStepExplorers } from './components/step-explorer.js';
 import { initProcessRows } from './components/process.js';
 import { CONFIG, whatsappHref } from './config.js';
+import { initSideTabs, initXcards, initThumbTabs } from './home-refine.js';
 
 function applyConfig() {
   const wa = whatsappHref();
@@ -84,6 +85,7 @@ function init() {
     // Step explorers wrap tabs.js, so they initialise their own tablists first.
     initStepExplorers,
     initAllTabs,
+    () => { initSideTabs(); initXcards(); initThumbTabs(); },
     initProcessRows,
     initFaq,
     initLogoMarquee,

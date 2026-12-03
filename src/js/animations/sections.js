@@ -153,8 +153,8 @@ export function initSections() {
   const solution = document.querySelector('#solution');
   if (solution) {
     gsap.set(solution.querySelectorAll('.rule-top'), { '--rule': 0 });
-    ScrollTrigger.create({ trigger: solution.querySelector('.tabs__panels'), ...ONCE, onEnter: () => {
-      const p = solution.querySelector('.tabs__panel:not([hidden])');
+    ScrollTrigger.create({ trigger: solution.querySelector('.tabs__panels, [data-xcards]'), ...ONCE, onEnter: () => {
+      const p = solution.querySelector('.tabs__panel:not([hidden]), .xcard__body:not([hidden])');
       drawRules(p, 0.2); drawSolutionBox(p);
     } });
   }

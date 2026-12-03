@@ -296,14 +296,15 @@
           <p class="section-head__intro" data-reveal-item>E-Alphabits helps industries fix safety lapses, fire risks, unauthorized entry, and operational inefficiencies before they become costly. Guided by our mantra, “Fix before it costs more!”, we detect issues in real time with Camera AI, secure access with IoT and cybersecurity, and automate complex workflows with Enterprise AI.</p>
         </div>
 
-        <div class="tabs" id="wwd-tabs" data-tabs data-reveal-item>
-          <div class="tabs__list" role="tablist" aria-label="What E-Alphabits does">
-            <span class="tabs__indicator" aria-hidden="true"></span>
-            <button class="tabs__tab" type="button" role="tab" id="wwd-tab-camera-ai" aria-controls="wwd-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
-            <button class="tabs__tab" type="button" role="tab" id="wwd-tab-iot" aria-controls="wwd-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT &amp; Cybersecurity</button>
-            <button class="tabs__tab" type="button" role="tab" id="wwd-tab-enterprise-ai" aria-controls="wwd-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
+        <!-- A1: side tabs (vertical). Sticky numbered list left, the domain's 4 use cases right. Pills row on phones. -->
+        <div class="tabs side-tabs" id="wwd-tabs" data-tabs data-side-tabs data-reveal-item>
+          <div class="tabs__list side-tabs__list" role="tablist" aria-label="What E-Alphabits does" aria-orientation="vertical">
+            <span class="tabs__indicator side-tabs__bar" aria-hidden="true"></span>
+            <button class="tabs__tab side-tab" type="button" role="tab" id="wwd-tab-camera-ai" aria-controls="wwd-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai"><span class="side-tab__num" aria-hidden="true">01</span><span class="side-tab__name">Camera AI</span></button>
+            <button class="tabs__tab side-tab" type="button" role="tab" id="wwd-tab-iot" aria-controls="wwd-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot"><span class="side-tab__num" aria-hidden="true">02</span><span class="side-tab__name">IoT &amp; Cybersecurity</span></button>
+            <button class="tabs__tab side-tab" type="button" role="tab" id="wwd-tab-enterprise-ai" aria-controls="wwd-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai"><span class="side-tab__num" aria-hidden="true">03</span><span class="side-tab__name">Enterprise AI</span></button>
           </div>
-          <div class="tabs__panels">
+          <div class="tabs__panels side-tabs__panels">
             <div class="tabs__panel" role="tabpanel" id="wwd-panel-camera-ai" aria-labelledby="wwd-tab-camera-ai" tabindex="0">
             <div class="wwd-cards">
               <article class="card wwd-card" data-tab-item>
@@ -466,15 +467,16 @@
     </section>
 
     <!-- ============================== 4.4 THE PROBLEM ============================== -->
-    <section class="section section--cream problem section--centered" id="problem" aria-labelledby="problem-title" data-reveal>
+    <section class="section section--dark problem problem--type section--centered" id="problem" aria-labelledby="problem-title" data-reveal>
       <div class="container">
         <h2 id="problem-title" class="section-title" data-split>The problem: Businesses lose time, safety, and trust.</h2>
-        <div class="tabs" id="problem-tabs" data-tabs data-reveal-item>
-          <div class="tabs__list" role="tablist" aria-label="Problem by service">
-            <span class="tabs__indicator" aria-hidden="true"></span>
-            <button class="tabs__tab" type="button" role="tab" id="prob-tab-camera-ai" aria-controls="prob-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
-            <button class="tabs__tab" type="button" role="tab" id="prob-tab-iot" aria-controls="prob-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT and Cybersecurity</button>
-            <button class="tabs__tab" type="button" role="tab" id="prob-tab-enterprise-ai" aria-controls="prob-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
+        <!-- A2: big typographic tabs (domain names as large text, orange underline slides between them) -->
+        <div class="tabs type-tabs" id="problem-tabs" data-tabs data-reveal-item>
+          <div class="tabs__list type-tabs__list" role="tablist" aria-label="Problem by service">
+            <span class="tabs__indicator type-tabs__line" aria-hidden="true"></span>
+            <button class="tabs__tab type-tab" type="button" role="tab" id="prob-tab-camera-ai" aria-controls="prob-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
+            <button class="tabs__tab type-tab" type="button" role="tab" id="prob-tab-iot" aria-controls="prob-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT and Cybersecurity</button>
+            <button class="tabs__tab type-tab" type="button" role="tab" id="prob-tab-enterprise-ai" aria-controls="prob-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
           </div>
           <div class="tabs__panels">
             <div class="tabs__panel" role="tabpanel" id="prob-panel-camera-ai" aria-labelledby="prob-tab-camera-ai" tabindex="0">
@@ -528,135 +530,156 @@
     <section class="section section--white solution section--centered" id="solution" aria-labelledby="solution-title" data-reveal>
       <div class="container">
         <h2 id="solution-title" class="section-title" data-split>The solution: We add intelligence to everything you run.</h2>
-        <div class="tabs" id="solution-tabs" data-tabs data-reveal-item>
-          <div class="tabs__list" role="tablist" aria-label="Solution by service">
-            <span class="tabs__indicator" aria-hidden="true"></span>
-            <button class="tabs__tab" type="button" role="tab" id="sol-tab-camera-ai" aria-controls="sol-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
-            <button class="tabs__tab" type="button" role="tab" id="sol-tab-iot" aria-controls="sol-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT and Cybersecurity</button>
-            <button class="tabs__tab" type="button" role="tab" id="sol-tab-enterprise-ai" aria-controls="sol-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
-          </div>
-          <div class="tabs__panels">
-            <div class="tabs__panel" role="tabpanel" id="sol-panel-camera-ai" aria-labelledby="sol-tab-camera-ai" tabindex="0">
-            <h3 class="h3-lg panel-lead" data-tab-item>Your existing cameras, now powered by AI. They understand what they see.</h3>
-            <div class="sol-visual sol-cam" data-tab-item>
-              <!-- Before/after comparison: drag the handle or use arrow keys. Before = plain feed, After = AI detection. -->
-              <div class="ba" data-ba style="--pos:58%">
-                <div class="ba__after" aria-hidden="true">
-                  <div class="ba__layer">
-                    <img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" />
-                    <span class="ov-box ov-box--r ba__box" style="left:90.4%;top:44%;width:4.8%;height:42%"><span class="ov-box__label">NO HELMET</span></span>
+        <!-- A3: expanding cards. Each card is a tab: the active one expands (GSAP Flip), the others show a vertical label.
+             No JS: every card is open and stacked. Phones: vertical accordion, first card open. -->
+        <div class="xcards" data-xcards data-reveal-item>
+          <article class="xcard is-open" data-xcard="camera-ai">
+            <div class="xcard__heading"><button class="xcard__head" type="button" id="sol-x-camera-ai" aria-expanded="true" aria-controls="sol-panel-camera-ai">
+              <span class="xcard__num" aria-hidden="true">01</span>
+              <span class="xcard__icon" aria-hidden="true"><!-- @icon cctv --></span>
+              <span class="xcard__label">Camera AI</span>
+              <span class="xcard__chev" aria-hidden="true"></span>
+            </button></div>
+            <div class="xcard__body" id="sol-panel-camera-ai" role="region" aria-labelledby="sol-x-camera-ai">
+              <p class="xcard__domain" aria-hidden="true">01 · Camera AI</p>
+              <h3 class="h3-lg panel-lead" data-tab-item>Your existing cameras, now powered by AI. They understand what they see.</h3>
+              <div class="sol-visual sol-cam" data-tab-item>
+                <!-- Before/after comparison: drag the handle or use arrow keys. Before = plain feed, After = AI detection. -->
+                <div class="ba" data-ba style="--pos:58%">
+                  <div class="ba__after" aria-hidden="true">
+                    <div class="ba__layer">
+                      <img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" />
+                      <span class="ov-box ov-box--r ba__box" style="left:90.4%;top:44%;width:4.8%;height:42%"><span class="ov-box__label">NO HELMET</span></span>
+                    </div>
+                  </div>
+                  <div class="ba__before" aria-hidden="true">
+                    <div class="ba__layer"><img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" /></div>
+                  </div>
+                  <span class="ba__hud" aria-hidden="true"><i></i>CAM 04 · LIVE</span>
+                  <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
+                  <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+                  <div class="ba__handle" role="slider" tabindex="0" aria-label="Before and after comparison: plain camera feed versus AI detection" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="58% before, 42% after" aria-orientation="horizontal">
+                    <span class="ba__knob" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   </div>
                 </div>
-                <div class="ba__before" aria-hidden="true">
-                  <div class="ba__layer"><img src="images/industry.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" /></div>
+              </div>
+              <ol class="step-cards" role="list">
+                <li class="step-card rule-top" data-tab-item>
+                  <h4 class="step-card__title">Sense.</h4>
+                  <p>Every frame of live video is analyzed for relevant activity.</p>
+                </li>
+                <li class="step-card rule-top" data-tab-item>
+                  <h4 class="step-card__title">Understand.</h4>
+                  <p>Events, risks, and anomalies are detected in real time.</p>
+                </li>
+                <li class="step-card rule-top" data-tab-item>
+                  <h4 class="step-card__title">Act.</h4>
+                  <p>Alerts and actionable analytics are instantly delivered to your team.</p>
+                </li>
+              </ol>
+              <a class="btn btn--secondary sol-cta" href="#how-it-works-camera-ai" data-howto="camera-ai" data-tab-item><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            </div>
+          </article>
+          <article class="xcard" data-xcard="iot">
+            <div class="xcard__heading"><button class="xcard__head" type="button" id="sol-x-iot" aria-expanded="true" aria-controls="sol-panel-iot">
+              <span class="xcard__num" aria-hidden="true">02</span>
+              <span class="xcard__icon" aria-hidden="true"><!-- @icon fingerprint --></span>
+              <span class="xcard__label">IoT and Cybersecurity</span>
+              <span class="xcard__chev" aria-hidden="true"></span>
+            </button></div>
+            <div class="xcard__body" id="sol-panel-iot" role="region" aria-labelledby="sol-x-iot">
+              <p class="xcard__domain" aria-hidden="true">02 · IoT and Cybersecurity</p>
+              <h3 class="h3-lg panel-lead" data-tab-item>Key fob and USB token. Secure identities, control access, and protect digital transactions.</h3>
+              <div class="sol-visual sol-iot" data-tab-item aria-hidden="true">
+                <svg viewBox="0 0 640 300" role="presentation" focusable="false">
+                  <defs><linearGradient id="solScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#17191c"/></linearGradient></defs>
+                  <!-- laptop -->
+                  <rect x="372" y="58" width="220" height="146" rx="10" fill="#d6d2cc"/>
+                  <rect x="382" y="68" width="200" height="126" rx="4" fill="url(#solScreen)"/>
+                  <path d="M350 204h264l-14 18H364z" fill="#bdb7af"/>
+                  <circle cx="482" cy="122" r="26" fill="none" stroke="#e8622a" stroke-width="2.5" class="sol-iot__lock-ring"/>
+                  <rect x="471" y="120" width="22" height="17" rx="3" fill="#fff"/><path d="M475 120v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#fff" stroke-width="3"/>
+                  <rect x="452" y="160" width="60" height="6" rx="3" fill="#e8622a" opacity=".85"/>
+                  <!-- fob -->
+                  <rect x="58" y="44" width="92" height="92" rx="20" fill="#1d1d1d"/>
+                  <circle cx="104" cy="94" r="22" fill="#2c2c2c"/><circle cx="104" cy="94" r="14" fill="#cfcac3"/>
+                  <rect x="88" y="56" width="6" height="12" rx="3" fill="#e9e6e2"/><rect x="101" y="56" width="6" height="12" rx="3" fill="#e9e6e2"/><rect x="114" y="56" width="6" height="12" rx="3" fill="#e9e6e2"/>
+                  <rect x="148" y="70" width="5" height="22" rx="2" fill="#e8622a"/>
+                  <!-- usb token -->
+                  <rect x="56" y="200" width="118" height="44" rx="12" fill="#1d1d1d"/>
+                  <rect x="174" y="210" width="26" height="24" rx="3" fill="#bdb7af"/>
+                  <circle cx="86" cy="222" r="7" fill="#e8622a"/>
+                  <!-- links -->
+                  <path class="sol-iot__link sol-iot__link--ble" d="M154 92 C 250 92, 290 120, 372 124" fill="none"/>
+                  <path class="sol-iot__link" d="M200 222 C 270 222, 300 214, 362 212" fill="none"/>
+                  <g class="sol-iot__label"><rect x="236" y="78" width="52" height="24" rx="12" fill="#fff"/><text x="262" y="94.5" text-anchor="middle">BLE</text></g>
+                  <g class="sol-iot__label"><rect x="250" y="204" width="52" height="24" rx="12" fill="#fff"/><text x="276" y="220.5" text-anchor="middle">USB</text></g>
+                </svg>
+              </div>
+              <ol class="step-cards" role="list">
+                <li class="step-card rule-top" data-tab-item>
+                  <h4 class="step-card__title">Connect.</h4>
+                  <p>Attach the key fob or USB token to your computer via Bluetooth or USB.</p>
+                </li>
+                <li class="step-card rule-top" data-tab-item>
+                  <h4 class="step-card__title">Authenticate.</h4>
+                  <p>Use your fingerprint on the key fob or enter a secure PIN on the USB token to verify your identity.</p>
+                </li>
+                <li class="step-card rule-top" data-tab-item>
+                  <h4 class="step-card__title">Protect.</h4>
+                  <p>Create and use cryptographic keys within the secure element to sign, encrypt, and safeguard your sensitive data.</p>
+                </li>
+              </ol>
+              <a class="btn btn--secondary sol-cta" href="#how-it-works-iot" data-howto="iot" data-tab-item><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            </div>
+          </article>
+          <article class="xcard" data-xcard="enterprise-ai">
+            <div class="xcard__heading"><button class="xcard__head" type="button" id="sol-x-enterprise-ai" aria-expanded="true" aria-controls="sol-panel-enterprise-ai">
+              <span class="xcard__num" aria-hidden="true">03</span>
+              <span class="xcard__icon" aria-hidden="true"><!-- @icon file-text --></span>
+              <span class="xcard__label">Enterprise AI</span>
+              <span class="xcard__chev" aria-hidden="true"></span>
+            </button></div>
+            <div class="xcard__body" id="sol-panel-enterprise-ai" role="region" aria-labelledby="sol-x-enterprise-ai">
+              <p class="xcard__domain" aria-hidden="true">03 · Enterprise AI</p>
+              <h3 class="h3-lg panel-lead" data-tab-item>Your documents, read and checked by AI. A person signs off.</h3>
+              <div class="sol-visual sol-ent" data-tab-item aria-hidden="true">
+                <div class="sol-ent__card sol-ent__doc">
+                  <span class="sol-ent__label">Document</span>
+                  <span class="hv-bar" style="--w:90%"></span><span class="hv-bar hv-hl" style="--w:76%"></span><span class="hv-bar" style="--w:94%"></span>
+                  <span class="hv-bar hv-hl" style="--w:68%"></span><span class="hv-bar" style="--w:84%"></span><span class="hv-bar" style="--w:58%"></span>
                 </div>
-                <span class="ba__hud" aria-hidden="true"><i></i>CAM 04 · LIVE</span>
-                <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
-                <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
-                <div class="ba__handle" role="slider" tabindex="0" aria-label="Before and after comparison: plain camera feed versus AI detection" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="58% before, 42% after" aria-orientation="horizontal">
-                  <span class="ba__knob" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="sol-ent__arrow"><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="sol-ent__card sol-ent__fields">
+                  <span class="sol-ent__label">Extracted fields</span>
+                  <span class="sol-ent__field"><i style="--w:44%"></i><b style="--w:80%"></b></span>
+                  <span class="sol-ent__field"><i style="--w:36%"></i><b style="--w:62%"></b></span>
+                  <span class="sol-ent__field"><i style="--w:50%"></i><b style="--w:72%"></b></span>
+                </div>
+                <span class="sol-ent__arrow"><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="sol-ent__card sol-ent__review">
+                  <span class="sol-ent__label">Reviewer</span>
+                  <span class="hv-bar" style="--w:70%"></span><span class="hv-bar" style="--w:52%"></span>
+                  <span class="sol-ent__actions"><span class="hv-flow__btn hv-flow__btn--accept">Accept</span><span class="hv-flow__btn">Reject</span><span class="hv-flow__btn">Correct</span></span>
                 </div>
               </div>
+              <ol class="step-cards" role="list">
+                <li class="step-card rule-top" data-tab-item>
+                  <h4 class="step-card__title">Read.</h4>
+                  <p>Custom AI extracts what matters from your documents.</p>
+                </li>
+                <li class="step-card rule-top" data-tab-item>
+                  <h4 class="step-card__title">Check.</h4>
+                  <p>Results are validated against your policies and business rules.</p>
+                </li>
+                <li class="step-card rule-top" data-tab-item>
+                  <h4 class="step-card__title">Sign off.</h4>
+                  <p>Experts accept, reject, or correct results, each of which is linked to supporting evidence.</p>
+                </li>
+              </ol>
+              <a class="btn btn--secondary sol-cta" href="#how-it-works-enterprise-ai" data-howto="enterprise-ai" data-tab-item><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             </div>
-            <ol class="step-cards" role="list">
-              <li class="step-card rule-top" data-tab-item>
-                <h4 class="step-card__title">Sense.</h4>
-                <p>Every frame of live video is analyzed for relevant activity.</p>
-              </li>
-              <li class="step-card rule-top" data-tab-item>
-                <h4 class="step-card__title">Understand.</h4>
-                <p>Events, risks, and anomalies are detected in real time.</p>
-              </li>
-              <li class="step-card rule-top" data-tab-item>
-                <h4 class="step-card__title">Act.</h4>
-                <p>Alerts and actionable analytics are instantly delivered to your team.</p>
-              </li>
-            </ol>
-            <a class="btn btn--secondary sol-cta" href="#how-it-works-camera-ai" data-howto="camera-ai" data-tab-item><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            </div>
-            <div class="tabs__panel" role="tabpanel" id="sol-panel-iot" aria-labelledby="sol-tab-iot" tabindex="0">
-            <h3 class="h3-lg panel-lead" data-tab-item>Key fob and USB token. Secure identities, control access, and protect digital transactions.</h3>
-            <div class="sol-visual sol-iot" data-tab-item aria-hidden="true">
-              <svg viewBox="0 0 640 300" role="presentation" focusable="false">
-                <defs><linearGradient id="solScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#17191c"/></linearGradient></defs>
-                <!-- laptop -->
-                <rect x="372" y="58" width="220" height="146" rx="10" fill="#d6d2cc"/>
-                <rect x="382" y="68" width="200" height="126" rx="4" fill="url(#solScreen)"/>
-                <path d="M350 204h264l-14 18H364z" fill="#bdb7af"/>
-                <circle cx="482" cy="122" r="26" fill="none" stroke="#e8622a" stroke-width="2.5" class="sol-iot__lock-ring"/>
-                <rect x="471" y="120" width="22" height="17" rx="3" fill="#fff"/><path d="M475 120v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#fff" stroke-width="3"/>
-                <rect x="452" y="160" width="60" height="6" rx="3" fill="#e8622a" opacity=".85"/>
-                <!-- fob -->
-                <rect x="58" y="44" width="92" height="92" rx="20" fill="#1d1d1d"/>
-                <circle cx="104" cy="94" r="22" fill="#2c2c2c"/><circle cx="104" cy="94" r="14" fill="#cfcac3"/>
-                <rect x="88" y="56" width="6" height="12" rx="3" fill="#e9e6e2"/><rect x="101" y="56" width="6" height="12" rx="3" fill="#e9e6e2"/><rect x="114" y="56" width="6" height="12" rx="3" fill="#e9e6e2"/>
-                <rect x="148" y="70" width="5" height="22" rx="2" fill="#e8622a"/>
-                <!-- usb token -->
-                <rect x="56" y="200" width="118" height="44" rx="12" fill="#1d1d1d"/>
-                <rect x="174" y="210" width="26" height="24" rx="3" fill="#bdb7af"/>
-                <circle cx="86" cy="222" r="7" fill="#e8622a"/>
-                <!-- links -->
-                <path class="sol-iot__link sol-iot__link--ble" d="M154 92 C 250 92, 290 120, 372 124" fill="none"/>
-                <path class="sol-iot__link" d="M200 222 C 270 222, 300 214, 362 212" fill="none"/>
-                <g class="sol-iot__label"><rect x="236" y="78" width="52" height="24" rx="12" fill="#fff"/><text x="262" y="94.5" text-anchor="middle">BLE</text></g>
-                <g class="sol-iot__label"><rect x="250" y="204" width="52" height="24" rx="12" fill="#fff"/><text x="276" y="220.5" text-anchor="middle">USB</text></g>
-              </svg>
-            </div>
-            <ol class="step-cards" role="list">
-              <li class="step-card rule-top" data-tab-item>
-                <h4 class="step-card__title">Connect.</h4>
-                <p>Attach the key fob or USB token to your computer via Bluetooth or USB.</p>
-              </li>
-              <li class="step-card rule-top" data-tab-item>
-                <h4 class="step-card__title">Authenticate.</h4>
-                <p>Use your fingerprint on the key fob or enter a secure PIN on the USB token to verify your identity.</p>
-              </li>
-              <li class="step-card rule-top" data-tab-item>
-                <h4 class="step-card__title">Protect.</h4>
-                <p>Create and use cryptographic keys within the secure element to sign, encrypt, and safeguard your sensitive data.</p>
-              </li>
-            </ol>
-            <a class="btn btn--secondary sol-cta" href="#how-it-works-iot" data-howto="iot" data-tab-item><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            </div>
-            <div class="tabs__panel" role="tabpanel" id="sol-panel-enterprise-ai" aria-labelledby="sol-tab-enterprise-ai" tabindex="0">
-            <h3 class="h3-lg panel-lead" data-tab-item>Your documents, read and checked by AI. A person signs off.</h3>
-            <div class="sol-visual sol-ent" data-tab-item aria-hidden="true">
-              <div class="sol-ent__card sol-ent__doc">
-                <span class="sol-ent__label">Document</span>
-                <span class="hv-bar" style="--w:90%"></span><span class="hv-bar hv-hl" style="--w:76%"></span><span class="hv-bar" style="--w:94%"></span>
-                <span class="hv-bar hv-hl" style="--w:68%"></span><span class="hv-bar" style="--w:84%"></span><span class="hv-bar" style="--w:58%"></span>
-              </div>
-              <span class="sol-ent__arrow"><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <div class="sol-ent__card sol-ent__fields">
-                <span class="sol-ent__label">Extracted fields</span>
-                <span class="sol-ent__field"><i style="--w:44%"></i><b style="--w:80%"></b></span>
-                <span class="sol-ent__field"><i style="--w:36%"></i><b style="--w:62%"></b></span>
-                <span class="sol-ent__field"><i style="--w:50%"></i><b style="--w:72%"></b></span>
-              </div>
-              <span class="sol-ent__arrow"><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <div class="sol-ent__card sol-ent__review">
-                <span class="sol-ent__label">Reviewer</span>
-                <span class="hv-bar" style="--w:70%"></span><span class="hv-bar" style="--w:52%"></span>
-                <span class="sol-ent__actions"><span class="hv-flow__btn hv-flow__btn--accept">Accept</span><span class="hv-flow__btn">Reject</span><span class="hv-flow__btn">Correct</span></span>
-              </div>
-            </div>
-            <ol class="step-cards" role="list">
-              <li class="step-card rule-top" data-tab-item>
-                <h4 class="step-card__title">Read.</h4>
-                <p>Custom AI extracts what matters from your documents.</p>
-              </li>
-              <li class="step-card rule-top" data-tab-item>
-                <h4 class="step-card__title">Check.</h4>
-                <p>Results are validated against your policies and business rules.</p>
-              </li>
-              <li class="step-card rule-top" data-tab-item>
-                <h4 class="step-card__title">Sign off.</h4>
-                <p>Experts accept, reject, or correct results, each of which is linked to supporting evidence.</p>
-              </li>
-            </ol>
-            <a class="btn btn--secondary sol-cta" href="#how-it-works-enterprise-ai" data-howto="enterprise-ai" data-tab-item><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -699,13 +722,8 @@
     <section class="section section--white result section--centered" id="result" aria-labelledby="result-title" data-reveal>
       <div class="container">
         <h2 id="result-title" class="section-title" data-split>The result: Intelligent operations in motion.</h2>
-        <div class="tabs" id="result-tabs" data-tabs data-reveal-item>
-          <div class="tabs__list" role="tablist" aria-label="Result by service">
-            <span class="tabs__indicator" aria-hidden="true"></span>
-            <button class="tabs__tab" type="button" role="tab" id="res-tab-camera-ai" aria-controls="res-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
-            <button class="tabs__tab" type="button" role="tab" id="res-tab-iot" aria-controls="res-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT and Cybersecurity</button>
-            <button class="tabs__tab" type="button" role="tab" id="res-tab-enterprise-ai" aria-controls="res-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
-          </div>
+        <!-- A4: product thumbnail tabs. One large panel on top, three product thumbnails below (above the panel on phones). -->
+        <div class="tabs thumb-tabs" id="result-tabs" data-tabs data-reveal-item>
           <div class="tabs__panels">
             <div class="tabs__panel" role="tabpanel" id="res-panel-camera-ai" aria-labelledby="res-tab-camera-ai" tabindex="0">
             <div class="result__copy result__copy--center" data-tab-item>
@@ -895,6 +913,20 @@
             </div>
             </div>
           </div>
+          <div class="tabs__list thumb-tabs__list" role="tablist" aria-label="Result by service">
+            <button class="tabs__tab thumb-tab" type="button" role="tab" id="res-tab-camera-ai" aria-controls="res-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">
+              <span class="thumb-tab__media" aria-hidden="true"><picture><source type="image/avif" srcset="images/product/evira-device-480.avif" /><img src="images/product/evira-device-480.webp" alt="" width="480" height="448" loading="lazy" decoding="async" style="object-position:50% 50%" /></picture></span>
+              <span class="thumb-tab__text"><span class="thumb-tab__name">Camera AI</span><span class="thumb-tab__desc" aria-hidden="true">Your cameras + our AI layer = see how smart they can become.</span></span>
+            </button>
+            <button class="tabs__tab thumb-tab" type="button" role="tab" id="res-tab-iot" aria-controls="res-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">
+              <span class="thumb-tab__media" aria-hidden="true"><picture><source type="image/avif" srcset="images/hero-iot.avif" /><img src="images/hero-iot.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async" style="object-position:41% 60%" /></picture></span>
+              <span class="thumb-tab__text"><span class="thumb-tab__name">IoT and Cybersecurity</span><span class="thumb-tab__desc" aria-hidden="true">Modern infrastructure and operations demand security beyond passwords, cards, or basic biometrics.</span></span>
+            </button>
+            <button class="tabs__tab thumb-tab" type="button" role="tab" id="res-tab-enterprise-ai" aria-controls="res-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">
+              <span class="thumb-tab__media" aria-hidden="true"><picture><source type="image/avif" srcset="images/hero-enterprise-ai.avif" /><img src="images/hero-enterprise-ai.webp" alt="" width="1312" height="1199" loading="lazy" decoding="async" style="object-position:50% 50%" /></picture></span>
+              <span class="thumb-tab__text"><span class="thumb-tab__name">Enterprise AI</span><span class="thumb-tab__desc" aria-hidden="true">Show us your complex workflows. We will make them smarter.</span></span>
+            </button>
+          </div>
         </div>
 
         <div class="cta-band" data-reveal-item>
@@ -1044,168 +1076,152 @@
     <section class="section section--white faq section--centered" id="faqs" aria-labelledby="faq-title" data-reveal>
       <div class="container faq__inner">
         <h2 id="faq-title" class="section-title" data-split>FAQs</h2>
-        <div class="tabs" id="faq-tabs" data-tabs data-reveal-item>
-          <div class="tabs__list" role="tablist" aria-label="FAQ topic">
-            <span class="tabs__indicator" aria-hidden="true"></span>
-            <button class="tabs__tab" type="button" role="tab" id="faq-tab-camera-ai" aria-controls="faq-panel-camera-ai" aria-selected="true" data-tab-key="camera-ai">Camera AI</button>
-            <button class="tabs__tab" type="button" role="tab" id="faq-tab-iot" aria-controls="faq-panel-iot" aria-selected="false" tabindex="-1" data-tab-key="iot">IoT and Cybersecurity</button>
-            <button class="tabs__tab" type="button" role="tab" id="faq-tab-enterprise-ai" aria-controls="faq-panel-enterprise-ai" aria-selected="false" tabindex="-1" data-tab-key="enterprise-ai">Enterprise AI</button>
+        <!-- A5: no tabs. One accordion with three group headings; all 13 questions visible. JSON-LD unchanged. -->
+        <div class="faq-list faq-single faq-grouped" data-faq data-reveal-item>
+          <h3 class="faq-group" id="faq-group-camera-ai">Camera AI</h3>
+          <div class="faq-item is-open" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+                <span>Do I need to replace my CCTV cameras?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+              <p>No. EVIRA works with the IP cameras you already have. There is no need to replace any hardware or rewire your site, so you can add intelligence to your current setup without a major installation project.</p>
+            </div>
           </div>
-          <div class="tabs__panels">
-            <div class="tabs__panel" role="tabpanel" id="faq-panel-camera-ai" aria-labelledby="faq-tab-camera-ai" tabindex="0">
-            <div class="faq-list" data-faq>
-              <div class="faq-item is-open" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
-                    <span>Do I need to replace my CCTV cameras?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
-                  <p>No. EVIRA works with the IP cameras you already have. There is no need to replace any hardware or rewire your site, so you can add intelligence to your current setup without a major installation project.</p>
-                </div>
-              </div>
-              <div class="faq-item" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
-                    <span>Does it need internet?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
-                  <p>No. The AI models run directly on the device, so detection and alerting keep working even if your internet connection drops. Your security coverage does not depend on connectivity.</p>
-                </div>
-              </div>
-              <div class="faq-item" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
-                    <span>How long does the setup take?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
-                  <p>Setup is quick. The typical time from unboxing the device to your first detection is under 15 minutes.</p>
-                </div>
-              </div>
-              <div class="faq-item" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
-                    <span>How many cameras can one device handle?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
-                  <p>A single EVIRA device can handle 15 to 25 cameras, depending on your configuration. For example, if your site has 300 CCTV cameras, you will need roughly 15 to 20 devices. The exact number depends on factors such as camera resolution, frame rate, and the types of detection you need to run. After studying your site, our engineer will recommend the right number of EVIRA devices for your needs.</p>
-                </div>
-              </div>
-              <div class="faq-item" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
-                    <span>Where is our footage stored?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
-                  <p>Video is processed on site, so it is analyzed where it is captured. Clips and event history are kept in a central, auditable record, so you can review what happened and when, with a clear trail of access.</p>
-                </div>
-              </div>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+                <span>Does it need internet?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+              <p>No. The AI models run directly on the device, so detection and alerting keep working even if your internet connection drops. Your security coverage does not depend on connectivity.</p>
             </div>
+          </div>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+                <span>How long does the setup take?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+              <p>Setup is quick. The typical time from unboxing the device to your first detection is under 15 minutes.</p>
             </div>
-            <div class="tabs__panel" role="tabpanel" id="faq-panel-iot" aria-labelledby="faq-tab-iot" tabindex="0">
-            <div class="faq-list" data-faq>
-              <div class="faq-item is-open" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-6" aria-expanded="true" aria-controls="faq-a-6">
-                    <span>Where does my fingerprint go?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-6" role="region" aria-labelledby="faq-q-6">
-                  <p>Nowhere. Your fingerprint is matched on the device itself and is never uploaded to a server or the cloud, so your biometric data stays with you.</p>
-                </div>
-              </div>
-              <div class="faq-item" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
-                    <span>Can the keys be copied?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-7" role="region" aria-labelledby="faq-q-7">
-                  <p>No. The private key is generated inside the secure element, and it cannot be exported. Because the key never leaves the chip, it cannot be duplicated or extracted.</p>
-                </div>
-              </div>
-              <div class="faq-item" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
-                    <span>How does it connect?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-8" role="region" aria-labelledby="faq-q-8">
-                  <p>It depends on the device. The KeyFob connects over Bluetooth Low Energy, and the PKI token connects over USB-C.</p>
-                </div>
-              </div>
-              <div class="faq-item" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
-                    <span>Can you build a custom device?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-9" role="region" aria-labelledby="faq-q-9">
-                  <p>Yes. We build custom devices end to end, covering hardware, firmware, mechanical design and cloud, so one team can take you from concept to a working product.</p>
-                </div>
-              </div>
+          </div>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+                <span>How many cameras can one device handle?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+              <p>A single EVIRA device can handle 15 to 25 cameras, depending on your configuration. For example, if your site has 300 CCTV cameras, you will need roughly 15 to 20 devices. The exact number depends on factors such as camera resolution, frame rate, and the types of detection you need to run. After studying your site, our engineer will recommend the right number of EVIRA devices for your needs.</p>
             </div>
+          </div>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+                <span>Where is our footage stored?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
+              <p>Video is processed on site, so it is analyzed where it is captured. Clips and event history are kept in a central, auditable record, so you can review what happened and when, with a clear trail of access.</p>
             </div>
-            <div class="tabs__panel" role="tabpanel" id="faq-panel-enterprise-ai" aria-labelledby="faq-tab-enterprise-ai" tabindex="0">
-            <div class="faq-list" data-faq>
-              <div class="faq-item is-open" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-10" aria-expanded="true" aria-controls="faq-a-10">
-                    <span>Which processes suit AI automation?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-10" role="region" aria-labelledby="faq-q-10">
-                  <p>Processes that are document-heavy, rule-bound, and repetitive are the best fit. Common examples include claims, KYC, coding, contract review, and invoice processing, along with the workflows around them.</p>
-                </div>
-              </div>
-              <div class="faq-item" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-11" aria-expanded="false" aria-controls="faq-a-11">
-                    <span>Do we have to share our data with public AI platforms?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-11" role="region" aria-labelledby="faq-q-11">
-                  <p>Not necessarily. Solutions can run on-premises or in your private cloud, so your data can stay within your own environment and under your control.</p>
-                </div>
-              </div>
-              <div class="faq-item" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-12" aria-expanded="false" aria-controls="faq-a-12">
-                    <span>Does a person stay in the loop?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-12" role="region" aria-labelledby="faq-q-12">
-                  <p>Yes. Human experts review the AI’s output and can accept, reject or correct each result. Every result links back to its supporting evidence, so reviewers can verify it quickly and with confidence.</p>
-                </div>
-              </div>
-              <div class="faq-item" data-faq-item data-tab-item>
-                <h3 class="faq-item__q">
-                  <button class="faq-item__btn" type="button" id="faq-q-13" aria-expanded="false" aria-controls="faq-a-13">
-                    <span>Is it only for documents?</span>
-                    <span class="faq-item__icon" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="faq-item__a" id="faq-a-13" role="region" aria-labelledby="faq-q-13">
-                  <p>No. Documents are a common starting point, but the offering also includes AI agents, knowledge systems and workflow automation. You can begin with a document process and extend from there.</p>
-                </div>
-              </div>
+          </div>
+          <h3 class="faq-group" id="faq-group-iot">IoT &amp; Cybersecurity</h3>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+                <span>Where does my fingerprint go?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-6" role="region" aria-labelledby="faq-q-6">
+              <p>Nowhere. Your fingerprint is matched on the device itself and is never uploaded to a server or the cloud, so your biometric data stays with you.</p>
             </div>
+          </div>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+                <span>Can the keys be copied?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-7" role="region" aria-labelledby="faq-q-7">
+              <p>No. The private key is generated inside the secure element, and it cannot be exported. Because the key never leaves the chip, it cannot be duplicated or extracted.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+                <span>How does it connect?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-8" role="region" aria-labelledby="faq-q-8">
+              <p>It depends on the device. The KeyFob connects over Bluetooth Low Energy, and the PKI token connects over USB-C.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+                <span>Can you build a custom device?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-9" role="region" aria-labelledby="faq-q-9">
+              <p>Yes. We build custom devices end to end, covering hardware, firmware, mechanical design and cloud, so one team can take you from concept to a working product.</p>
+            </div>
+          </div>
+          <h3 class="faq-group" id="faq-group-enterprise-ai">Enterprise AI</h3>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+                <span>Which processes suit AI automation?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-10" role="region" aria-labelledby="faq-q-10">
+              <p>Processes that are document-heavy, rule-bound, and repetitive are the best fit. Common examples include claims, KYC, coding, contract review, and invoice processing, along with the workflows around them.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-11" aria-expanded="false" aria-controls="faq-a-11">
+                <span>Do we have to share our data with public AI platforms?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-11" role="region" aria-labelledby="faq-q-11">
+              <p>Not necessarily. Solutions can run on-premises or in your private cloud, so your data can stay within your own environment and under your control.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-12" aria-expanded="false" aria-controls="faq-a-12">
+                <span>Does a person stay in the loop?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-12" role="region" aria-labelledby="faq-q-12">
+              <p>Yes. Human experts review the AI’s output and can accept, reject or correct each result. Every result links back to its supporting evidence, so reviewers can verify it quickly and with confidence.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item data-tab-item>
+            <h4 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="faq-q-13" aria-expanded="false" aria-controls="faq-a-13">
+                <span>Is it only for documents?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h4>
+            <div class="faq-item__a" id="faq-a-13" role="region" aria-labelledby="faq-q-13">
+              <p>No. Documents are a common starting point, but the offering also includes AI agents, knowledge systems and workflow automation. You can begin with a document process and extend from there.</p>
             </div>
           </div>
         </div>

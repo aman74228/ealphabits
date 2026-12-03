@@ -32,7 +32,10 @@ export function initTabs(root) {
   const placeIndicator = (animate) => {
     if (!indicator) return;
     const tab = tabs[current];
-    const vars = { x: tab.offsetLeft - 4, width: tab.offsetWidth };
+    // Vertical tablists (aria-orientation=vertical, e.g. homepage "What we do") slide a bar up/down,
+    // unless CSS has turned the list into a horizontal pill row (phones): then fall back to x/width.
+    const vertical = list.getAttribute('aria-orientation') === 'vertical' && getComputedStyle(list).flexDirection !== 'row';
+    const vars = vertical ? { x: 0, y: tab.offsetTop, height: tab.offsetHeight, width: '' } : { y: 0, height: '', x: tab.offsetLeft - 4, width: tab.offsetWidth };
     if (animate && !prefersReducedMotion()) gsap.to(indicator, { ...vars, duration: 0.45, ease: 'power3.inOut' });
     else gsap.set(indicator, vars);
   };
