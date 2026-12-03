@@ -112,7 +112,7 @@
 .eai-closing__card .btn { margin-top: 6px; }
 
 /* Hero spacing on this page */
-.page-eai .split-hero__title { max-width: 16ch; }
+.service-page .split-hero__title { max-width: 16ch; }
 
 /* Narrow screens: cards never grow past their swipe slot; label pill stays one line but tighter */
 .card-row--swipe > *, .ind-card, .ind-card__top { min-width: 0; }
@@ -179,18 +179,18 @@
    Final pass: homepage rules applied to this page
    ========================================================================== */
 /* Body copy: 880px, 18px / 1.6 (≤3 lines) */
-.page-eai .section-head__intro { max-width: 880px; font-size: 18px; line-height: 1.6; text-wrap: wrap; }
-.page-eai .section-head h2 { max-width: 880px; }
+.service-page .section-head__intro { max-width: 880px; font-size: 18px; line-height: 1.6; text-wrap: wrap; }
+.service-page .section-head h2 { max-width: 880px; }
 /* S5 heading is long: a little smaller + wider so it sits on 2 lines */
 #eai-s5-title { max-width: 880px; font-size: min(var(--fs-h2), 2.75rem); }
 /* Card grids: no list styling, cards flush with the container edge */
-.page-eai .card-row, .page-eai .cap-grid, .page-eai .why__cards, .page-eai .tick-list, .page-eai .process__steps { list-style: none; margin-left: 0; padding-left: 0; }
-.page-eai .eai-band .cta-band { margin-top: 0; }
+.service-page .card-row, .service-page .cap-grid, .service-page .why__cards, .service-page .tick-list, .service-page .process__steps { list-style: none; margin-left: 0; padding-left: 0; }
+.service-page .eai-band .cta-band { margin-top: 0; }
 
 /* Card hover (S2 + S9 + S6): lift 4px, soft shadow, orange-tint border */
-.page-eai .icon-card, .page-eai .ind-card { transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out), border-color .4s var(--ease-out); }
+.service-page .icon-card, .service-page .ind-card { transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out), border-color .4s var(--ease-out); }
 @media (hover: hover) {
-  .page-eai .icon-card:hover, .page-eai .ind-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(19,19,19,.35); border-color: rgba(232,98,42,.35); }
+  .service-page .icon-card:hover, .service-page .ind-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(19,19,19,.35); border-color: rgba(232,98,42,.35); }
 }
 
 /* S2 hidden cost: 48px tiles, 20px titles, equal heights, closing callout */
@@ -209,12 +209,12 @@
 
 /* S3: faint big number behind the icon tile, consistent bullets */
 .cap-card { isolation: isolate; text-align: left; }
-.page-eai .tick-list { gap: 10px; }
-.page-eai .tick-list li { grid-template-columns: 16px 1fr; gap: 10px; line-height: 1.6; }
-.page-eai .tick-list__mark { display: flex; align-items: center; height: 1.6em; padding-top: 0; }   /* arrow centred on the first line */
+.service-page .tick-list { gap: 10px; }
+.service-page .tick-list li { grid-template-columns: 16px 1fr; gap: 10px; line-height: 1.6; }
+.service-page .tick-list__mark { display: flex; align-items: center; height: 1.6em; padding-top: 0; }   /* arrow centred on the first line */
 
 /* S5 heading + explorer left text alignment */
-.page-eai .step-panel { text-align: left; }
+.service-page .step-panel { text-align: left; }
 
 /* S6: pill + icon on one row, H3 ≤3 lines, equal heights */
 .ind-row { align-items: stretch; }
@@ -223,9 +223,9 @@
 .ind-card__title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* S8: 44px number circles, 20px titles */
-.page-eai .process__num { width: 44px; height: 44px; font-size: 14px; }
-.page-eai .process__title { font-size: 20px; }
-.page-eai .process__step { text-align: left; }
+.service-page .process__num { width: 44px; height: 44px; font-size: 14px; }
+.service-page .process__title { font-size: 20px; }
+.service-page .process__step { text-align: left; }
 
 /* S9: cards start level with the eyebrow */
 .why { align-items: start; }
@@ -251,12 +251,12 @@
 
 
 /* FAQs: 40px from the H2 to the first item */
-.page-eai .faq__inner > .section-title + .faq-list { margin-top: 40px; }
+.service-page .faq__inner > .section-title + .faq-list { margin-top: 40px; }
 
 /* ==========================================================================
    S5 step explorer: coded mini UI per step (animates on step change)
    ========================================================================== */
-.page-eai .step-status { display: grid; gap: 14px; justify-items: stretch; align-content: center; padding: 20px; min-height: 280px; background: var(--bg-cream); border: 1px solid var(--border-soft); border-style: solid; }
+.service-page .step-status { display: grid; gap: 14px; justify-items: stretch; align-content: center; padding: 20px; min-height: 280px; background: var(--bg-cream); border: 1px solid var(--border-soft); border-style: solid; }
 .step-status__text { display: inline-flex; align-items: center; gap: 8px; justify-self: center; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border-soft); font-size: 14px; font-weight: 600; color: var(--ink); }
 .step-status__dot { width: 8px; height: 8px; border-radius: 50%; background: #1E9E5A; box-shadow: 0 0 0 3px rgba(30,158,90,.15); }
 
@@ -335,14 +335,14 @@ html:not(.js) .mini__spin { opacity: 0; }
    Design fixes v2
    ========================================================================== */
 /* S3 cards: header row (eyebrow left, icon right, centred), 40px padding, fixed rhythm */
-.page-eai .cap-card { display: flex; flex-direction: column; gap: 0; padding: 28px; }
-@media (min-width: 768px) { .page-eai .cap-card { padding: 40px; } }
+.service-page .cap-card { display: flex; flex-direction: column; gap: 0; padding: 28px; }
+@media (min-width: 768px) { .service-page .cap-card { padding: 40px; } }
 .cap-card__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; }
 .cap-card__top .eyebrow { margin: 0; }
-.page-eai .cap-card__title { margin-top: 20px; }
-.page-eai .cap-card__lead { margin: 16px 0 0; }
-.page-eai .cap-card .tick-list { margin-top: 24px; gap: 12px; }
-.page-eai .ind-card .tick-list { gap: 12px; }
+.service-page .cap-card__title { margin-top: 20px; }
+.service-page .cap-card__lead { margin: 16px 0 0; }
+.service-page .cap-card .tick-list { margin-top: 24px; gap: 12px; }
+.service-page .ind-card .tick-list { gap: 12px; }
 
 /* S9: brief's H2 as a normal section H2, the H3 as a sub-heading */
 .why__title { max-width: 880px; }
@@ -354,7 +354,7 @@ html:not(.js) .mini__spin { opacity: 0; }
 .eai-closing__copy .kicker + .eai-closing__title { margin-top: var(--space-2); }
 
 /* Text blocks never wider than 880px */
-.page-eai .eai-closing__title, .page-eai .eai-closing__body { max-width: 880px; }
+.service-page .eai-closing__title, .service-page .eai-closing__body { max-width: 880px; }
 
 /* S10 card: 40px padding (28 mobile); button fills the card and wraps instead of overflowing */
 .eai-closing__card { padding: 28px; }
@@ -364,10 +364,10 @@ html:not(.js) .mini__spin { opacity: 0; }
 /* Swipe rows (phones): equal card heights */
 .card-row--swipe { align-items: stretch; }
 /* Step panel: ≥24px inner padding on phones */
-@media (max-width: 767px) { .page-eai .step-panel { padding: 24px; } }
+@media (max-width: 767px) { .service-page .step-panel { padding: 24px; } }
 /* FAQ list ≤ 880px, centred */
-.page-eai .faq-single { max-width: 880px; margin-inline: auto; }
+.service-page .faq-single { max-width: 880px; margin-inline: auto; }
 /* S5 sits on cream: solid tab backgrounds keep the step numbers at ≥4.5:1 */
-.page-eai .step-tab { background: #fff; }
-.page-eai .step-tab[aria-selected="true"] { background: #FCEDE6; }
-.page-eai .step-tab[aria-selected="true"] .step-tab__num { color: #A63D14; }
+.service-page .step-tab { background: #fff; }
+.service-page .step-tab[aria-selected="true"] { background: #FCEDE6; }
+.service-page .step-tab[aria-selected="true"] .step-tab__num { color: #A63D14; }

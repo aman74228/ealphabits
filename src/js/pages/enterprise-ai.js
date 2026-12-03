@@ -2,7 +2,7 @@
 // Uses only the shared motion presets (SPEC_SHARED §2). Reduced motion → static card.
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../motion.js';
 import { reveal, drawLine, float, pauseOffscreen } from '../motion/presets.js';
-import { scrollToTarget } from '../lenis.js';
+import { initScrollLinks } from '../components/scroll-links.js';
 
 function initWorkflowCard() {
   const card = document.querySelector('[data-wf]');
@@ -60,18 +60,6 @@ function initStaggers() {
   document.querySelectorAll('.cap-card').forEach((card) => reveal(card.querySelectorAll('.tick-list li'), { trigger: card, delay: 0.1 }));
   // S6: accent bars draw in
   document.querySelectorAll('.ind-row').forEach((row) => drawLine(row.querySelectorAll('.ind-card__accent'), { trigger: row, delay: 0.1 }));
-}
-
-// "See how it works" → smooth scroll to the step explorer, then move focus there
-function initScrollLinks() {
-  document.querySelectorAll('[data-scroll-to]').forEach((a) => a.addEventListener('click', (e) => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-    scrollToTarget(target, { onComplete: () => target.focus({ preventScroll: true }) });
-    history.replaceState(null, '', a.getAttribute('href'));
-  }));
 }
 
 initScrollLinks();

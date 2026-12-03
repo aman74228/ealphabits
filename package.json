@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:file": "PAGE=index.html vite build --config vite.single.config.js && PAGE=enterprise-ai-automation.html vite build --config vite.single.config.js",
+    "build:file": "PAGE=index.html vite build --config vite.single.config.js && PAGE=enterprise-ai-automation.html vite build --config vite.single.config.js && PAGE=iot-services.html vite build --config vite.single.config.js",
     "preview": "vite preview",
     "images": "node scripts/optimize-images.mjs && node scripts/stock-images.mjs",
     "images:stock": "node scripts/stock-images.mjs"

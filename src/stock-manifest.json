@@ -1,13 +1,125 @@
 {
   "_readme": "Stock image manifest. Replace a file in assets-src/stock/ with the same name and run `npm run images`; all sizes regenerate. `position` = CSS object-position (focal point). `sizes` = output widths. Sources and licences: deliverables/IMAGE_SOURCES.md",
-  "hero-1-detections": { "position": "35% 50%", "sizes": [768, 1280, 1920, 2560], "alt": "" },
-  "hero-2-access": { "position": "30% 50%", "sizes": [768, 1280, 1920, 2560], "alt": "" },
-  "hero-3-documentation": { "position": "30% 45%", "sizes": [768, 1280, 1920, 2560], "alt": "" },
-  "hero-4-workflows": { "position": "40% 50%", "sizes": [768, 1280, 1920, 2560], "alt": "" },
-  "wwd-gloves-rig": { "position": "35% 45%", "sizes": [480, 960], "alt": "" },
-  "wwd-fire-bay": { "position": "50% 50%", "sizes": [480, 960], "alt": "" },
-  "wwd-anpr-gate": { "position": "62% 60%", "sizes": [480, 960], "alt": "" },
-  "wwd-perimeter": { "position": "50% 50%", "sizes": [480, 960], "alt": "" },
-  "team-lab-banner": { "position": "50% 45%", "sizes": [768, 1280, 1920, 2560], "alt": "" },
-  "team-support": { "position": "50% 35%", "sizes": [480, 960], "alt": "" }
+  "hero-1-detections": {
+    "position": "35% 50%",
+    "sizes": [
+      768,
+      1280,
+      1920,
+      2560
+    ],
+    "alt": ""
+  },
+  "hero-2-access": {
+    "position": "30% 50%",
+    "sizes": [
+      768,
+      1280,
+      1920,
+      2560
+    ],
+    "alt": ""
+  },
+  "hero-3-documentation": {
+    "position": "30% 45%",
+    "sizes": [
+      768,
+      1280,
+      1920,
+      2560
+    ],
+    "alt": ""
+  },
+  "hero-4-workflows": {
+    "position": "40% 50%",
+    "sizes": [
+      768,
+      1280,
+      1920,
+      2560
+    ],
+    "alt": ""
+  },
+  "wwd-gloves-rig": {
+    "position": "35% 45%",
+    "sizes": [
+      480,
+      960
+    ],
+    "alt": ""
+  },
+  "wwd-fire-bay": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      960
+    ],
+    "alt": ""
+  },
+  "wwd-anpr-gate": {
+    "position": "62% 60%",
+    "sizes": [
+      480,
+      960
+    ],
+    "alt": ""
+  },
+  "wwd-perimeter": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      960
+    ],
+    "alt": ""
+  },
+  "team-lab-banner": {
+    "position": "50% 45%",
+    "sizes": [
+      768,
+      1280,
+      1920,
+      2560
+    ],
+    "alt": ""
+  },
+  "team-support": {
+    "position": "50% 35%",
+    "sizes": [
+      480,
+      960
+    ],
+    "alt": ""
+  },
+  "iot-tab-hardware": {
+    "position": "50% 50%",
+    "sizes": [
+      640,
+      1280
+    ],
+    "alt": "Close-up of a printed circuit board with chips and components"
+  },
+  "iot-tab-firmware": {
+    "position": "28% 50%",
+    "sizes": [
+      640,
+      1280
+    ],
+    "alt": "Source code on a dark editor screen"
+  },
+  "iot-tab-enclosure": {
+    "position": "45% 55%",
+    "sizes": [
+      640,
+      1280
+    ],
+    "alt": "3D printer beside printed prototype parts and a laptop showing a 3D model"
+  },
+  "iot-tab-experience": {
+    "position": "55% 40%",
+    "sizes": [
+      640,
+      1280
+    ],
+    "alt": "Hand holding a phone with a device app open, a laptop in the background"
+  }
 }

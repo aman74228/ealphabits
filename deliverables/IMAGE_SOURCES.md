@@ -21,7 +21,15 @@ Stock photos used until the client supplies real ones. **All are from Unsplash**
 | `wwd-perimeter.jpg` | Home › What we do › Camera AI › Power and critical sites card | Wall of CCTV cameras: `https://images.unsplash.com/photo-1557597774-9d273605dfa9` | to confirm* | Unsplash License | ≥1200×900; perimeter fence at night with camera |
 | `team-lab-banner.jpg` | Home › One company, one team › banner | Engineer at a hardware lab workstation: `https://images.unsplash.com/photo-1581091226825-a6a2a5aee158` | to confirm* | Unsplash License | ≥2400×800; E-Alphabits lab in Ahmedabad |
 | `team-support.jpg` | Home › One company, one team › SUPPORT card | Engineers working at laptops around a table: `https://images.unsplash.com/photo-1522071820081-009f0129c71c` | to confirm* | Unsplash License | ≥1200×900; E-Alphabits engineering team |
+| `iot-tab-hardware.jpg` | IoT › What we build › 01 Hardware engineering (tab image, 16:9) | PCB macro, dark: `https://images.unsplash.com/photo-1518770660439-4636190af475` | to confirm* | Unsplash License | ≥1600×900; an E-Alphabits PCB / board under test |
+| `iot-tab-firmware.jpg` | IoT › What we build › 02 Software and firmware engineering | Code on a dark editor: `https://images.unsplash.com/photo-1515879218367-8466d910aaa4` | to confirm* | Unsplash License | ≥1600×900; firmware on screen next to a dev board (no brand marks) |
+| `iot-tab-enclosure.jpg` | IoT › What we build › 03 Enclosure engineering | 3D printer, printed parts, CAD on laptop: `https://images.unsplash.com/photo-1563520239648-a24e51d4b570` | to confirm* | Unsplash License | ≥1600×900; an E-Alphabits enclosure prototype or CAD render |
+| `iot-tab-experience.jpg` | IoT › What we build › 04 Experience engineering | Phone app in hand, laptop behind: `https://images.unsplash.com/photo-1551650975-87deedd944c3` | to confirm* | Unsplash License | ≥1600×900; the client's own device app + dashboard |
 
 \* The Unsplash photo pages sit behind a bot check from the build environment, so the photographer names could not be read automatically. Open each source URL in a browser to see the photo page and photographer. Credit is optional under the Unsplash License.
 
 Not stock (kept as product images): key fob / PKI token (`hero-iot`, `what-we-do-iot`, `innovated-iot`), EVIRA device crop, enterprise AI visuals, client logos, certification badges, Hardik Kamothi photo.
+
+### IoT page: not stock
+- **Biometric key fob** (S5): the existing E-Alphabits fob image (`assets-src/images/hero-iot.png`, originally `hero-section-iot-cyber-security.png`). TODO(client): Ratna's product photo.
+- **USB PKI token** (S5): a coded, unbranded render (inline SVG). No unbranded USB security-key photo was found on Unsplash's open CDN; any Unsplash photo can replace it (add it to `src/stock-manifest.json` as `iot-usb-token`). TODO(client): Ratna's product photo.
