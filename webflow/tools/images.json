@@ -1,0 +1,474 @@
+[
+ {
+  "src": "images/stock/hero-1-detections-1920.webp",
+  "file": "public/images/stock/hero-1-detections-1920.webp",
+  "alt": "",
+  "bytes": 69582,
+  "md5": "74bd2699634cc54e3d0d55550944af77",
+  "name": "hero-1-detections-1920.webp"
+ },
+ {
+  "src": "images/stock/wwd-gloves-rig-480.webp",
+  "file": "public/images/stock/wwd-gloves-rig-480.webp",
+  "alt": "",
+  "bytes": 22664,
+  "md5": "db647f604a51fa9864b33a121ba58db1",
+  "name": "wwd-gloves-rig-480.webp"
+ },
+ {
+  "src": "images/stock/wwd-fire-bay-480.webp",
+  "file": "public/images/stock/wwd-fire-bay-480.webp",
+  "alt": "",
+  "bytes": 28544,
+  "md5": "e8d64eb8f12d1f49cf4fa543a2f927bb",
+  "name": "wwd-fire-bay-480.webp"
+ },
+ {
+  "src": "images/stock/wwd-anpr-gate-480.webp",
+  "file": "public/images/stock/wwd-anpr-gate-480.webp",
+  "alt": "",
+  "bytes": 9488,
+  "md5": "275d3969e2e9348a5e3e6fdd16d1ed7e",
+  "name": "wwd-anpr-gate-480.webp"
+ },
+ {
+  "src": "images/stock/wwd-perimeter-480.webp",
+  "file": "public/images/stock/wwd-perimeter-480.webp",
+  "alt": "",
+  "bytes": 24082,
+  "md5": "351ac6af84d78c7732641b86da6cd238",
+  "name": "wwd-perimeter-480.webp"
+ },
+ {
+  "src": "images/what-we-do-iot.webp",
+  "file": "public/images/what-we-do-iot.webp",
+  "alt": "",
+  "bytes": 50164,
+  "md5": "33adee2a4fdcbe687b7a1d1ea715451c",
+  "name": "what-we-do-iot.webp"
+ },
+ {
+  "src": "images/hero-iot.webp",
+  "file": "public/images/hero-iot.webp",
+  "alt": "",
+  "bytes": 38540,
+  "md5": "c7559cb41ae9250d1ae8def958e46073",
+  "name": "hero-iot.webp"
+ },
+ {
+  "src": "images/innovated-iot.webp",
+  "file": "public/images/innovated-iot.webp",
+  "alt": "",
+  "bytes": 25096,
+  "md5": "62658f58cfbe7cdc6a0eafa2211ec34b",
+  "name": "innovated-iot.webp"
+ },
+ {
+  "src": "images/innovated-enterprise-ai.webp",
+  "file": "public/images/innovated-enterprise-ai.webp",
+  "alt": "",
+  "bytes": 42748,
+  "md5": "922825bf2efe8540c0d2713616f03ef2",
+  "name": "innovated-enterprise-ai.webp"
+ },
+ {
+  "src": "images/what-we-do-enterprise-ai.webp",
+  "file": "public/images/what-we-do-enterprise-ai.webp",
+  "alt": "",
+  "bytes": 60438,
+  "md5": "82677b6e3f21b35ed88f2b2762996325",
+  "name": "what-we-do-enterprise-ai.webp"
+ },
+ {
+  "src": "images/hero-enterprise-ai.webp",
+  "file": "public/images/hero-enterprise-ai.webp",
+  "alt": "",
+  "bytes": 60652,
+  "md5": "bc1bd17e50f17d86ed7a6f300854fff5",
+  "name": "hero-enterprise-ai.webp"
+ },
+ {
+  "src": "images/stock/prob-camera-ai-640.webp",
+  "file": "public/images/stock/prob-camera-ai-640.webp",
+  "alt": "",
+  "bytes": 34670,
+  "md5": "deb4e6846342599af1f32a028c45241c",
+  "name": "prob-camera-ai-640.webp"
+ },
+ {
+  "src": "images/stock/prob-iot-640.webp",
+  "file": "public/images/stock/prob-iot-640.webp",
+  "alt": "",
+  "bytes": 9268,
+  "md5": "1e2f7c700637c2c93390abcc0163613e",
+  "name": "prob-iot-640.webp"
+ },
+ {
+  "src": "images/stock/prob-enterprise-ai-640.webp",
+  "file": "public/images/stock/prob-enterprise-ai-640.webp",
+  "alt": "",
+  "bytes": 18772,
+  "md5": "5f6e557939961f9f09c5b22396e2245d",
+  "name": "prob-enterprise-ai-640.webp"
+ },
+ {
+  "src": "images/solution/xcard-camera-ai.webp",
+  "file": "public/images/solution/xcard-camera-ai.webp",
+  "alt": "",
+  "bytes": 23666,
+  "md5": "b9706660231f71a00834407ab60f4df4",
+  "name": "xcard-camera-ai.webp"
+ },
+ {
+  "src": "images/solution/xcard-iot.webp",
+  "file": "public/images/solution/xcard-iot.webp",
+  "alt": "",
+  "bytes": 13836,
+  "md5": "8d493f1a0bb25c72a3eca6ac75cf5fef",
+  "name": "xcard-iot.webp"
+ },
+ {
+  "src": "images/solution/xcard-enterprise-ai.webp",
+  "file": "public/images/solution/xcard-enterprise-ai.webp",
+  "alt": "",
+  "bytes": 12290,
+  "md5": "7f077a3170ff6ba3b208b7505dc6e239",
+  "name": "xcard-enterprise-ai.webp"
+ },
+ {
+  "src": "images/product/evira-device-480.webp",
+  "file": "public/images/product/evira-device-480.webp",
+  "alt": "",
+  "bytes": 8830,
+  "md5": "71532b5f3d06a935217ec8ec5993a372",
+  "name": "evira-device-480.webp"
+ },
+ {
+  "src": "images/stock/team-lab-banner-768.webp",
+  "file": "public/images/stock/team-lab-banner-768.webp",
+  "alt": "",
+  "bytes": 61180,
+  "md5": "530170eb4a39c49a6aa2b3f95be16e4d",
+  "name": "team-lab-banner-768.webp"
+ },
+ {
+  "src": "images/what-we-do-camera-ai.webp",
+  "file": "public/images/what-we-do-camera-ai.webp",
+  "alt": "",
+  "bytes": 41544,
+  "md5": "c5e77ee375cd22181a9081f3ad259541",
+  "name": "what-we-do-camera-ai.webp"
+ },
+ {
+  "src": "images/stock/team-support-480.webp",
+  "file": "public/images/stock/team-support-480.webp",
+  "alt": "",
+  "bytes": 18198,
+  "md5": "4b4894cf3d0a97add9489587d57af805",
+  "name": "team-support-480.webp"
+ },
+ {
+  "src": "images/blog/blog-1.webp",
+  "file": "public/images/blog/blog-1.webp",
+  "alt": "",
+  "bytes": 8642,
+  "md5": "1ed9fb84661e59788e4f93d4f25ae83f",
+  "name": "blog-1.webp"
+ },
+ {
+  "src": "images/blog/blog-2.webp",
+  "file": "public/images/blog/blog-2.webp",
+  "alt": "",
+  "bytes": 12230,
+  "md5": "b72ca4e15933d9945460e4a48af25713",
+  "name": "blog-2.webp"
+ },
+ {
+  "src": "images/blog/blog-3.webp",
+  "file": "public/images/blog/blog-3.webp",
+  "alt": "",
+  "bytes": 22918,
+  "md5": "379c6fadcaef53bf80f9bd6503aaa0da",
+  "name": "blog-3.webp"
+ },
+ {
+  "src": "images/clients/zylitix.webp",
+  "file": "public/images/clients/zylitix.webp",
+  "alt": "Zylitix",
+  "bytes": 5976,
+  "md5": "53bced9242bd5f05b7600ab1626a769a",
+  "name": "zylitix.webp"
+ },
+ {
+  "src": "images/clients/ucs.webp",
+  "file": "public/images/clients/ucs.webp",
+  "alt": "Unique Computer Systems LLC",
+  "bytes": 14186,
+  "md5": "831b36ebe40dbeae87f55c32debf3415",
+  "name": "ucs.webp"
+ },
+ {
+  "src": "images/clients/sundaramtech.webp",
+  "file": "public/images/clients/sundaramtech.webp",
+  "alt": "Sundaram Technologies",
+  "bytes": 24512,
+  "md5": "2a3263e938990359eb5f38b7e2127e2c",
+  "name": "sundaramtech.webp"
+ },
+ {
+  "src": "images/clients/flo-mobility.webp",
+  "file": "public/images/clients/flo-mobility.webp",
+  "alt": "Flo Mobility",
+  "bytes": 14146,
+  "md5": "571bf468f57be6e4a64dcd22b8db1c85",
+  "name": "flo-mobility.webp"
+ },
+ {
+  "src": "images/clients/graciasit.webp",
+  "file": "public/images/clients/graciasit.webp",
+  "alt": "Gracias IT",
+  "bytes": 3102,
+  "md5": "e09b13a77bc521b7f5771f73ff98b60e",
+  "name": "graciasit.webp"
+ },
+ {
+  "src": "images/clients/guhilot.webp",
+  "file": "public/images/clients/guhilot.webp",
+  "alt": "Guhilot",
+  "bytes": 7324,
+  "md5": "0744b12f5177583ccf435703117e4b1f",
+  "name": "guhilot.webp"
+ },
+ {
+  "src": "images/clients/heliumlearn.webp",
+  "file": "public/images/clients/heliumlearn.webp",
+  "alt": "HeliumLearn",
+  "bytes": 3502,
+  "md5": "2d3aacc9c080fc38aefb286de7c31bd9",
+  "name": "heliumlearn.webp"
+ },
+ {
+  "src": "images/clients/ntc.webp",
+  "file": "public/images/clients/ntc.webp",
+  "alt": "NTC",
+  "bytes": 4830,
+  "md5": "ddcc27cecc290880b038fd99de86c46c",
+  "name": "ntc.webp"
+ },
+ {
+  "src": "images/clients/kms.webp",
+  "file": "public/images/clients/kms.webp",
+  "alt": "KMS",
+  "bytes": 3686,
+  "md5": "093a875ebe06fb3f06987121abaab636",
+  "name": "kms.webp"
+ },
+ {
+  "src": "images/clients/jprwebs.webp",
+  "file": "public/images/clients/jprwebs.webp",
+  "alt": "JPR Webs",
+  "bytes": 4062,
+  "md5": "122547a56b79a1100b25eaea63a6bf77",
+  "name": "jprwebs.webp"
+ },
+ {
+  "src": "images/clients/jisa-softtech.webp",
+  "file": "public/images/clients/jisa-softtech.webp",
+  "alt": "Jisa Softtech",
+  "bytes": 5032,
+  "md5": "ad29b80eea9eda3ccac3c02be49ba83c",
+  "name": "jisa-softtech.webp"
+ },
+ {
+  "src": "images/clients/impact-tech-lab.webp",
+  "file": "public/images/clients/impact-tech-lab.webp",
+  "alt": "Impact Tech Lab",
+  "bytes": 3124,
+  "md5": "2e0f13952c91cec6f18c68ee1f89c414",
+  "name": "impact-tech-lab.webp"
+ },
+ {
+  "src": "images/clients/manektech.webp",
+  "file": "public/images/clients/manektech.webp",
+  "alt": "ManekTech",
+  "bytes": 3514,
+  "md5": "694251db39fcf495c8564975a844a65d",
+  "name": "manektech.webp"
+ },
+ {
+  "src": "images/clients/grannydr.webp",
+  "file": "public/images/clients/grannydr.webp",
+  "alt": "GrannyDr",
+  "bytes": 20804,
+  "md5": "855f2bc0f9fe8cbf7450b0e6b5fe30f8",
+  "name": "grannydr.webp"
+ },
+ {
+  "src": "images/industry.webp",
+  "file": "public/images/industry.webp",
+  "alt": "",
+  "bytes": 104784,
+  "md5": "2e4ca7e3ba7eda18061e34b25c1211a3",
+  "name": "industry.webp"
+ },
+ {
+  "src": "images/certs/nvidia-inception.webp",
+  "file": "public/images/certs/nvidia-inception.webp",
+  "alt": "NVIDIA Inception Program logo",
+  "bytes": 7960,
+  "md5": "eedd637f85ea19e0425a202f63a423bf",
+  "name": "nvidia-inception.webp"
+ },
+ {
+  "src": "images/certs/startup-india.webp",
+  "file": "public/images/certs/startup-india.webp",
+  "alt": "Startup India logo",
+  "bytes": 11186,
+  "md5": "511c946855337261c0d77a52b75889f8",
+  "name": "startup-india.webp"
+ },
+ {
+  "src": "images/certs/iso-27001.webp",
+  "file": "public/images/certs/iso-27001.webp",
+  "alt": "ISO 27001 certification badge",
+  "bytes": 22804,
+  "md5": "61332a636287efbec6b602058bb62691",
+  "name": "iso-27001.webp"
+ },
+ {
+  "src": "images/certs/istqb.webp",
+  "file": "public/images/certs/istqb.webp",
+  "alt": "ISTQB logo",
+  "bytes": 5720,
+  "md5": "19ff992b724be8d08093899dd2717e13",
+  "name": "istqb.webp"
+ },
+ {
+  "src": "images/certs/devops.webp",
+  "file": "public/images/certs/devops.webp",
+  "alt": "DevOps certified badge",
+  "bytes": 16622,
+  "md5": "8522912ef717cce8971e0d80709ed8c5",
+  "name": "devops.webp"
+ },
+ {
+  "src": "images/stock/hero-2-access-1920.webp",
+  "file": "public/images/stock/hero-2-access-1920.webp",
+  "alt": "",
+  "bytes": 283478,
+  "md5": "fc73b879242f98ac39982e7cd12da5bb",
+  "name": "hero-2-access-1920.webp"
+ },
+ {
+  "src": "images/stock/hero-3-documentation-1920.webp",
+  "file": "public/images/stock/hero-3-documentation-1920.webp",
+  "alt": "",
+  "bytes": 56990,
+  "md5": "2a4ffadfba012e674cd0de39f5e554d9",
+  "name": "hero-3-documentation-1920.webp"
+ },
+ {
+  "src": "images/stock/hero-4-workflows-1920.webp",
+  "file": "public/images/stock/hero-4-workflows-1920.webp",
+  "alt": "",
+  "bytes": 62468,
+  "md5": "8ab3604d0a5190574def0acb23990db2",
+  "name": "hero-4-workflows-1920.webp"
+ },
+ {
+  "src": "images/logo-black.svg",
+  "file": "public/images/logo-black.svg",
+  "alt": "",
+  "bytes": 13599,
+  "md5": "a1abfcaddd94966111f3095707b24ad7",
+  "name": "logo-black.svg"
+ },
+ {
+  "src": "images/logo-ealphabits.webp",
+  "file": "public/images/logo-ealphabits.webp",
+  "alt": "",
+  "bytes": 28648,
+  "md5": "4725b4f51560e7146cd3a8c886c4270f",
+  "name": "logo-ealphabits.webp"
+ },
+ {
+  "src": "images/stock/wwd-gloves-rig-960.webp",
+  "file": "public/images/stock/wwd-gloves-rig-960.webp",
+  "alt": "",
+  "bytes": 54744,
+  "md5": "466ba64a9e571bd2230baea2e9c8c028",
+  "name": "wwd-gloves-rig-960.webp"
+ },
+ {
+  "src": "images/stock/wwd-fire-bay-960.webp",
+  "file": "public/images/stock/wwd-fire-bay-960.webp",
+  "alt": "",
+  "bytes": 79884,
+  "md5": "46a4a95be87f1f1441a41923c63c562b",
+  "name": "wwd-fire-bay-960.webp"
+ },
+ {
+  "src": "images/stock/wwd-anpr-gate-960.webp",
+  "file": "public/images/stock/wwd-anpr-gate-960.webp",
+  "alt": "",
+  "bytes": 29580,
+  "md5": "316b1fcf3da6a0cc6002d2d43e4baa29",
+  "name": "wwd-anpr-gate-960.webp"
+ },
+ {
+  "src": "images/stock/wwd-perimeter-960.webp",
+  "file": "public/images/stock/wwd-perimeter-960.webp",
+  "alt": "",
+  "bytes": 74304,
+  "md5": "1eb4970c37903765bb62d27320972ba8",
+  "name": "wwd-perimeter-960.webp"
+ },
+ {
+  "src": "images/stock/prob-camera-ai-1280.webp",
+  "file": "public/images/stock/prob-camera-ai-1280.webp",
+  "alt": "",
+  "bytes": 95876,
+  "md5": "81ee2caa1880358b5430f61166c219e4",
+  "name": "prob-camera-ai-1280.webp"
+ },
+ {
+  "src": "images/stock/prob-iot-1280.webp",
+  "file": "public/images/stock/prob-iot-1280.webp",
+  "alt": "",
+  "bytes": 21410,
+  "md5": "5595d676efd402946cb4127387b6e515",
+  "name": "prob-iot-1280.webp"
+ },
+ {
+  "src": "images/stock/prob-enterprise-ai-1280.webp",
+  "file": "public/images/stock/prob-enterprise-ai-1280.webp",
+  "alt": "",
+  "bytes": 53916,
+  "md5": "294f842ad32b4a28d6ee30a7ef331c43",
+  "name": "prob-enterprise-ai-1280.webp"
+ },
+ {
+  "src": "images/product/evira-device-960.webp",
+  "file": "public/images/product/evira-device-960.webp",
+  "alt": "",
+  "bytes": 20970,
+  "md5": "d54b78bf93752dc777906d7f1840ca13",
+  "name": "evira-device-960.webp"
+ },
+ {
+  "src": "images/stock/team-lab-banner-2560.webp",
+  "file": "public/images/stock/team-lab-banner-2560.webp",
+  "alt": "",
+  "bytes": 290980,
+  "md5": "c28b6fe7c1de86bdd4546d3d4b9e7805",
+  "name": "team-lab-banner-2560.webp"
+ },
+ {
+  "src": "images/stock/team-support-960.webp",
+  "file": "public/images/stock/team-support-960.webp",
+  "alt": "",
+  "bytes": 45306,
+  "md5": "817d8d386cc179a7e9ad1e93b9520190",
+  "name": "team-support-960.webp"
+ }
+]

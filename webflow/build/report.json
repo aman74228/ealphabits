@@ -1,0 +1,281 @@
+{
+ "manifest": [
+  {
+   "file": "webflow/build/00-header.json",
+   "name": "header",
+   "html": 6257,
+   "css": 4776,
+   "classes": 24
+  },
+  {
+   "file": "webflow/build/01-hero.json",
+   "name": "hero",
+   "html": 8564,
+   "css": 5589,
+   "classes": 44
+  },
+  {
+   "file": "webflow/build/02-logos.json",
+   "name": "logos",
+   "html": 3235,
+   "css": 567,
+   "classes": 7
+  },
+  {
+   "file": "webflow/build/03-what-we-do.json",
+   "name": "what-we-do",
+   "html": 16859,
+   "css": 8416,
+   "classes": 61
+  },
+  {
+   "file": "webflow/build/04-problem.json",
+   "name": "problem",
+   "html": 6816,
+   "css": 2241,
+   "classes": 17
+  },
+  {
+   "file": "webflow/build/05-solution.json",
+   "name": "solution",
+   "html": 15956,
+   "css": 5480,
+   "classes": 59
+  },
+  {
+   "file": "webflow/build/06-certifications.json",
+   "name": "certifications",
+   "html": 2317,
+   "css": 987,
+   "classes": 8
+  },
+  {
+   "file": "webflow/build/07-result.json",
+   "name": "result",
+   "html": 35286,
+   "css": 9774,
+   "classes": 96
+  },
+  {
+   "file": "webflow/build/08-one-team.json",
+   "name": "one-team",
+   "html": 5338,
+   "css": 3335,
+   "classes": 19
+  },
+  {
+   "file": "webflow/build/09-fit-check.json",
+   "name": "fit-check",
+   "html": 4703,
+   "css": 952,
+   "classes": 11
+  },
+  {
+   "file": "webflow/build/10-insights.json",
+   "name": "insights",
+   "html": 3770,
+   "css": 2033,
+   "classes": 12
+  },
+  {
+   "file": "webflow/build/11-faqs.json",
+   "name": "faqs",
+   "html": 11932,
+   "css": 1093,
+   "classes": 10
+  },
+  {
+   "file": "webflow/build/12-contact.json",
+   "name": "contact",
+   "html": 8698,
+   "css": 5493,
+   "classes": 53
+  },
+  {
+   "file": "webflow/build/13-footer.json",
+   "name": "footer",
+   "html": 3316,
+   "css": 1773,
+   "classes": 15
+  },
+  {
+   "file": "webflow/build/14-booking-modal.json",
+   "name": "booking-modal",
+   "html": 9027,
+   "css": 1245,
+   "classes": 7
+  },
+  {
+   "file": "webflow/build/15-video-modal.json",
+   "name": "video-modal",
+   "html": 576,
+   "css": 247,
+   "classes": 3
+  }
+ ],
+ "varTokens": [
+  [
+   "--bg-cream",
+   "#EFEDEB"
+  ],
+  [
+   "--bg-white",
+   "#FFFFFF"
+  ],
+  [
+   "--bg-soft",
+   "#F3F4F2"
+  ],
+  [
+   "--ink",
+   "#131313"
+  ],
+  [
+   "--ink-2",
+   "#1B1B1B"
+  ],
+  [
+   "--text",
+   "#4E4E4E"
+  ],
+  [
+   "--text-muted",
+   "#5F6166"
+  ],
+  [
+   "--text-light",
+   "#AFAFAF"
+  ],
+  [
+   "--ui-muted",
+   "#808080"
+  ],
+  [
+   "--orange",
+   "#E8622A"
+  ],
+  [
+   "--orange-text",
+   "#B04219"
+  ],
+  [
+   "--orange-deep",
+   "#C84B1A"
+  ],
+  [
+   "--orange-tint",
+   "rgba(232, 98, 42, .15)"
+  ],
+  [
+   "--border",
+   "#D7D7D7"
+  ],
+  [
+   "--border-soft",
+   "rgba(0, 0, 0, .08)"
+  ],
+  [
+   "--whatsapp",
+   "#49F43D"
+  ],
+  [
+   "--on-dark",
+   "#FFFFFF"
+  ],
+  [
+   "--danger",
+   "#B42318"
+  ],
+  [
+   "--radius-btn",
+   "12px"
+  ],
+  [
+   "--radius-card",
+   "20px"
+  ],
+  [
+   "--radius-sm",
+   "8px"
+  ],
+  [
+   "--space-1",
+   "8px"
+  ],
+  [
+   "--space-2",
+   "16px"
+  ],
+  [
+   "--space-3",
+   "24px"
+  ],
+  [
+   "--space-4",
+   "32px"
+  ],
+  [
+   "--space-5",
+   "48px"
+  ],
+  [
+   "--space-6",
+   "64px"
+  ],
+  [
+   "--space-7",
+   "96px"
+  ],
+  [
+   "--space-8",
+   "128px"
+  ]
+ ],
+ "todos": [
+  "TODO(client): real social URLs (currently # on the live site). Set in src/js/config.js.",
+  "TODO(client): confirm product page URLs.",
+  "TODO(client): Camera AI page is next (camera-ai.html); linked when built.",
+  "TODO(client): brief says \"six things\" but lists four. Build has 4; add the other 2 here when supplied (§7 item 1).",
+  "TODO(client): target page for \"Learn about EVIRA\" (§7 item 3). Opens booking modal until confirmed.",
+  "TODO(client): target page for \"Explore our expertise in cybersecurity\" (§7 item 3). Opens booking modal until confirmed.",
+  "TODO(client): target page for \"Learn about our edge in custom AI development\" (§7 item 3). Opens booking modal until confirmed.",
+  "TODO(client): target page for \"Talk to us about your workflows\" (§7 item 3). Opens booking modal until confirmed.",
+  "TODO(client): request a clean Flo Mobility logo (current PNG has a baked-in checkerboard). Hidden until supplied:\n            <li class=\"logos__item logos__item--square\"><img src=\"images/clients/flo-mobility.webp\" alt=\"Flo Mobility\" width=\"320\" height=\"320\" loading=\"lazy\" decoding=\"async\" /></li>",
+  "TODO(client): grammar — \"Does one of these sounds\" should be \"sound\" (§7 item 5). Kept verbatim.",
+  "TODO(client): EVIRA product shot (crop from what-we-do-camera-ai.jpeg until supplied).",
+  "TODO(client): replace coded setup-app screens with real EVIRA app screenshots.",
+  "TODO(client): IoT step visuals reference \"brochure page 27\" — supply it to replace these coded screens (§7 item 9).",
+  "4.10 Final CTA removed (client): the contact section below is the closing section. \"Watch the Demo\" and its video modal are kept in code, unused. TODO(client): place the demo video elsewhere if wanted.",
+  "TODO(client): blog index URL.",
+  "TODO(client): real blog URL (§7 item 6).",
+  "TODO(client): real blog URL (§7 item 6).",
+  "TODO(client): real blog URL (§7 item 6).",
+  "Photo (from the live site) loads only when the form is shown. TODO(client): hi-res photo of Hardik Kamothi → replace images/team/* (src: assets-src/images/team).",
+  "TODO(client): confirm \"Build a smarter tomorrow!\" replaces \"Ready to build innovation?\"",
+  "TODO(client): Cloudflare Turnstile — set CONFIG.TURNSTILE_SITE_KEY (widget renders here) and verify the token server-side.",
+  "TODO(client): real URLs for all footer links.",
+  "Photo (from the live site) loads only when the form is shown. TODO(client): hi-res photo of Hardik Kamothi → replace images/team/* (src: assets-src/images/team).",
+  "TODO(client): confirm \"Build a smarter tomorrow!\" replaces \"Ready to build innovation?\"",
+  "TODO(client): Cloudflare Turnstile — set CONFIG.TURNSTILE_SITE_KEY (widget renders here) and verify the token server-side.",
+  "TODO(client): demo video URL (§7 item 8). Iframe is created on open from config.DEMO_VIDEO_URL."
+ ],
+ "missingImg": [],
+ "extras": [
+  "<a class=\"skip-link\" href=\"#main\">Skip to content</a>",
+  "<aside aria-label=\"WhatsApp chat\">\n  <a class=\"wa-float\" href=\"#\" data-whatsapp=\"\" target=\"_blank\" rel=\"noopener\" aria-label=\"Chat on WhatsApp\">\n    <svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" ari"
+ ],
+ "bodyClass": "has-hero",
+ "mainAttrs": [
+  [
+   "id",
+   "main"
+  ],
+  [
+   "tabindex",
+   "-1"
+  ]
+ ],
+ "chains": 404,
+ "levels": 448,
+ "simpleRules": 534
+}
