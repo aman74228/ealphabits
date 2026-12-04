@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- TODO(client): approve meta title + description (drafted from the page's hero copy). -->
+  <title>Camera AI: Real-Time Detection Alerts in Under 2 Seconds | E-Alphabits</title>
+  <meta name="description" content="Camera AI adds edge-vision intelligence to the cameras you already have. EVIRA analyzes every feed in real time and sends alerts in less than 2 seconds." />
+  <meta name="theme-color" content="#131313" />
+  <!-- TODO(client): replace the staging URL with the production domain (canonical, og:url, og:image, JSON-LD). -->
+  <link rel="canonical" href="https://ankits-stupendous-site-e98e2f.webflow.io/camera-ai.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="E-Alphabits" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="Camera AI: Real-Time Detection Alerts in Under 2 Seconds | E-Alphabits" />
+  <meta property="og:description" content="Camera AI adds edge-vision intelligence to the cameras you already have. EVIRA analyzes every feed in real time and sends alerts in less than 2 seconds." />
+  <meta property="og:url" content="https://ankits-stupendous-site-e98e2f.webflow.io/camera-ai.html" />
+  <meta property="og:image" content="https://ankits-stupendous-site-e98e2f.webflow.io/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Camera AI: Real-Time Detection Alerts in Under 2 Seconds | E-Alphabits" />
+  <meta name="twitter:description" content="Camera AI adds edge-vision intelligence to the cameras you already have. EVIRA analyzes every feed in real time and sends alerts in less than 2 seconds." />
+  <meta name="twitter:image" content="https://ankits-stupendous-site-e98e2f.webflow.io/og-image.jpg" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" href="fonts/NeueEinstellung-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/OpenSans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ankits-stupendous-site-e98e2f.webflow.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://ankits-stupendous-site-e98e2f.webflow.io/#what-we-do" },
+    { "@type": "ListItem", "position": 3, "name": "Camera AI", "item": "https://ankits-stupendous-site-e98e2f.webflow.io/camera-ai.html" }
+  ]
+}
+  </script>
+  <script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I know if my site has outgrown manual monitoring?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You have outgrown manual monitoring when your team spends more time watching or reviewing footage than acting. Such as discovering incidents the next morning, leaving cameras unchecked at night, or requiring guards to watch dozens of screens across multiple shifts. If you recognize more than one of these issues, it's likely time to consider automation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many cameras justify using Camera AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most sites start exploring Camera AI when they have a few dozen cameras, but camera count isn't the only factor. The real threshold is risk: how costly a missed event would be, how many shifts and locations you cover, and the manpower required to monitor everything. A single high-risk area with 10 cameras may need AI more than a low-risk office with 100 cameras."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a DVR, NVR, or VMS replace Camera AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. DVRs, NVRs, and VMS platforms are designed to record, store, and display video, not interpret it. While they may offer basic motion alerts, these often generate false alarms and miss meaningful events. Over time, such workarounds prove insufficient."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Camera AI replace my existing CCTV system?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Camera AI works alongside your existing cameras and recording systems. Your cameras continue to capture video, and your NVR or VMS stores it. Camera AI reads the same streams, adding detection and alerting capabilities. It's compatible with any RTSP or ONVIF IP camera."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the average ROI of Camera AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ROI comes from faster incident responses, fewer safety and security events, stronger audit records, and freeing up guard time for proactive response. The exact ROI depends on your site and priorities, but most teams see immediate improvements in response time and audit outcomes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to implement Camera AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A pilot deployment on your own cameras takes less than 10 days. Ready-made solutions go live in 1–3 weeks, while - custom builds typically take 2–6 weeks. Hardware setup is quick. EVIRA can deliver its first detection in under 15 minutes. Most of the time is spent selecting detections and refining thresholds for your needs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you connect existing cameras and VMS to Camera AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most sites connect via RTSP or ONVIF streams, a DVR or NVR bridge for older cameras, or direct integration with VMS platforms like Milestone, Hikvision, Dahua, and Genetec. The edge device scans your network, locates cameras, verifies streams, and maps each feed to the desired detections."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a confidence score, and why does it matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A confidence score indicates how certain the AI is that an event is genuine. For example, a fire at 70% or a missing vest at 82%. You set the threshold: high enough to reduce false alarms, low enough not to miss real events. Fine-tuning these settings is part of every pilot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Camera AI support compliance with PPE, fire safety, and privacy rules?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For PPE and fire safety, Camera AI stores a time-stamped clip of every violation, providing a reliable audit trail. For privacy, all processing remains local by default, and features like face recognition are optional, with consent and data retention rules you control."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Camera AI work with language models and AI assistants?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as a custom solution. E-Alphabits can integrate Camera AI event data with language models and automation tools, enabling plain-language search, summaries, and automated workflows."
+      }
+    }
+  ]
+}
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body class="page-cam service-page has-hero">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- @include site-header current=camera-ai -->
+
+  <main id="main" tabindex="-1">
+    <!-- ============================== S1 HERO (internal page hero + EVIRA video) ============================== -->
+    <section class="page-hero cam-hero" id="top" aria-labelledby="cam-title" data-page-hero>
+      <div class="page-hero__bg" aria-hidden="true"><span class="page-hero__grid"></span><span class="page-hero__glow"></span></div>
+      <div class="container page-hero__inner">
+        <div class="page-hero__copy">
+          <!-- TODO(client): "Services" links to the homepage services overview until a services index page exists. Keep BreadcrumbList JSON-LD in sync. -->
+          <nav class="breadcrumb page-hero__in" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#what-we-do">Services</a></li>
+              <li><span aria-current="page">Camera AI</span></li>
+            </ol>
+          </nav>
+          <p class="page-hero__eyebrow page-hero__in">Camera AI</p>
+          <!-- TODO(client): typo kept verbatim ("detections alerts" → "detection alerts"), see CLIENT_REQUESTS.md K4. -->
+          <h1 class="page-hero__title page-hero__in" id="cam-title">What is Camera AI? Get detections alerts in less than 2 seconds.</h1>
+          <p class="page-hero__intro page-hero__in">Camera AI adds an intelligence layer, through EVIRA, edge-vision intelligence real-time analysis, to all your site cameras. Camera AI analyzes your feeds in real time. Its advanced AI models recognize events in less than 2 seconds and send alerts immediately when issues arise.</p>
+          <div class="page-hero__actions page-hero__in">
+            <button class="btn btn--orange" type="button" data-book data-source="cam-hero"><span class="btn__label">Book an explorer call <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <a class="btn btn--outline-light" href="#how-it-works" data-scroll-to><span class="btn__label">See how it works <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+        <div class="page-hero__visual page-hero__card-in">
+          <!-- TODO(client): EVIRA video (MP4 + WebM, ≤8 MB, 1080p). Placeholder: Pexels stock clip (IMAGE_SOURCES.md). Same file names in public/videos/. -->
+          <figure class="cam-feed" data-cam-feed aria-label="Live camera feed: Camera AI flags a missing helmet and sends a WhatsApp alert">
+            <div class="cam-feed__media">
+              <!-- Sources are attached by JS after load (lazy) so the H1 stays the LCP element. Reduced motion: poster only. -->
+              <video class="cam-feed__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-cam-video
+                data-poster="videos/cam-hero-poster-1280.webp"
+                data-src-webm="videos/cam-hero-placeholder.webm" data-src-mp4="videos/cam-hero-placeholder.mp4"></video>
+              <span class="cam-feed__scan" aria-hidden="true"></span>
+            </div>
+            <div class="cam-feed__ui" aria-hidden="true">
+              <span class="cam-feed__chip"><i class="cam-feed__rec"></i>LIVE · CAM 03</span>
+              <div class="cam-feed__box" data-cam-box>
+                <i class="cam-feed__corner cam-feed__corner--tl"></i><i class="cam-feed__corner cam-feed__corner--tr"></i><i class="cam-feed__corner cam-feed__corner--bl"></i><i class="cam-feed__corner cam-feed__corner--br"></i>
+                <span class="cam-feed__label" data-cam-label>NO HELMET <b>0.94</b></span>
+              </div>
+              <div class="cam-feed__toast" data-cam-toast>
+                <span class="cam-feed__toast-ic"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg></span>
+                <span><b>Alert sent via WhatsApp</b><small>Zone B · Clip attached · 1.6 s</small></span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== S2 DO YOU NEED CAMERA AI? (white) ============================== -->
+    <section class="section section--white section--centered cam-need" id="need" aria-labelledby="cam-s2-title" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <!-- TODO(client): typo kept verbatim ("if you need a Camera AI" → "if you need Camera AI"), see CLIENT_REQUESTS.md K4. -->
+          <h2 id="cam-s2-title" data-split>How do you know if you need a Camera AI?</h2>
+        </div>
+        <figure class="cam-math" data-cam-math data-reveal-item>
+          <canvas class="cam-math__dots" aria-hidden="true" data-cam-dots></canvas>
+          <figcaption class="visually-hidden">200 cameras on your site, times 5 risks, gives 1,000 camera-risk pairs. Times 3 shifts gives 3,000 checks every day.</figcaption>
+          <div class="cam-math__row" aria-hidden="true">
+            <div class="cam-math__block" data-math-block><span class="cam-math__num" data-math-num="200">200</span><span class="cam-math__label">cameras <br>on your site</span></div>
+            <div class="cam-math__op" data-math-op><svg viewBox="0 0 80 12" preserveAspectRatio="none"><path d="M0 6h74M68 1l6 5-6 5" /></svg><span>× 5 risks</span></div>
+            <div class="cam-math__block" data-math-block><span class="cam-math__num" data-math-num="1000">1,000</span><span class="cam-math__label">camera-risk <br>pairs</span></div>
+            <div class="cam-math__op" data-math-op><svg viewBox="0 0 80 12" preserveAspectRatio="none"><path d="M0 6h74M68 1l6 5-6 5" /></svg><span>× 3 shifts</span></div>
+            <div class="cam-math__block cam-math__block--accent" data-math-block><span class="cam-math__num" data-math-num="3000">3,000</span><span class="cam-math__label">checks <br>every day</span></div>
+          </div>
+        </figure>
+        <div class="cam-need__copy" data-reveal-item>
+          <p class="cam-need__body">A simple example. If you operate <strong>200</strong> cameras on site and need to monitor each for five specific risks, such as PPE compliance, fire, intrusion, unsafe behavior, and production quality. You are not just watching 200 cameras. You are monitoring <strong>1,000</strong> unique camera-risk combinations. Over three shifts, this multiplies to <strong>3,000</strong> individual checks every day, each with its own conditions and a chance of being missed.</p>
+          <p class="cam-pull">This is where manual monitoring usually starts to break.</p>
+        </div>
+
+        <div class="cam-symptoms-wrap" data-cam-symptoms>
+          <h2 class="cam-symptoms__title" id="cam-s2b-title" data-reveal-item>If this is happening, Camera AI is probably overdue</h2>
+          <table class="cam-symptoms" aria-labelledby="cam-s2b-title">
+            <thead>
+              <tr><th scope="col">What you are seeing</th><th scope="col">What it usually means</th></tr>
+            </thead>
+            <tbody>
+              <tr data-symptom><td>Incidents are found in footage the next morning or after someone reports them.</td><td>Your cameras are recording, but nothing is watching them in real time.</td></tr>
+              <tr data-symptom><td>Guards or operators watch dozens of screens across shifts.</td><td>Your monitoring needs have outpaced what people can reliably handle.</td></tr>
+              <tr data-symptom><td>Safety violations like missing PPE are only found during audits.</td><td>You rely on periodic audits instead of continuous oversight.</td></tr>
+              <tr data-symptom><td>Reviewing footage after an event takes hours.</td><td>Your video is stored, but not searchable by events or alerts.</td></tr>
+              <tr data-symptom><td>Night shifts and remote sites have the least monitoring.</td><td>Your risk is highest where your attention is lowest.</td></tr>
+              <tr data-symptom><td>A camera goes dark or is blocked, and it is not noticed for days.</td><td>Your system cannot alert you if it is not working.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== S3 BENEFITS: bento grid (cream) ============================== -->
+    <section class="section section--cream section--centered" id="benefits" aria-labelledby="cam-s3-title" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="cam-s3-title" data-split>What are the benefits of Camera AI?</h2>
+          <p class="section-head__intro" data-reveal-item>Camera AI brings powerful advantages to your operations, from faster incident responses, fewer safety and security events, stronger compliance, to the ability to monitor more cameras and sites. All, without increasing headcounts. For your business, that means:</p>
+        </div>
+        <!-- TODO(client): benefits 4 and 5 say nearly the same thing; both shown until the client decides (CLIENT_REQUESTS.md K2). -->
+        <div class="cam-bento">
+          <article class="cam-ben cam-ben--lg" data-reveal-item data-ben="timer">
+            <span class="icon-tile"><!-- @icon timer --></span>
+            <h3 class="cam-ben__title">Faster response to incidents</h3>
+            <p>Traditional CCTV systems require reviewing footage after an incident occurs. With Camera AI, instant alerts are sent directly to the right person within seconds. For example, while a flame is still small or a missing glove can be addressed immediately.</p>
+            <div class="cam-ben__viz bv-timer" aria-hidden="true">
+              <div class="bv-timer__row bv-timer__row--old"><span class="bv-timer__k">CCTV review</span><span class="bv-timer__v">Next morning</span></div>
+              <div class="bv-timer__track"><i data-bv-fill></i></div>
+              <div class="bv-timer__row bv-timer__row--new"><span class="bv-timer__k">Camera AI alert</span><span class="bv-timer__v" data-bv-new>&lt; 2 s</span></div>
+            </div>
+          </article>
+          <article class="cam-ben cam-ben--lg" data-reveal-item data-ben="chips">
+            <span class="icon-tile"><!-- @icon shield-alert --></span>
+            <h3 class="cam-ben__title">Proactive incident prevention</h3>
+            <p>Serious incidents start with small and easily overlooked lapses. A missing hard hat, a blocked exit, or an open gate. Camera AI spots these risks in real time and enables your team to intervene before they turn into injuries, losses, or shutdowns.</p>
+            <div class="cam-ben__viz bv-chips" aria-hidden="true">
+              <span class="bv-chip" data-bv-chip><i></i>Missing hard hat<b>Flagged</b></span>
+              <span class="bv-chip" data-bv-chip><i></i>Blocked exit<b>Flagged</b></span>
+              <span class="bv-chip" data-bv-chip><i></i>Open gate<b>Flagged</b></span>
+            </div>
+          </article>
+          <article class="cam-ben" data-reveal-item data-ben="clips">
+            <span class="icon-tile"><!-- @icon file-check --></span>
+            <h3 class="cam-ben__title">Compliance and audit readiness</h3>
+            <p>Auditors and insurers want evidence, not promises. Camera AI automatically saves every violation as a time-stamped video clip, making your compliance records complete, searchable, and ready for review. You do not need to search for videos manually.</p>
+            <div class="cam-ben__viz bv-clips" aria-hidden="true">
+              <div class="bv-clip" data-bv-clip><i class="bv-clip__th"></i><span>08:14:22 · No vest</span><b>Saved</b></div>
+              <div class="bv-clip" data-bv-clip><i class="bv-clip__th"></i><span>11:02:47 · Smoke</span><b>Saved</b></div>
+              <div class="bv-clip" data-bv-clip><i class="bv-clip__th"></i><span>16:39:05 · Intrusion</span><b>Saved</b></div>
+            </div>
+          </article>
+          <article class="cam-ben" data-reveal-item data-ben="grid">
+            <span class="icon-tile"><!-- @icon cctv --></span>
+            <h3 class="cam-ben__title">Cover more cameras and sites</h3>
+            <p>Expanding to a new site usually requires hiring additional guards or control room staff. With Camera AI, every camera across all sites is monitored simultaneously, allowing you to scale coverage effortlessly without increasing your monitoring workforce.</p>
+            <div class="cam-ben__viz bv-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="cam-ben" data-reveal-item data-ben="pins">
+            <span class="icon-tile"><!-- @icon map-pin --></span>
+            <h3 class="cam-ben__title">Scalable coverage across sites</h3>
+            <!-- TODO(client): typo kept verbatim ("the monitoring will being instantly"), see CLIENT_REQUESTS.md K4. -->
+            <p>Expanding to a new site typically means hiring more guards or operators. With Camera AI, you simply add new cameras to the network and the monitoring will being instantly the way you want. Scaling with Camera AI will never be a bottleneck as your sites grow.</p>
+            <div class="cam-ben__viz bv-pins" aria-hidden="true">
+              <span class="bv-pins__line"><i data-bv-line></i></span>
+              <span class="bv-pin" data-bv-pin><i></i>Site 1</span><span class="bv-pin" data-bv-pin><i></i>Site 2</span><span class="bv-pin" data-bv-pin><i></i>Site 3</span><span class="bv-pin" data-bv-pin><i></i>Site 4</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== S4 BY THE NUMBERS (dark) ============================== -->
+    <!-- TODO(client): confirm 50+ algorithms (old site said 88+ detections) and 80+ live deployments (CLIENT_REQUESTS.md K5). -->
+    <section class="section section--dark section--centered cam-numbers" id="numbers" aria-labelledby="cam-s4-title" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="cam-s4-title" data-split>Camera AI, by the numbers</h2>
+        </div>
+        <dl class="cam-stats" data-cam-stats>
+          <div class="cam-stat" data-reveal-item><dt class="cam-stat__label">live deployments</dt><dd class="cam-stat__big"><span data-stat-count="80">80</span><em>+</em></dd></div>
+          <div class="cam-stat" data-reveal-item><dt class="cam-stat__label">vision AI algorithms</dt><dd class="cam-stat__big"><span data-stat-count="50">50</span><em>+</em></dd></div>
+          <div class="cam-stat" data-reveal-item><dt class="cam-stat__label">From box to first detection with EVIRA</dt><dd class="cam-stat__big cam-stat__big--mask" data-stat-mask><em>&lt;</em> 15 <small>minutes</small></dd></div>
+          <div class="cam-stat" data-reveal-item><dt class="cam-stat__label">On-device detection</dt><dd class="cam-stat__big cam-stat__big--mask" data-stat-mask><em>&lt;</em> 2 <small>seconds</small></dd></div>
+          <div class="cam-stat cam-stat--wide" data-reveal-item><dt class="cam-stat__label">inception member</dt><dd class="cam-stat__big cam-stat__big--word" data-stat-fade>NVIDIA</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================== S5 WHAT CAN CAMERA AI DETECT? 3×3 (white) ============================== -->
+    <section class="section section--white section--centered" id="detect" aria-labelledby="cam-s5-title" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="cam-s5-title" data-split>What can Camera AI detect?</h2>
+          <p class="section-head__intro" data-reveal-item>Camera AI is built to spot the events that matter most on your site. With the extensive library, our Camera AI offers over 50 detection capabilities, including:</p>
+        </div>
+        <div class="cam-detect-grid">
+          <article class="cam-detect" data-detect data-reveal-item>
+            <span class="icon-tile"><!-- @icon hard-hat --></span>
+            <h3 class="cam-detect__title">Safety and PPE compliance</h3>
+            <ul class="cam-detect__list"><li>Missing hard hats, safety vests, gloves, goggles, masks, safety harnesses, or uniform</li><li>Other dress code and PPE compliance checks</li></ul>
+            <button class="cam-detect__toggle" type="button" aria-expanded="false" aria-controls="cam-prev-ppe" data-detect-toggle><!-- @icon eye --><span>See it detected</span></button>
+            <div class="cam-detect__preview" id="cam-prev-ppe" data-detect-preview>
+              <div class="cam-detect__frame">
+                <picture><source type="image/avif" srcset="images/stock/cam-detect-ppe-480.avif 480w, images/stock/cam-detect-ppe-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-detect-ppe-800.webp" srcset="images/stock/cam-detect-ppe-480.webp 480w, images/stock/cam-detect-ppe-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Construction crew seen from above" loading="lazy" decoding="async" data-stock="cam-detect-ppe" /></picture>
+                <span class="cam-detect__box" style="--x:46%;--y:42%;--w:12%;--h:48%" aria-hidden="true"><span class="cam-detect__label">NO HARD HAT <b>0.94</b></span></span>
+                <span class="cam-detect__live" aria-hidden="true"><i class="cam-feed__rec"></i>CAM 11</span>
+              </div>
+              <p class="cam-detect__cap">Safety and PPE compliance</p>
+            </div>
+          </article>
+          <article class="cam-detect" data-detect data-reveal-item>
+            <span class="icon-tile"><!-- @icon flame --></span>
+            <h3 class="cam-detect__title">Fire and hazard detection</h3>
+            <ul class="cam-detect__list"><li>Open flames, smoke, gas cylinders</li><li>Unattended hot work</li><li>Missing fire extinguishers</li><li>Blocked escape routes</li></ul>
+            <button class="cam-detect__toggle" type="button" aria-expanded="false" aria-controls="cam-prev-fire" data-detect-toggle><!-- @icon eye --><span>See it detected</span></button>
+            <div class="cam-detect__preview" id="cam-prev-fire" data-detect-preview>
+              <div class="cam-detect__frame">
+                <picture><source type="image/avif" srcset="images/stock/cam-detect-fire-480.avif 480w, images/stock/cam-detect-fire-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-detect-fire-800.webp" srcset="images/stock/cam-detect-fire-480.webp 480w, images/stock/cam-detect-fire-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Welding sparks during hot work" loading="lazy" decoding="async" data-stock="cam-detect-fire" /></picture>
+                <span class="cam-detect__box" style="--x:66%;--y:56%;--w:30%;--h:40%" aria-hidden="true"><span class="cam-detect__label">HOT WORK <b>0.91</b></span></span>
+                <span class="cam-detect__live" aria-hidden="true"><i class="cam-feed__rec"></i>CAM 12</span>
+              </div>
+              <p class="cam-detect__cap">Fire and hazard detection</p>
+            </div>
+          </article>
+          <article class="cam-detect" data-detect data-reveal-item>
+            <span class="icon-tile"><!-- @icon droplets --></span>
+            <h3 class="cam-detect__title">Leaks and spills</h3>
+            <ul class="cam-detect__list"><li>Oil, water, and gas leakage</li><li>Early detection before incidents requires cleanup or cause shutdowns</li></ul>
+            <button class="cam-detect__toggle" type="button" aria-expanded="false" aria-controls="cam-prev-leaks" data-detect-toggle><!-- @icon eye --><span>See it detected</span></button>
+            <div class="cam-detect__preview" id="cam-prev-leaks" data-detect-preview>
+              <div class="cam-detect__frame">
+                <picture><source type="image/avif" srcset="images/stock/cam-detect-leaks-480.avif 480w, images/stock/cam-detect-leaks-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-detect-leaks-800.webp" srcset="images/stock/cam-detect-leaks-480.webp 480w, images/stock/cam-detect-leaks-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Industrial pipework in a plant" loading="lazy" decoding="async" data-stock="cam-detect-leaks" /></picture>
+                <span class="cam-detect__box" style="--x:52%;--y:62%;--w:26%;--h:28%" aria-hidden="true"><span class="cam-detect__label">LEAK <b>0.87</b></span></span>
+                <span class="cam-detect__live" aria-hidden="true"><i class="cam-feed__rec"></i>CAM 13</span>
+              </div>
+              <p class="cam-detect__cap">Leaks and spills</p>
+            </div>
+          </article>
+          <article class="cam-detect" data-detect data-reveal-item>
+            <span class="icon-tile"><!-- @icon shield --></span>
+            <h3 class="cam-detect__title">Area and perimeter security</h3>
+            <ul class="cam-detect__list"><li>Area intrusion, tripwire and boundary crossing</li><li>Unauthorized entry or exit from designated areas</li><li>Excessive crowds and people counting</li></ul>
+            <button class="cam-detect__toggle" type="button" aria-expanded="false" aria-controls="cam-prev-perimeter" data-detect-toggle><!-- @icon eye --><span>See it detected</span></button>
+            <div class="cam-detect__preview" id="cam-prev-perimeter" data-detect-preview>
+              <div class="cam-detect__frame">
+                <picture><source type="image/avif" srcset="images/stock/cam-detect-perimeter-480.avif 480w, images/stock/cam-detect-perimeter-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-detect-perimeter-800.webp" srcset="images/stock/cam-detect-perimeter-480.webp 480w, images/stock/cam-detect-perimeter-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Refinery site and its perimeter" loading="lazy" decoding="async" data-stock="cam-detect-perimeter" /></picture>
+                <span class="cam-detect__box" style="--x:6%;--y:70%;--w:52%;--h:18%" aria-hidden="true"><span class="cam-detect__label">BOUNDARY CROSSED <b>0.90</b></span></span>
+                <span class="cam-detect__live" aria-hidden="true"><i class="cam-feed__rec"></i>CAM 14</span>
+              </div>
+              <p class="cam-detect__cap">Area and perimeter security</p>
+            </div>
+          </article>
+          <article class="cam-detect" data-detect data-reveal-item>
+            <span class="icon-tile"><!-- @icon users --></span>
+            <h3 class="cam-detect__title">People and behavior monitoring</h3>
+            <ul class="cam-detect__list"><li>Falls, fights, loitering, climbing, and crowd gathering</li><li>Sleeping on duty, absence from post, and phone use</li></ul>
+            <button class="cam-detect__toggle" type="button" aria-expanded="false" aria-controls="cam-prev-people" data-detect-toggle><!-- @icon eye --><span>See it detected</span></button>
+            <div class="cam-detect__preview" id="cam-prev-people" data-detect-preview>
+              <div class="cam-detect__frame">
+                <picture><source type="image/avif" srcset="images/stock/cam-detect-people-480.avif 480w, images/stock/cam-detect-people-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-detect-people-800.webp" srcset="images/stock/cam-detect-people-480.webp 480w, images/stock/cam-detect-people-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="A crowd gathered in a dark hall" loading="lazy" decoding="async" data-stock="cam-detect-people" /></picture>
+                <span class="cam-detect__box" style="--x:8%;--y:40%;--w:84%;--h:50%" aria-hidden="true"><span class="cam-detect__label">CROWD · 38 <b>0.89</b></span></span>
+                <span class="cam-detect__live" aria-hidden="true"><i class="cam-feed__rec"></i>CAM 15</span>
+              </div>
+              <p class="cam-detect__cap">People and behavior monitoring</p>
+            </div>
+          </article>
+          <article class="cam-detect" data-detect data-reveal-item>
+            <span class="icon-tile"><!-- @icon truck --></span>
+            <h3 class="cam-detect__title">Vehicles and site operations</h3>
+            <ul class="cam-detect__list"><li>Automatic number plate recognition (ANPR)</li><li>Forklift detection and speeding</li><li>Vehicle congestion on site</li><li>Fuel-loading safety checks</li></ul>
+            <button class="cam-detect__toggle" type="button" aria-expanded="false" aria-controls="cam-prev-vehicles" data-detect-toggle><!-- @icon eye --><span>See it detected</span></button>
+            <div class="cam-detect__preview" id="cam-prev-vehicles" data-detect-preview>
+              <div class="cam-detect__frame">
+                <picture><source type="image/avif" srcset="images/stock/cam-detect-vehicles-480.avif 480w, images/stock/cam-detect-vehicles-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-detect-vehicles-800.webp" srcset="images/stock/cam-detect-vehicles-480.webp 480w, images/stock/cam-detect-vehicles-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Warehouse floor with stock lanes" loading="lazy" decoding="async" data-stock="cam-detect-vehicles" /></picture>
+                <span class="cam-detect__box" style="--x:8%;--y:52%;--w:46%;--h:38%" aria-hidden="true"><span class="cam-detect__label">AISLE BLOCKED <b>0.88</b></span></span>
+                <span class="cam-detect__live" aria-hidden="true"><i class="cam-feed__rec"></i>CAM 16</span>
+              </div>
+              <p class="cam-detect__cap">Vehicles and site operations</p>
+            </div>
+          </article>
+          <article class="cam-detect" data-detect data-reveal-item>
+            <span class="icon-tile"><!-- @icon traffic-cone --></span>
+            <h3 class="cam-detect__title">Road and traffic management</h3>
+            <ul class="cam-detect__list"><li>Accidents, congestion, debris, wrong-way vehicles, abnormal parking</li><li>Traffic analytics with the flow, average speed, and queue length</li></ul>
+            <button class="cam-detect__toggle" type="button" aria-expanded="false" aria-controls="cam-prev-traffic" data-detect-toggle><!-- @icon eye --><span>See it detected</span></button>
+            <div class="cam-detect__preview" id="cam-prev-traffic" data-detect-preview>
+              <div class="cam-detect__frame">
+                <picture><source type="image/avif" srcset="images/stock/cam-detect-traffic-480.avif 480w, images/stock/cam-detect-traffic-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-detect-traffic-800.webp" srcset="images/stock/cam-detect-traffic-480.webp 480w, images/stock/cam-detect-traffic-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="City street with traffic" loading="lazy" decoding="async" data-stock="cam-detect-traffic" /></picture>
+                <span class="cam-detect__box" style="--x:33%;--y:58%;--w:38%;--h:16%" aria-hidden="true"><span class="cam-detect__label">CONGESTION <b>0.86</b></span></span>
+                <span class="cam-detect__live" aria-hidden="true"><i class="cam-feed__rec"></i>CAM 17</span>
+              </div>
+              <p class="cam-detect__cap">Road and traffic management</p>
+            </div>
+          </article>
+          <article class="cam-detect" data-detect data-reveal-item>
+            <span class="icon-tile"><!-- @icon trash-2 --></span>
+            <h3 class="cam-detect__title">Housekeeping and hygiene</h3>
+            <ul class="cam-detect__list"><li>Bin overflow, exposed garbage, missing items</li><li>Messy material stacking, rodent activity</li><li>Chef uniform and hat compliance</li></ul>
+            <button class="cam-detect__toggle" type="button" aria-expanded="false" aria-controls="cam-prev-housekeeping" data-detect-toggle><!-- @icon eye --><span>See it detected</span></button>
+            <div class="cam-detect__preview" id="cam-prev-housekeeping" data-detect-preview>
+              <div class="cam-detect__frame">
+                <picture><source type="image/avif" srcset="images/stock/cam-detect-housekeeping-480.avif 480w, images/stock/cam-detect-housekeeping-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-detect-housekeeping-800.webp" srcset="images/stock/cam-detect-housekeeping-480.webp 480w, images/stock/cam-detect-housekeeping-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="A row of waste bins" loading="lazy" decoding="async" data-stock="cam-detect-housekeeping" /></picture>
+                <span class="cam-detect__box" style="--x:8%;--y:22%;--w:18%;--h:58%" aria-hidden="true"><span class="cam-detect__label">BIN OVERFLOW <b>0.93</b></span></span>
+                <span class="cam-detect__live" aria-hidden="true"><i class="cam-feed__rec"></i>CAM 18</span>
+              </div>
+              <p class="cam-detect__cap">Housekeeping and hygiene</p>
+            </div>
+          </article>
+          <article class="cam-detect" data-detect data-reveal-item>
+            <span class="icon-tile"><!-- @icon scan-face --></span>
+            <h3 class="cam-detect__title">Identity and access control</h3>
+            <ul class="cam-detect__list"><li>Face capture and face recognition for attendance and access (enabled only where you choose, and with your consent rules)</li></ul>
+            <button class="cam-detect__toggle" type="button" aria-expanded="false" aria-controls="cam-prev-identity" data-detect-toggle><!-- @icon eye --><span>See it detected</span></button>
+            <div class="cam-detect__preview" id="cam-prev-identity" data-detect-preview>
+              <div class="cam-detect__frame">
+                <picture><source type="image/avif" srcset="images/stock/cam-detect-identity-480.avif 480w, images/stock/cam-detect-identity-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-detect-identity-800.webp" srcset="images/stock/cam-detect-identity-480.webp 480w, images/stock/cam-detect-identity-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Face of a worker wearing safety glasses" loading="lazy" decoding="async" data-stock="cam-detect-identity" /></picture>
+                <span class="cam-detect__box" style="--x:52%;--y:16%;--w:46%;--h:82%" aria-hidden="true"><span class="cam-detect__label">FACE CAPTURED <b>0.98</b></span></span>
+                <span class="cam-detect__live" aria-hidden="true"><i class="cam-feed__rec"></i>CAM 19</span>
+              </div>
+              <p class="cam-detect__cap">Identity and access control</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== S6 THINKING ABOUT TRYING CAMERA AI? split (cream) ============================== -->
+    <section class="section section--cream cam-try" id="try" aria-labelledby="cam-s6-title" data-reveal>
+      <div class="container cam-try__inner">
+        <figure class="cam-try__media" data-reveal-item>
+          <picture>
+            <source type="image/avif" srcset="images/hero-camera-ai.avif" />
+            <img src="images/hero-camera-ai.webp" width="1254" height="1254" alt="An EVIRA-connected camera on a building wall tracks a person walking to the entrance" loading="lazy" decoding="async" />
+          </picture>
+          <span class="cam-try__chip" aria-hidden="true"><i class="cam-feed__rec"></i>LIVE · CAM 07</span>
+          <span class="cam-try__tag" aria-hidden="true">PERSON <b>0.97</b> · Entry zone</span>
+        </figure>
+        <div class="cam-try__copy">
+          <h2 id="cam-s6-title" data-split>Thinking about trying Camera AI?</h2>
+          <p class="cam-try__line" data-reveal-item>Let's discuss your challenges and see if Camera AI is the right fit for your site.</p>
+          <div data-reveal-item>
+            <button class="btn btn--orange" type="button" data-book data-source="cam-cta-1"><span class="btn__label">Schedule a meeting <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== S7 HOW DOES CAMERA AI WORK? step explorer (white) ============================== -->
+    <section class="section section--white section--centered" id="how-it-works" tabindex="-1" aria-labelledby="cam-s7-title" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="cam-s7-title" data-split>How does Camera AI work?</h2>
+          <p class="section-head__intro" data-reveal-item>At a high level, Camera AI takes raw video from your cameras and transforms it into actionable events in real time. It continuously analyzes what's happening and alerts your team the moment something important is detected.</p>
+        </div>
+        <div class="tabs step-explorer cam-steps" id="cam-steps" data-tabs data-step-explorer data-autoplay="4000" data-reveal-item>
+          <div class="step-tabs" role="tablist" aria-label="How Camera AI works">
+            <button class="step-tab" type="button" role="tab" id="cam-step-tab-1" aria-controls="cam-step-1" aria-selected="true" data-tab-key="connect">
+              <span class="step-tab__num">01</span><!-- @icon cable --><span class="step-tab__name">Connect</span><span class="step-tab__bar" aria-hidden="true"><i></i></span>
+            </button>
+            <button class="step-tab" type="button" role="tab" id="cam-step-tab-2" aria-controls="cam-step-2" aria-selected="false" tabindex="-1" data-tab-key="choose">
+              <span class="step-tab__num">02</span><!-- @icon square-dashed --><span class="step-tab__name">Choose</span><span class="step-tab__bar" aria-hidden="true"><i></i></span>
+            </button>
+            <button class="step-tab" type="button" role="tab" id="cam-step-tab-3" aria-controls="cam-step-3" aria-selected="false" tabindex="-1" data-tab-key="detect">
+              <span class="step-tab__num">03</span><!-- @icon scan-eye --><span class="step-tab__name">Detect</span><span class="step-tab__bar" aria-hidden="true"><i></i></span>
+            </button>
+            <button class="step-tab" type="button" role="tab" id="cam-step-tab-4" aria-controls="cam-step-4" aria-selected="false" tabindex="-1" data-tab-key="alert">
+              <span class="step-tab__num">04</span><!-- @icon bell-ring --><span class="step-tab__name">Alert</span><span class="step-tab__bar" aria-hidden="true"><i></i></span>
+            </button>
+            <button class="step-tab" type="button" role="tab" id="cam-step-tab-5" aria-controls="cam-step-5" aria-selected="false" tabindex="-1" data-tab-key="improve">
+              <span class="step-tab__num">05</span><!-- @icon sliders-horizontal --><span class="step-tab__name">Improve</span><span class="step-tab__bar" aria-hidden="true"><i></i></span>
+            </button>
+          </div>
+          <div class="tabs__panels step-panels">
+            <div class="tabs__panel step-panel cam-step-panel" role="tabpanel" id="cam-step-1" aria-labelledby="cam-step-tab-1" tabindex="0">
+              <div class="cam-step__what" data-tab-item>
+                <p class="eyebrow">Step 01 / Connect</p>
+                <h3 class="cam-step__h">What happens in Camera AI</h3>
+                <p>EVIRA joins your network, finds your IP cameras through RTSP or ONVIF, and verifies every video stream.</p>
+              </div>
+              <div class="cam-step__why" data-tab-item>
+                <h3 class="cam-step__h">Why it matters</h3>
+                <p>Brings all your cameras into one system with no need for replacement or rewiring.</p>
+              </div>
+              <div class="step-status cam-step__viz" data-tab-item>
+                <div class="mini mini--connect" data-mini="connect" aria-hidden="true">
+                  <div class="mc-cams"><span class="mc-cam" data-mc-cam><span class="mc-cam__ic"><!-- @icon cctv --></span><span class="mc-cam__t">CAM 01<small>RTSP</small></span><span class="mc-cam__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="mc-cam" data-mc-cam><span class="mc-cam__ic"><!-- @icon cctv --></span><span class="mc-cam__t">CAM 02<small>RTSP</small></span><span class="mc-cam__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="mc-cam" data-mc-cam><span class="mc-cam__ic"><!-- @icon cctv --></span><span class="mc-cam__t">CAM 03<small>RTSP</small></span><span class="mc-cam__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="mc-cam" data-mc-cam><span class="mc-cam__ic"><!-- @icon cctv --></span><span class="mc-cam__t">CAM 04<small>RTSP</small></span><span class="mc-cam__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div>
+                  <div class="mc-wires"><i data-mc-wire></i><i data-mc-wire></i><i data-mc-wire></i><i data-mc-wire></i></div>
+                  <div class="mc-hub" data-mc-hub><span class="mc-hub__ic"><!-- @icon cpu --></span><b>EVIRA</b><small data-mc-count>4 / 4 streams</small></div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Streams verified</p>
+              </div>
+            </div>
+            <div class="tabs__panel step-panel cam-step-panel" role="tabpanel" id="cam-step-2" aria-labelledby="cam-step-tab-2" tabindex="0">
+              <div class="cam-step__what" data-tab-item>
+                <p class="eyebrow">Step 02 / Choose</p>
+                <h3 class="cam-step__h">What happens in Camera AI</h3>
+                <p>You select which risks each camera should monitor, like PPE compliance, fire, intrusion or number plates, and mark the zones that matter.</p>
+              </div>
+              <div class="cam-step__why" data-tab-item>
+                <h3 class="cam-step__h">Why it matters</h3>
+                <p>Makes sure each camera focuses on the specific risks, not everything.</p>
+              </div>
+              <div class="step-status cam-step__viz" data-tab-item>
+                <div class="mini mini--frame mini--choose" data-mini="choose" aria-hidden="true">
+                  <div class="mf-screen">
+                    <span class="mf-floor"></span><span class="mf-rack mf-rack--a"></span><span class="mf-rack mf-rack--b"></span><span class="mf-gate"></span>
+                    <svg class="mf-zones" viewBox="0 0 320 180" preserveAspectRatio="none"><path class="mf-zone" data-mf-zone d="M24 120 L120 92 L176 150 L60 170 Z" /><path class="mf-zone mf-zone--b" data-mf-zone d="M200 40 L296 40 L296 120 L200 120 Z" /></svg>
+                    <span class="mf-tag mf-tag--a" data-mf-tag>Zone A · PPE</span><span class="mf-tag mf-tag--b" data-mf-tag>Zone B · Intrusion</span>
+                  </div>
+                  <div class="mf-chips"><span class="mf-chip is-on" data-mf-chip>PPE</span><span class="mf-chip" data-mf-chip>Fire</span><span class="mf-chip is-on" data-mf-chip>Intrusion</span><span class="mf-chip" data-mf-chip>ANPR</span></div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Zones saved</p>
+              </div>
+            </div>
+            <div class="tabs__panel step-panel cam-step-panel" role="tabpanel" id="cam-step-3" aria-labelledby="cam-step-tab-3" tabindex="0">
+              <div class="cam-step__what" data-tab-item>
+                <p class="eyebrow">Step 03 / Detect</p>
+                <h3 class="cam-step__h">What happens in Camera AI</h3>
+                <p>AI models on the device analyze every frame in real time. It checks for your chosen risks and assigns each event a confidence score.</p>
+              </div>
+              <div class="cam-step__why" data-tab-item>
+                <h3 class="cam-step__h">Why it matters</h3>
+                <p>Turns hours of footage into a short list of real events, in less than 2 seconds.</p>
+              </div>
+              <div class="step-status cam-step__viz" data-tab-item>
+                <div class="mini mini--frame mini--detect" data-mini="detect" aria-hidden="true">
+                  <div class="mf-screen">
+                    <span class="mf-floor"></span><span class="mf-rack mf-rack--a"></span><span class="mf-person"><i></i></span>
+                    <span class="mf-box" data-md-box><span class="mf-box__label">NO VEST <b data-md-score>0.94</b></span></span>
+                    <span class="mf-live"><i class="cam-feed__rec"></i>CAM 03 · 14:32:08</span>
+                  </div>
+                  <div class="mf-meter"><span>Confidence</span><span class="mf-meter__bar"><i data-md-bar></i></span><b data-md-pct>94%</b></div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Event detected</p>
+              </div>
+            </div>
+            <div class="tabs__panel step-panel cam-step-panel" role="tabpanel" id="cam-step-4" aria-labelledby="cam-step-tab-4" tabindex="0">
+              <div class="cam-step__what" data-tab-item>
+                <p class="eyebrow">Step 04 / Alert</p>
+                <h3 class="cam-step__h">What happens in Camera AI</h3>
+                <p>Relevant team members receive instant alerts with video clips attached. Every event is logged to your central server.</p>
+              </div>
+              <div class="cam-step__why" data-tab-item>
+                <h3 class="cam-step__h">Why it matters</h3>
+                <p>Information reaches the right person while the event is happening, enabling timely action.</p>
+              </div>
+              <div class="step-status cam-step__viz" data-tab-item>
+                <div class="mini mini--alert" data-mini="alert" aria-hidden="true">
+                  <div class="ma-phone">
+                    <span class="ma-notch"></span>
+                    <div class="ma-card" data-ma-card>
+                      <span class="ma-card__head"><span class="ma-card__app"><!-- @icon bell-ring --></span><b>Camera AI</b><small>now</small></span>
+                      <span class="ma-card__title">No vest · Zone A · CAM 03</span>
+                      <span class="ma-clip" data-ma-clip><span class="ma-clip__play"><!-- @icon play --></span><span class="ma-clip__bar"><i data-ma-prog></i></span><small>0:08</small></span>
+                    </div>
+                    <span class="ma-log" data-ma-log><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Logged to central server</span>
+                  </div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Alert delivered</p>
+              </div>
+            </div>
+            <div class="tabs__panel step-panel cam-step-panel" role="tabpanel" id="cam-step-5" aria-labelledby="cam-step-tab-5" tabindex="0">
+              <div class="cam-step__what" data-tab-item>
+                <p class="eyebrow">Step 05 / Improve</p>
+                <h3 class="cam-step__h">What happens in Camera AI</h3>
+                <p>Your team reviews alerts, fine-tunes thresholds, and can add new detections or cameras as your needs evolve.</p>
+              </div>
+              <div class="cam-step__why" data-tab-item>
+                <h3 class="cam-step__h">Why it matters</h3>
+                <p>You reduce false alarms and expand coverage as your requirements grow.</p>
+              </div>
+              <div class="step-status cam-step__viz" data-tab-item>
+                <div class="mini mini--improve" data-mini="improve" aria-hidden="true">
+                  <div class="mi-row"><span>Detection threshold</span><b data-mi-val>0.60</b></div>
+                  <div class="mi-slider"><span class="mi-slider__track"><i data-mi-fill></i></span><span class="mi-slider__knob" data-mi-knob></span></div>
+                  <div class="mi-stats">
+                    <span class="mi-stat"><small>False alarms / day</small><b data-mi-fa>14</b></span>
+                    <span class="mi-stat"><small>Cameras covered</small><b data-mi-cams>24</b></span>
+                  </div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Threshold updated</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="visually-hidden">
+        <table>
+          <caption>How Camera AI works, step by step</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">What happens in Camera AI</th><th scope="col">Why it matters</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Connect</th><td>EVIRA joins your network, finds your IP cameras through RTSP or ONVIF, and verifies every video stream.</td><td>Brings all your cameras into one system with no need for replacement or rewiring.</td></tr>
+            <tr><th scope="row">Choose</th><td>You select which risks each camera should monitor, like PPE compliance, fire, intrusion or number plates, and mark the zones that matter.</td><td>Makes sure each camera focuses on the specific risks, not everything.</td></tr>
+            <tr><th scope="row">Detect</th><td>AI models on the device analyze every frame in real time. It checks for your chosen risks and assigns each event a confidence score.</td><td>Turns hours of footage into a short list of real events, in less than 2 seconds.</td></tr>
+            <tr><th scope="row">Alert</th><td>Relevant team members receive instant alerts with video clips attached. Every event is logged to your central server.</td><td>Information reaches the right person while the event is happening, enabling timely action.</td></tr>
+            <tr><th scope="row">Improve</th><td>Your team reviews alerts, fine-tunes thresholds, and can add new detections or cameras as your needs evolve.</td><td>You reduce false alarms and expand coverage as your requirements grow.</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="cam-hiw__close" data-reveal-item>That workflow is what makes Camera AI so valuable. It transforms hours of unwatched footage into a manageable stream of actionable alerts and gives your teams a consistent and efficient way to focus on what truly matters.</p>
+      </div>
+    </section>
+
+    <!-- ============================== S8 CTA BAND (dark band in a white section) ============================== -->
+    <section class="section section--white cam-band" aria-label="Become a partner">
+      <div class="container">
+        <div class="cta-band" data-reveal-item>
+          <p class="cta-band__title cta-band__title--long">Make every camera you install smarter by partnering with us. Let's explore how Camera AI can enhance your solutions and add value to the sites you serve.</p>
+          <!-- TODO(client): partner enquiries use the booking form for now; confirm or send a separate partner form (CLIENT_REQUESTS.md K3). -->
+          <button class="btn btn--light" type="button" data-book data-source="cam-partner" data-book-title="Become a partner"><span class="btn__label">Become a partner <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== S9 WHO USES CAMERA AI? draggable slider (cream) ============================== -->
+    <section class="section section--cream cam-who" id="who" aria-labelledby="cam-s9-title" data-reveal>
+      <div class="container">
+        <div class="cam-who__head">
+          <div class="section-head">
+            <h2 id="cam-s9-title" data-split>Who uses Camera AI?</h2>
+            <p class="section-head__intro" data-reveal-item>Camera AI is trusted by safety, security, operations, IT, compliance, and leadership teams. Anyone responsible for site activities, but unable to be everywhere at once. Once deployed, it quickly becomes an essential tool that everyone on site depends on.</p>
+          </div>
+          <div class="cam-who__nav" data-reveal-item>
+            <button class="cam-who__arrow" type="button" aria-label="Previous team" aria-controls="cam-who-track" data-slider-prev><!-- @icon chevron-left --></button>
+            <button class="cam-who__arrow" type="button" aria-label="Next team" aria-controls="cam-who-track" data-slider-next><!-- @icon chevron-right --></button>
+          </div>
+        </div>
+      </div>
+      <div class="cam-who__viewport" data-reveal-item>
+        <ul class="cam-who__track" id="cam-who-track" role="list" aria-label="Teams that use Camera AI" tabindex="0" data-slider>
+          <li class="cam-team" data-slide aria-roledescription="slide" aria-label="1 of 6">
+            <div class="cam-team__media"><picture><source type="image/avif" srcset="images/stock/cam-team-safety-480.avif 480w, images/stock/cam-team-safety-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-team-safety-800.webp" srcset="images/stock/cam-team-safety-480.webp 480w, images/stock/cam-team-safety-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Worker in a hard hat at an electrical panel" loading="lazy" decoding="async" data-stock="cam-team-safety" /></picture></div>
+            <div class="cam-team__body">
+              <span class="icon-tile icon-tile--sm"><!-- @icon hard-hat --></span>
+              <h3 class="cam-team__title">Safety and HSE teams</h3>
+              <p>Use Camera AI to monitor PPE compliance, restricted zones, and unsafe acts across every shift, with automatic video clips saved for each violation. This frees up time to address root causes instead of gathering evidence.</p>
+            </div>
+          </li>
+          <li class="cam-team" data-slide aria-roledescription="slide" aria-label="2 of 6">
+            <div class="cam-team__media"><picture><source type="image/avif" srcset="images/stock/cam-team-security-480.avif 480w, images/stock/cam-team-security-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-team-security-800.webp" srcset="images/stock/cam-team-security-480.webp 480w, images/stock/cam-team-security-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Operators working at monitors in a control room" loading="lazy" decoding="async" data-stock="cam-team-security" /></picture></div>
+            <div class="cam-team__body">
+              <span class="icon-tile icon-tile--sm"><!-- @icon shield-check --></span>
+              <h3 class="cam-team__title">Security teams</h3>
+              <p>Rely on Camera AI to detect intrusions, boundary crossings, and after-hours entries as they happen. Camera AI eliminates the need to watch dozens of feeds or discover incidents late.</p>
+            </div>
+          </li>
+          <li class="cam-team" data-slide aria-roledescription="slide" aria-label="3 of 6">
+            <div class="cam-team__media"><picture><source type="image/avif" srcset="images/stock/cam-team-operations-480.avif 480w, images/stock/cam-team-operations-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-team-operations-800.webp" srcset="images/stock/cam-team-operations-480.webp 480w, images/stock/cam-team-operations-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Robotic assembly line on a plant floor" loading="lazy" decoding="async" data-stock="cam-team-operations" /></picture></div>
+            <div class="cam-team__body">
+              <span class="icon-tile icon-tile--sm"><!-- @icon factory --></span>
+              <h3 class="cam-team__title">Plant and operations managers</h3>
+              <p>Gain real-time visibility of the floor, yard, and gates without leaving the office. Issues like forklift speeding, bottlenecks, and missed procedures are flagged instantly as events.</p>
+            </div>
+          </li>
+          <li class="cam-team" data-slide aria-roledescription="slide" aria-label="4 of 6">
+            <div class="cam-team__media"><picture><source type="image/avif" srcset="images/stock/cam-team-it-480.avif 480w, images/stock/cam-team-it-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-team-it-800.webp" srcset="images/stock/cam-team-it-480.webp 480w, images/stock/cam-team-it-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Engineer with a tablet in a server corridor" loading="lazy" decoding="async" data-stock="cam-team-it" /></picture></div>
+            <div class="cam-team__body">
+              <span class="icon-tile icon-tile--sm"><!-- @icon server --></span>
+              <h3 class="cam-team__title">IT and infrastructure teams</h3>
+              <p>Benefit from rapid deployment and seamless integration, as Camera AI processes everything on your site network and works with existing VMS and NVR systems. It adds intelligence without adding risk.</p>
+            </div>
+          </li>
+          <li class="cam-team" data-slide aria-roledescription="slide" aria-label="5 of 6">
+            <div class="cam-team__media"><picture><source type="image/avif" srcset="images/stock/cam-team-compliance-480.avif 480w, images/stock/cam-team-compliance-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-team-compliance-800.webp" srcset="images/stock/cam-team-compliance-480.webp 480w, images/stock/cam-team-compliance-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Reviewing drawings and records at a desk" loading="lazy" decoding="async" data-stock="cam-team-compliance" /></picture></div>
+            <div class="cam-team__body">
+              <span class="icon-tile icon-tile--sm"><!-- @icon clipboard-check --></span>
+              <h3 class="cam-team__title">Compliance and audit teams</h3>
+              <p>Maintain a complete, time-stamped record of violations and corrective actions, ready to stand up to auditors, insurers, and regulators at any time.</p>
+            </div>
+          </li>
+          <li class="cam-team" data-slide aria-roledescription="slide" aria-label="6 of 6">
+            <div class="cam-team__media"><picture><source type="image/avif" srcset="images/stock/cam-team-leadership-480.avif 480w, images/stock/cam-team-leadership-800.avif 800w" sizes="(min-width: 992px) 380px, 90vw" /><img src="images/stock/cam-team-leadership-800.webp" srcset="images/stock/cam-team-leadership-480.webp 480w, images/stock/cam-team-leadership-800.webp 800w" sizes="(min-width: 992px) 380px, 90vw" width="800" height="500" alt="Leadership team in a meeting" loading="lazy" decoding="async" data-stock="cam-team-leadership" /></picture></div>
+            <div class="cam-team__body">
+              <span class="icon-tile icon-tile--sm"><!-- @icon briefcase --></span>
+              <h3 class="cam-team__title">Leadership and site owners</h3>
+              <p>Get a clear overview across all sites, including event counts, response times, and month-over-month improvements. Camera AI enables data-driven decisions at the highest level.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="container">
+        <div class="cam-who__progress" aria-hidden="true"><i data-slider-bar></i></div>
+      </div>
+    </section>
+
+    <!-- ============================== S10 THE FUTURE OF CAMERA AI: timeline (white) ============================== -->
+    <section class="section section--white cam-future" id="future" aria-labelledby="cam-s10-title" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="cam-s10-title" data-split>What is the future of Camera AI?</h2>
+        </div>
+        <ol class="cam-tl" data-cam-tl>
+          <li class="cam-tl__rail" aria-hidden="true"><i data-tl-fill></i></li>
+          <li class="cam-tl__item" data-tl-item>
+            <span class="cam-tl__num" aria-hidden="true">01</span>
+            <h3 class="cam-tl__title">AI is taking on a larger role</h3>
+            <p class="cam-tl__body">AI is now handling tasks that once required entire control rooms, like checking PPE, detecting fires, and counting crowds across hundreds of cameras simultaneously. With solid edge hardware and extensive detection libraries, your team gets wider coverage without getting bigger.</p>
+          </li>
+          <li class="cam-tl__item" data-tl-item>
+            <span class="cam-tl__num" aria-hidden="true">02</span>
+            <h3 class="cam-tl__title">Safety-critical alerts are moving to the edge</h3>
+            <p class="cam-tl__body">For incidents like fires, intrusions, or PPE violations, every second counts. Organizations are increasingly deploying AI directly on-site, ensuring ultra-fast, private, and reliable detection. Even if internet connectivity drops.</p>
+          </li>
+          <li class="cam-tl__item" data-tl-item>
+            <span class="cam-tl__num" aria-hidden="true">03</span>
+            <h3 class="cam-tl__title">Auditors and insurers demand proof</h3>
+            <p class="cam-tl__body">Regulators and insurers now expect continuous, verifiable safety controls, and not just snapshots from inspections. Camera AI delivers time-stamped records of every detection and your team's response, making audits and insurance reviews straightforward.</p>
+          </li>
+          <li class="cam-tl__item" data-tl-item>
+            <span class="cam-tl__num" aria-hidden="true">04</span>
+            <h3 class="cam-tl__title">Video is becoming searchable and actionable</h3>
+            <div class="cam-tl__body">
+              <p>Advances in AI and language models are making it possible to search and summarize video with natural language commands. Imagine asking, "Show me every time the east gate was open after 10 PM." Sites that build structured event data with Camera AI will be best positioned to harness these capabilities as they become mainstream.</p>
+              <div class="cam-search" data-cam-search aria-hidden="true">
+                <div class="cam-search__bar"><!-- @icon search --><span class="cam-search__q" data-search-q>Show me every time the east gate was open after 10 PM</span><i class="cam-search__caret"></i></div>
+                <ul class="cam-search__results">
+                  <li data-search-row><i class="cam-search__th"></i><span><b>East gate · open</b>Mon · 22:41 · 3 min</span><em>CAM 12</em></li>
+                  <li data-search-row><i class="cam-search__th"></i><span><b>East gate · open</b>Wed · 23:07 · 11 min</span><em>CAM 12</em></li>
+                  <li data-search-row><i class="cam-search__th"></i><span><b>East gate · open</b>Sat · 22:15 · 6 min</span><em>CAM 12</em></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="cam-future__close" data-reveal-item>Camera AI is at the center of this evolution. Whether it's reducing response times, proving compliance, or preparing for smarter video search, Camera AI puts your site at the forefront. The organizations that act now, making their cameras actively watch, will be the ones ready to reap the benefits of the future.</p>
+      </div>
+    </section>
+
+    <!-- ============================== S11 CTA BAND (dark band in a white section) ============================== -->
+    <section class="section section--white cam-band cam-band--2" aria-label="Book a discovery call">
+      <div class="container">
+        <div class="cta-band" data-reveal-item>
+          <p class="cta-band__title cta-band__title--long">A big decision deserves a conversation. Book 30 minutes with one of our product specialists to explore how Camera AI can work for you.</p>
+          <button class="btn btn--light" type="button" data-book data-source="cam-cta-3"><span class="btn__label">Book a discovery call <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== S12 FAQS (cream) ============================== -->
+    <section class="section section--cream faq section--centered" id="faqs" aria-labelledby="cam-faq-title" data-reveal>
+      <div class="container faq__inner">
+        <h2 id="cam-faq-title" class="section-title" data-split>FAQs</h2>
+        <div class="faq-list faq-single" data-faq data-reveal-item>
+          <div class="faq-item is-open" data-faq-item>
+            <h3 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="cam-faq-q-1" aria-expanded="true" aria-controls="cam-faq-a-1">
+                <span>How do I know if my site has outgrown manual monitoring?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-item__a" id="cam-faq-a-1" role="region" aria-labelledby="cam-faq-q-1">
+              <p>You have outgrown manual monitoring when your team spends more time watching or reviewing footage than acting. Such as discovering incidents the next morning, leaving cameras unchecked at night, or requiring guards to watch dozens of screens across multiple shifts. If you recognize more than one of these issues, it's likely time to consider automation.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item>
+            <h3 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="cam-faq-q-2" aria-expanded="false" aria-controls="cam-faq-a-2">
+                <span>How many cameras justify using Camera AI?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-item__a" id="cam-faq-a-2" role="region" aria-labelledby="cam-faq-q-2">
+              <p>Most sites start exploring Camera AI when they have a few dozen cameras, but camera count isn't the only factor. The real threshold is risk: how costly a missed event would be, how many shifts and locations you cover, and the manpower required to monitor everything. A single high-risk area with 10 cameras may need AI more than a low-risk office with 100 cameras.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item>
+            <h3 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="cam-faq-q-3" aria-expanded="false" aria-controls="cam-faq-a-3">
+                <span>Can a DVR, NVR, or VMS replace Camera AI?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-item__a" id="cam-faq-a-3" role="region" aria-labelledby="cam-faq-q-3">
+              <p>No. DVRs, NVRs, and VMS platforms are designed to record, store, and display video, not interpret it. While they may offer basic motion alerts, these often generate false alarms and miss meaningful events. Over time, such workarounds prove insufficient.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item>
+            <h3 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="cam-faq-q-4" aria-expanded="false" aria-controls="cam-faq-a-4">
+                <span>Does Camera AI replace my existing CCTV system?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-item__a" id="cam-faq-a-4" role="region" aria-labelledby="cam-faq-q-4">
+              <p>No. Camera AI works alongside your existing cameras and recording systems. Your cameras continue to capture video, and your NVR or VMS stores it. Camera AI reads the same streams, adding detection and alerting capabilities. It's compatible with any RTSP or ONVIF IP camera.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item>
+            <h3 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="cam-faq-q-5" aria-expanded="false" aria-controls="cam-faq-a-5">
+                <span>What is the average ROI of Camera AI?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-item__a" id="cam-faq-a-5" role="region" aria-labelledby="cam-faq-q-5">
+              <p>ROI comes from faster incident responses, fewer safety and security events, stronger audit records, and freeing up guard time for proactive response. The exact ROI depends on your site and priorities, but most teams see immediate improvements in response time and audit outcomes.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item>
+            <h3 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="cam-faq-q-6" aria-expanded="false" aria-controls="cam-faq-a-6">
+                <span>How long does it take to implement Camera AI?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-item__a" id="cam-faq-a-6" role="region" aria-labelledby="cam-faq-q-6">
+              <!-- TODO(client): typo kept verbatim ("while - custom builds"), see CLIENT_REQUESTS.md K4. -->
+              <p>A pilot deployment on your own cameras takes less than 10 days. Ready-made solutions go live in 1–3 weeks, while - custom builds typically take 2–6 weeks. Hardware setup is quick. EVIRA can deliver its first detection in under 15 minutes. Most of the time is spent selecting detections and refining thresholds for your needs.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item>
+            <h3 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="cam-faq-q-7" aria-expanded="false" aria-controls="cam-faq-a-7">
+                <span>How do you connect existing cameras and VMS to Camera AI?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-item__a" id="cam-faq-a-7" role="region" aria-labelledby="cam-faq-q-7">
+              <p>Most sites connect via RTSP or ONVIF streams, a DVR or NVR bridge for older cameras, or direct integration with VMS platforms like Milestone, Hikvision, Dahua, and Genetec. The edge device scans your network, locates cameras, verifies streams, and maps each feed to the desired detections.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item>
+            <h3 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="cam-faq-q-8" aria-expanded="false" aria-controls="cam-faq-a-8">
+                <span>What is a confidence score, and why does it matter?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-item__a" id="cam-faq-a-8" role="region" aria-labelledby="cam-faq-q-8">
+              <p>A confidence score indicates how certain the AI is that an event is genuine. For example, a fire at 70% or a missing vest at 82%. You set the threshold: high enough to reduce false alarms, low enough not to miss real events. Fine-tuning these settings is part of every pilot.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item>
+            <h3 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="cam-faq-q-9" aria-expanded="false" aria-controls="cam-faq-a-9">
+                <span>How does Camera AI support compliance with PPE, fire safety, and privacy rules?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-item__a" id="cam-faq-a-9" role="region" aria-labelledby="cam-faq-q-9">
+              <p>For PPE and fire safety, Camera AI stores a time-stamped clip of every violation, providing a reliable audit trail. For privacy, all processing remains local by default, and features like face recognition are optional, with consent and data retention rules you control.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-faq-item>
+            <h3 class="faq-item__q">
+              <button class="faq-item__btn" type="button" id="cam-faq-q-10" aria-expanded="false" aria-controls="cam-faq-a-10">
+                <span>Can Camera AI work with language models and AI assistants?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-item__a" id="cam-faq-a-10" role="region" aria-labelledby="cam-faq-q-10">
+              <p>Yes, as a custom solution. E-Alphabits can integrate Camera AI event data with language models and automation tools, enabling plain-language search, summaries, and automated workflows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT (shared component, inline) ============================== -->
+    <section class="section section--white contact-section" id="contact" aria-labelledby="ct-title">
+      <div class="container">
+        <!-- @include contact p=ct source=cam-inline-footer variant=inline -->
+      </div>
+    </section>
+  </main>
+
+  <!-- @include site-footer -->
+  <!-- @include site-overlays -->
+
+  <script type="module" src="./src/js/main.js"></script>
+  <script type="module" src="./src/js/pages/camera-ai.js"></script>
+</body>
+</html>

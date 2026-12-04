@@ -314,6 +314,12 @@ export function initContact() {
     if (!trigger) return;
     e.preventDefault();
     modalContact.setSource(trigger.dataset.source || trigger.closest('section[id]')?.id || 'unknown');
+    // Optional per-button modal title (e.g. "Become a partner"); otherwise the default headline.
+    const title = modalEl.querySelector('.contact__title');
+    if (title) {
+      title.dataset.default ??= title.innerHTML;
+      if (trigger.dataset.bookTitle) title.textContent = trigger.dataset.bookTitle; else title.innerHTML = title.dataset.default;
+    }
     modal.open(trigger);
   });
 }

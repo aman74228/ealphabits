@@ -19,5 +19,6 @@
 @import './sections/shared-components.css';
 @import './pages/enterprise-ai.css';
 @import './pages/iot.css';
+@import './pages/camera-ai.css';
 @import './polish.css';
 @import './sections/home-refine.css';

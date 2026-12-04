@@ -18,7 +18,7 @@ export default defineConfig({
         main: resolve('index.html'),
         enterpriseAi: resolve('enterprise-ai-automation.html'),
         iot: resolve('iot-services.html'),
-        // cameraAi: resolve('camera-ai.html'),         // after IoT
+        cameraAi: resolve('camera-ai.html'),
       },
     },
     assetsInlineLimit: 0,

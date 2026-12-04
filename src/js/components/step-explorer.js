@@ -88,6 +88,47 @@ const MINI = {
       .fromTo(units, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'eaOut', stagger: { each: 0.05, from: 'start' }, clearProps: 'transform,opacity' })
       .fromTo(badge, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'eaOut', clearProps: 'transform' }, '-=0.1');
   },
+  // ---- Camera AI (S7) ----
+  connect(el, rm) {                                               // cameras found one by one, wires reach EVIRA
+    const cams = [...el.querySelectorAll('[data-mc-cam]')]; const wires = [...el.querySelectorAll('[data-mc-wire]')]; const count = el.querySelector('[data-mc-count]');
+    const done = (n) => { count.textContent = `${n} / 4 streams`; };
+    cams.forEach((c) => c.classList.remove('is-on')); gsap.set(wires, { '--s': 0 }); done(0);
+    if (rm) { cams.forEach((c) => c.classList.add('is-on')); gsap.set(wires, { '--s': 1 }); done(4); return; }
+    const tl = gsap.timeline({ delay: 0.2 });
+    cams.forEach((c, i) => tl.to(wires[i], { '--s': 1, duration: 0.25, ease: 'eaInOut', onStart: () => c.classList.add('is-on'), onComplete: () => done(i + 1) }, i * 0.3));
+    tl.fromTo(el.querySelector('[data-mc-hub]'), { scale: 0.94 }, { scale: 1, duration: 0.25, ease: 'eaOut', clearProps: 'transform' });
+  },
+  choose(el, rm) {                                                // zones drawn on the frame, risks picked
+    const zones = el.querySelectorAll('[data-mf-zone]'); const tags = el.querySelectorAll('[data-mf-tag]');
+    if (rm) { gsap.set([...zones, ...tags], { clearProps: 'all' }); return; }
+    gsap.timeline({ delay: 0.15 })
+      .fromTo(zones, { opacity: 0, scale: 0.86, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.5, ease: 'eaOut', stagger: 0.25, clearProps: 'transform,opacity' })
+      .fromTo(tags, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25, ease: 'eaOut', stagger: 0.25, clearProps: 'transform,opacity' }, '-=0.35');
+  },
+  detect(el, rm) {                                                // box locks on, confidence climbs to 0.94
+    const box = el.querySelector('[data-md-box]'); const score = el.querySelector('[data-md-score]'); const bar = el.querySelector('[data-md-bar]'); const pct = el.querySelector('[data-md-pct]');
+    const set = (v) => { score.textContent = v.toFixed(2); pct.textContent = `${Math.round(v * 100)}%`; gsap.set(bar, { scaleX: v / 0.94 }); };
+    if (rm) { set(0.94); return; }
+    const o = { v: 0 }; set(0);
+    gsap.timeline({ delay: 0.15 })
+      .fromTo(box, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'eaOut', clearProps: 'transform,opacity' })
+      .to(o, { v: 0.94, duration: 0.9, ease: 'eaOut', onUpdate: () => set(o.v) }, '-=0.2');
+  },
+  alert(el, rm) {                                                 // the alert lands on the phone, clip plays, event logged
+    const card = el.querySelector('[data-ma-card]'); const prog = el.querySelector('[data-ma-prog]'); const log = el.querySelector('[data-ma-log]');
+    if (rm) { gsap.set(prog, { scaleX: 0.35 }); return; }
+    gsap.timeline({ delay: 0.15 })
+      .fromTo(card, { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'eaOut', clearProps: 'transform,opacity' })
+      .fromTo(prog, { scaleX: 0 }, { scaleX: 0.35, duration: 0.9, ease: 'eaInOut' })
+      .fromTo(log, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25, ease: 'eaOut', clearProps: 'transform,opacity' }, '-=0.4');
+  },
+  improve(el, rm) {                                               // threshold up → false alarms down, coverage up
+    const val = el.querySelector('[data-mi-val]'); const fa = el.querySelector('[data-mi-fa]'); const cams = el.querySelector('[data-mi-cams]');
+    const set = (p) => { el.style.setProperty('--v', (0.6 + 0.22 * p).toFixed(3)); val.textContent = (0.6 + 0.22 * p).toFixed(2); fa.textContent = Math.round(14 - 9 * p); cams.textContent = Math.round(24 + 8 * p); };
+    if (rm) { set(1); return; }
+    const o = { p: 0 }; set(0);
+    gsap.to(o, { p: 1, duration: 0.9, delay: 0.25, ease: 'eaInOut', onUpdate: () => set(o.p) });
+  },
   act(el, rm) {
     const toast = el.querySelector('[data-mini-toast]'); const state = el.querySelector('[data-mini-state]');
     state.classList.remove('is-done');

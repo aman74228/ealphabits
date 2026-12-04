@@ -27,10 +27,8 @@ Line numbers refer to v1.0.
 | L1 | WhatsApp number (international format, digits only) | Top bar "Talk on Whatsapp", footer "Chat on WhatsApp", floating button | `src/js/config.js` L3 |
 | L2 | Social profile URLs (LinkedIn, Instagram, YouTube, X) | Top bar icons | `src/js/config.js` L7 · `src/partials/site-header.html` L7 |
 | L3 | Product page URLs (Campus AI, Workplace AI, Safety AI) | Header › Product dropdown | `src/partials/site-header.html` L49 |
-| L4 | Service page URLs (Camera AI, IoT – Cyber security, Enterprise AI Solution) | Header › Services dropdown | `src/partials/site-header.html` L61 |
-| L5 | Target pages for the 4 hero CTAs ("Learn about EVIRA", "Explore our expertise in cybersecurity", "Learn about our edge in custom AI development", "Talk to us about your workflows"). Until then they open the booking modal. | Hero | `index.html` L225, L231, L237, L243 |
 | L6 | Blog post URLs (3) and the blog index URL | Latest insights | `index.html` L1001, L1006, L1017, L1028 |
-| L7 | Footer link URLs (Product, Solution, Company columns, Privacy Policy, Terms) | Footer | `src/partials/site-footer.html` L30 |
+| L7 | Footer link URLs (Product, Solution, Company columns, Privacy Policy, Terms). Camera AI, IoT Engineering and AI Automation are now linked. | Footer | `src/partials/site-footer.html` L30 |
 | L8 | Production domain (canonical, `og:url`, `og:image`, Organization JSON-LD) | `<head>` / SEO and social sharing | `index.html` L10 |
 | L9 | Sitemap URL (and go-live: set `STAGING=false`) | production `robots.txt` | `vite.partials.js` → `stagingGuard()` |
 
@@ -77,6 +75,21 @@ Line numbers refer to v1.0.
 | T7 | S8 "Why E-Alphabits" layout (stacked slabs, 4 reason cards) is our proposal, as requested. Confirm on review. | S8 | `iot-services.html` L517 |
 | T8 | Replace the 4 Unsplash tab images in S4: see [IMAGE_SOURCES.md](IMAGE_SOURCES.md). | S4 | `public/images/stock/` |
 
+## 8. Camera AI page
+
+| # | Request | Affects | Where |
+|---|---|---|---|
+| K1 | EVIRA product video (MP4 + WebM, ≤8 MB, 1080p, 8–12 s loop, no audio). A graded Pexels warehouse clip is used for now; drop the files in with the same names. | S1 hero video | `public/videos/cam-hero-placeholder.*` · `camera-ai.html` L158 |
+| K2 | Benefits 4 ("Cover more cameras and sites") and 5 ("Scalable coverage across sites") say nearly the same thing. Both are shown; keep both, merge, or drop one. | S3 bento | `camera-ai.html` L232 |
+| K3 | "Become a partner" opens the booking form with the title "Become a partner" (`data-source="cam-partner"`). Confirm, or send a separate partner form/URL. | S8 band | `camera-ai.html` L620 |
+| K4 | Typos kept verbatim until approved: H1 "Detections Alerts" → "Detection Alerts"; S2 H2 "Need A Camera AI" → "Need Camera AI"; S3 card 5 "the monitoring will being instantly" → "will begin instantly"; FAQ 6 "while - custom builds" → "while custom builds". | S1, S2, S3, FAQ | `camera-ai.html` L149, L187, L273, L818 |
+| K5 | Confirm the numbers: **80+** live deployments and **50+** vision AI algorithms (the old site said 88+ detections). | S4 numbers | `camera-ai.html` L285 |
+| K6 | Approve page meta title + description (drafted from the hero copy). | `<head>` | `camera-ai.html` L6 |
+| K7 | Production domain for canonical, `og:url`, `og:image`, JSON-LD and `sitemap.xml` (same ask as L8). | `<head>`, `public/sitemap.xml` | `camera-ai.html` L10 |
+| K8 | Breadcrumb "Services" points to `index.html#what-we-do` until a services index page exists (same ask as E5). | S1 breadcrumb | `camera-ai.html` L140 |
+| K9 | S2 body copy is 5 lines at 880px (the 3-line rule needs ~45% fewer words). Shown in full; send a shorter version or confirm. Suggested: *"200 cameras × 5 risks = **1,000** camera-risk pairs. Over three shifts, that's **3,000** checks every day, each with its own chance of being missed."* | S2 | `camera-ai.html` (S2 body) |
+| K10 | Replace the 15 Unsplash photos (S5 previews, S6, S9 team cards) with real site photos when available: see [IMAGE_SOURCES.md](IMAGE_SOURCES.md). | S5, S6, S9 | `public/images/stock/` |
+
 ## 6. Copy edits for approval
 
 Tightened so intro/body paragraphs stay within 3 lines (880px, 18px, line-height 1.6). The live build uses the **new** text; the original is kept here for comparison.
@@ -91,6 +104,10 @@ Tightened so intro/body paragraphs stay within 3 lines (880px, 18px, line-height
 **Pending:** The result › IoT and Cybersecurity and › Enterprise AI tightened text (the instruction was cut off). Current text: IoT 4 lines, Enterprise AI 3 lines.
 
 ## Already resolved (for reference)
+
+- Service page URLs (old L4): Header › Services now links Camera AI → `camera-ai.html`, IoT → `iot-services.html`, Enterprise AI → `enterprise-ai-automation.html`.
+- Hero CTA destinations (old L5): "Learn about EVIRA" → `camera-ai.html`, "Explore our expertise in cybersecurity" → `iot-services.html`, "Learn about our edge in custom AI development" → `enterprise-ai-automation.html`. "Talk to us about your workflows" keeps the booking popup.
+- Footer links Camera AI, IoT Engineering and AI Automation now point to the service pages.
 
 - Product name is **EVIRA** everywhere (footer "Arjun 1.0" replaced).
 - Webflow (not Framer) is the style reference.

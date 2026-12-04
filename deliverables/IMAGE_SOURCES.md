@@ -38,3 +38,25 @@ Not stock (kept as product images): key fob / PKI token (`hero-iot`, `what-we-do
 ### IoT page: not stock
 - **Biometric key fob** (S5): the existing E-Alphabits fob image (`assets-src/images/hero-iot.png`, originally `hero-section-iot-cyber-security.png`). TODO(client): Ratna's product photo.
 - **USB PKI token** (S5): a coded, unbranded render (inline SVG). No unbranded USB security-key photo was found on Unsplash's open CDN; any Unsplash photo can replace it (add it to `src/stock-manifest.json` as `iot-usb-token`). TODO(client): Ratna's product photo.
+
+### Camera AI page
+| File | Used on | Source | Photographer | Licence | Recommended replacement |
+|---|---|---|---|---|---|
+| `public/videos/cam-hero-placeholder.{mp4,webm}` + `cam-hero-poster-*` | Camera AI › Hero video (8.2 s seamless loop, 1280×720, graded, no audio) | Pexels video 4281239 "Men Working Inside A Hardware Warehouse" (high-angle warehouse view): `https://www.pexels.com/video/working-men-warehouse-box-4281239/` | to confirm* | Pexels License (free for commercial use, no attribution required) | **TODO(client): EVIRA video** (MP4 + WebM, ≤8 MB, 1080p, 8–12 s loop). Drop it in `public/videos/` with the same names; the coded overlay stays on top. |
+| `cam-detect-ppe.jpg` | Camera AI › What it can detect › Safety and PPE (hover preview) | Construction crew from above: `https://images.unsplash.com/photo-1504307651254-35680f356dfd` | to confirm* | Unsplash License | EVIRA still: PPE violation on site |
+| `cam-detect-fire.jpg` | › Fire and hazard | Welding sparks / hot work: `https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1` | to confirm* | Unsplash License | EVIRA still: flame / smoke detection |
+| `cam-detect-leaks.jpg` | › Leaks and spills | Industrial pipework: `https://images.unsplash.com/photo-1513828583688-c52646db42da` | to confirm* | Unsplash License | EVIRA still: oil or water leak |
+| `cam-detect-perimeter.jpg` | › Area and perimeter security | Refinery site: `https://images.unsplash.com/photo-1516937941344-00b4e0337589` | to confirm* | Unsplash License | EVIRA still: fence / tripwire at night |
+| `cam-detect-people.jpg` | › People and behavior | Crowd in a dark hall: `https://images.unsplash.com/photo-1540575467063-178a50c2df87` | to confirm* | Unsplash License | EVIRA still: crowd counting |
+| `cam-detect-vehicles.jpg` | › Vehicles and site operations | Warehouse floor with stock lanes: `https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d` | to confirm* | Unsplash License | EVIRA still: forklift / ANPR gate |
+| `cam-detect-traffic.jpg` | › Road and traffic | City street traffic: `https://images.unsplash.com/photo-1449824913935-59a10b8d2000` | to confirm* | Unsplash License | EVIRA still: road camera |
+| `cam-detect-housekeeping.jpg` | › Housekeeping and hygiene | Row of waste bins: `https://images.unsplash.com/photo-1532996122724-e3c354a0b15b` | to confirm* | Unsplash License | EVIRA still: bin overflow |
+| `cam-detect-identity.jpg` | › Identity and access | Face with safety glasses: `https://images.unsplash.com/photo-1581093588401-fbb62a02f120` | to confirm* | Unsplash License | EVIRA still: face capture at an entry (with consent) |
+| `cam-team-safety.jpg` | Camera AI › Who uses it › Safety and HSE (slider card) | Worker in hard hat: `https://images.unsplash.com/photo-1621905252507-b35492cc74b4` | to confirm* | Unsplash License | client HSE team on site |
+| `cam-team-security.jpg` | › Security teams | Control room operators at monitors: `https://images.unsplash.com/photo-1581092795360-fd1ca04f0952` | to confirm* | Unsplash License | client security control room |
+| `cam-team-operations.jpg` | › Plant and operations managers | Robotic assembly line: `https://images.unsplash.com/photo-1567789884554-0b844b597180` | to confirm* | Unsplash License | client plant floor |
+| `cam-team-it.jpg` | › IT and infrastructure | Engineer with tablet in a server corridor: `https://images.unsplash.com/photo-1573164713988-8665fc963095` | to confirm* | Unsplash License | client IT / network room |
+| `cam-team-compliance.jpg` | › Compliance and audit | Reviewing drawings and records at a desk: `https://images.unsplash.com/photo-1581092160562-40aa08e78837` | to confirm* | Unsplash License | audit review with EVIRA reports |
+| `cam-team-leadership.jpg` | › Leadership and site owners | Leadership meeting with presenter: `https://images.unsplash.com/photo-1542744173-8e7e53415bb0` | to confirm* | Unsplash License | client leadership review |
+
+Not stock: S6 uses the existing EVIRA camera visual (`public/images/hero-camera-ai.*`) with a coded detection overlay.

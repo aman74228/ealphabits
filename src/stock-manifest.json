@@ -145,5 +145,125 @@
       1280
     ],
     "alt": "Forms and paperwork spread across a desk"
+  },
+  "cam-detect-ppe": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-detect-fire": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-detect-leaks": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-detect-perimeter": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-detect-people": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-detect-vehicles": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-detect-traffic": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-detect-housekeeping": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-detect-identity": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-team-safety": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-team-security": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-team-operations": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-team-it": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-team-compliance": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
+  },
+  "cam-team-leadership": {
+    "position": "50% 50%",
+    "sizes": [
+      480,
+      800
+    ],
+    "alt": ""
   }
 }

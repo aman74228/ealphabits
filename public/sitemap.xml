@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO(client): replace the staging domain with the production domain before go-live (and reference this file in robots.txt). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ankits-stupendous-site-e98e2f.webflow.io/</loc></url>
+  <url><loc>https://ankits-stupendous-site-e98e2f.webflow.io/camera-ai.html</loc></url>
+  <url><loc>https://ankits-stupendous-site-e98e2f.webflow.io/iot-services.html</loc></url>
+  <url><loc>https://ankits-stupendous-site-e98e2f.webflow.io/enterprise-ai-automation.html</loc></url>
+</urlset>
