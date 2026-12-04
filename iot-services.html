@@ -417,9 +417,12 @@
                 <h3 class="step-panel__title">Requirements and challenges</h3>
                 <p class="step-panel__body">We learn what your product needs to do, where it will be used, and which challenges it needs to solve.</p>
               </div>
-              <div class="step-status step-status--track" data-tab-item>
-                <span class="icon-tile" data-anim="drop"><!-- @icon search --></span>
-                <span class="step-track" aria-hidden="true"><i class="is-on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>
+              <div class="step-status" data-tab-item>
+                <div class="mini mini--extract" data-mini="understand" aria-hidden="true">
+                  <div class="mini__doc"><span class="mini__doc-head"><!-- @icon file-text --></span><i class="mini__sk" style="--w:80%"></i><i class="mini__sk mini__sk--hl" style="--w:64%" data-mini-hl></i><i class="mini__sk" style="--w:72%"></i><i class="mini__sk mini__sk--hl" style="--w:48%" data-mini-hl></i><i class="mini__sk" style="--w:76%"></i><i class="mini__sk mini__sk--hl" style="--w:56%" data-mini-hl></i></div>
+                  <div class="mini__fields"><span class="mini__field" data-mini-field><!-- @icon battery-full --><i class="mini__sk" style="--w:70%"></i></span><span class="mini__field" data-mini-field><!-- @icon wifi --><i class="mini__sk" style="--w:52%"></i></span><span class="mini__field" data-mini-field><!-- @icon thermometer --><i class="mini__sk" style="--w:62%"></i></span></div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Requirements captured</p>
               </div>
             </div>
             <div class="tabs__panel step-panel" role="tabpanel" id="iot-step-2" aria-labelledby="iot-step-tab-2" tabindex="0">
@@ -428,9 +431,17 @@
                 <h3 class="step-panel__title">Architecture and planning</h3>
                 <p class="step-panel__body">Our engineers define the hardware, firmware, connectivity, and software architecture needed to bring your product together.</p>
               </div>
-              <div class="step-status step-status--track" data-tab-item>
-                <span class="icon-tile" data-anim="sparkle"><!-- @icon pen-tool --></span>
-                <span class="step-track" aria-hidden="true"><i class="is-done"></i><i class="is-on"></i><i class=""></i><i class=""></i><i class=""></i></span>
+              <div class="step-status" data-tab-item>
+                <div class="mini mini--arch" data-mini="arch" aria-hidden="true">
+                  <div class="mini__arch">
+                    <span class="mini__node" data-mini-node><span class="mini__node-ic"><!-- @icon radio --></span><b>Sensor</b></span><span class="mini__wire" data-mini-wire><i></i></span>
+                    <span class="mini__node" data-mini-node><span class="mini__node-ic"><!-- @icon cpu --></span><b>Device</b></span><span class="mini__wire" data-mini-wire><i></i></span>
+                    <span class="mini__node" data-mini-node><span class="mini__node-ic"><!-- @icon cloud --></span><b>Cloud</b></span><span class="mini__wire" data-mini-wire><i></i></span>
+                    <span class="mini__node" data-mini-node><span class="mini__node-ic"><!-- @icon smartphone --></span><b>App</b></span>
+                  </div>
+                  <div class="mini__grid-note"><i class="mini__sk" style="--w:46%"></i><i class="mini__sk" style="--w:30%"></i></div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Architecture defined</p>
               </div>
             </div>
             <div class="tabs__panel step-panel" role="tabpanel" id="iot-step-3" aria-labelledby="iot-step-tab-3" tabindex="0">
@@ -439,9 +450,19 @@
                 <h3 class="step-panel__title">Build and integrate</h3>
                 <p class="step-panel__body">We develop and integrate hardware, software, and cloud components to deliver IoT solutions for business needs.</p>
               </div>
-              <div class="step-status step-status--track" data-tab-item>
-                <span class="icon-tile" data-anim="travel"><!-- @icon code-xml --></span>
-                <span class="step-track" aria-hidden="true"><i class="is-done"></i><i class="is-done"></i><i class="is-on"></i><i class=""></i><i class=""></i></span>
+              <div class="step-status" data-tab-item>
+                <div class="mini mini--code" data-mini="code" aria-hidden="true">
+                  <div class="mini__head"><span class="mini__dots"><i></i><i></i><i></i></span><span class="mini__icon"><!-- @icon code-xml --></span></div>
+                  <div class="mini__editor">
+                    <span class="mini__ln" data-mini-ln><i class="mini__sk mini__sk--kw" style="--w:18%"></i><i class="mini__sk" style="--w:40%"></i></span>
+                    <span class="mini__ln mini__ln--in" data-mini-ln><i class="mini__sk mini__sk--fn" style="--w:26%"></i><i class="mini__sk" style="--w:30%"></i></span>
+                    <span class="mini__ln mini__ln--in" data-mini-ln><i class="mini__sk" style="--w:22%"></i><i class="mini__sk mini__sk--kw" style="--w:14%"></i><i class="mini__sk" style="--w:20%"></i></span>
+                    <span class="mini__ln mini__ln--in" data-mini-ln><i class="mini__sk mini__sk--fn" style="--w:34%"></i></span>
+                    <span class="mini__ln" data-mini-ln><i class="mini__sk mini__sk--kw" style="--w:10%"></i></span>
+                  </div>
+                  <div class="mini__flash"><span class="mini__chip"><!-- @icon cpu --></span><span class="mini__bar"><i data-mini-bar></i></span><span class="mini__pct" data-mini-pct>0%</span></div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Firmware built and flashed</p>
               </div>
             </div>
             <div class="tabs__panel step-panel" role="tabpanel" id="iot-step-4" aria-labelledby="iot-step-tab-4" tabindex="0">
@@ -450,9 +471,16 @@
                 <h3 class="step-panel__title">Test and improve</h3>
                 <p class="step-panel__body">We test your product against its requirements, identify issues, and refine its performance and reliability.</p>
               </div>
-              <div class="step-status step-status--track" data-tab-item>
-                <span class="icon-tile" data-anim="tick"><!-- @icon circle-check --></span>
-                <span class="step-track" aria-hidden="true"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-on"></i><i class=""></i></span>
+              <div class="step-status" data-tab-item>
+                <div class="mini mini--check" data-mini="validate" aria-hidden="true">
+                  <ul class="mini__list">
+                    <li class="mini__rule" data-mini-rule><span class="mini__tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mini__rule-ic"><!-- @icon battery-charging --></span><i class="mini__sk" style="--w:54%"></i></li>
+                    <li class="mini__rule" data-mini-rule><span class="mini__tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mini__rule-ic"><!-- @icon wifi --></span><i class="mini__sk" style="--w:62%"></i></li>
+                    <li class="mini__rule" data-mini-rule><span class="mini__tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mini__rule-ic"><!-- @icon thermometer --></span><i class="mini__sk" style="--w:46%"></i></li>
+                    <li class="mini__rule" data-mini-rule><span class="mini__tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mini__rule-ic"><!-- @icon shield-check --></span><i class="mini__sk" style="--w:58%"></i></li>
+                  </ul>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Tests passed</p>
               </div>
             </div>
             <div class="tabs__panel step-panel" role="tabpanel" id="iot-step-5" aria-labelledby="iot-step-tab-5" tabindex="0">
@@ -461,9 +489,12 @@
                 <h3 class="step-panel__title">Prepare for deployment</h3>
                 <p class="step-panel__body">We prepare the design for manufacturing and support your next steps toward deployment.</p>
               </div>
-              <div class="step-status step-status--track" data-tab-item>
-                <span class="icon-tile" data-anim="flash"><!-- @icon rocket --></span>
-                <span class="step-track" aria-hidden="true"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-on"></i></span>
+              <div class="step-status" data-tab-item>
+                <div class="mini mini--scale" data-mini="scale" aria-hidden="true">
+                  <div class="mini__units"><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span><span class="mini__unit" data-mini-unit><i></i></span></div>
+                  <div class="mini__ship"><span class="mini__ship-ic"><!-- @icon factory --></span><span class="mini__lines"><i class="mini__sk" style="--w:58%"></i><i class="mini__sk" style="--w:36%"></i></span><span class="mini__badge" data-mini-badge>Ready</span></div>
+                </div>
+                <p class="step-status__text"><span class="step-status__dot" aria-hidden="true"></span>Ready for manufacturing</p>
               </div>
             </div>
           </div>

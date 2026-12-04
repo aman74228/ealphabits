@@ -64,6 +64,19 @@ Line numbers refer to v1.0.
 | E5 | Breadcrumb "Services" link: there is no services index page yet, so it points to the homepage services overview (`index.html#what-we-do`). Send the URL if a services page is planned (update the link and the BreadcrumbList JSON-LD together). | S1 breadcrumb | `enterprise-ai-automation.html` (S1 comment) |
 | E6 | S4 CTA band (now the dark band, like every band): *"The right combination of AI, document processing, agents, and automation depends on your workflow and requirements."* is 125 characters, so it needs **3 lines** at any size in the band range (24–32px, max 640px wide). Two lines needs a line of ~100 characters or fewer. Send a shorter line, or confirm 3 lines. | S4 band | `enterprise-ai-automation.html` (S4) |
 
+## 7. IoT services page
+
+| # | Request | Affects | Where |
+|---|---|---|---|
+| T1 | Approve page meta title + description (drafted from the hero copy). | `<head>` | `iot-services.html` L6 |
+| T2 | Production domain for canonical, `og:url`, `og:image` and JSON-LD (same ask as L8). | `<head>` | `iot-services.html` L10 |
+| T3 | Breadcrumb "Services" points to `index.html#what-we-do` until a services index page exists (same ask as E5). | S1 breadcrumb | `iot-services.html` L147 |
+| T4 | The brief repeats the S5 intro at the end of S5; treated as a paste error and shown once. Confirm. | S5 | `iot-services.html` L260 |
+| T5 | Key fob product photo (from Ratna). The existing E-Alphabits fob image is used for now. | S5 product cards | `iot-services.html` L350 |
+| T6 | USB PKI token product photo (from Ratna). A coded, unbranded token render is used for now. | S5 product cards | `iot-services.html` L357 |
+| T7 | S8 "Why E-Alphabits" layout (stacked slabs, 4 reason cards) is our proposal, as requested. Confirm on review. | S8 | `iot-services.html` L517 |
+| T8 | Replace the 4 Unsplash tab images in S4: see [IMAGE_SOURCES.md](IMAGE_SOURCES.md). | S4 | `public/images/stock/` |
+
 ## 6. Copy edits for approval
 
 Tightened so intro/body paragraphs stay within 3 lines (880px, 18px, line-height 1.6). The live build uses the **new** text; the original is kept here for comparison.

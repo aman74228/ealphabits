@@ -64,6 +64,8 @@ Service and detail pages use the **page hero** (`.page-hero` in `src/styles/sect
 
 Enterprise AI page extras: the step explorer's status boxes are coded mini UIs (`[data-mini]`, animated in `src/js/components/step-explorer.js`); the hero workflow card is dark glass (`.eai-hero .wf-card`).
 
+IoT services page (`iot-services.html`, `src/styles/pages/iot.css`, `src/js/pages/iot.js`): dark page hero with an orbit diagram (glass label boxes; static under reduced motion); S4 vertical tabs with a sticky list and 16:9 images; S5 dark product cards plus a light Part B; S6 uses the shared step explorer with IoT minis (`data-mini="understand|arch|code|validate|scale"`, animated in `src/js/components/step-explorer.js`); S8 stacked slabs scrubbed on scroll (plain stack under reduced motion and on small screens); S9 FAQ with FAQPage JSON-LD. Booking buttons use `data-source` `iot-hero`, `iot-cta-1`, `iot-cta-2`. Open items: CLIENT_REQUESTS.md §7.
+
 ## Stock images
 
 Ten Unsplash photos (Unsplash License, self-hosted, never hotlinked) stand in until real photos arrive. **Replace stock images: see `IMAGE_SOURCES.md`.**

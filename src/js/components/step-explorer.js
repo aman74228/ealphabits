@@ -62,6 +62,32 @@ const MINI = {
       .to(dot, { x: end.x, y: end.y, duration: 0.55, ease: 'eaInOut', onStart: () => branches[pick].classList.add('is-on') })
       .add(() => { dests[pick].classList.add('is-on'); gsap.fromTo(dests[pick], { scale: 0.9 }, { scale: 1, duration: 0.4, ease: 'eaOut', clearProps: 'transform' }); });
   },
+  arch(el, rm) {                                                  // IoT: nodes + wires light up left to right
+    const nodes = [...el.querySelectorAll('[data-mini-node]')]; const wires = [...el.querySelectorAll('[data-mini-wire] i')];
+    nodes.forEach((n) => n.classList.remove('is-on')); gsap.set(wires, { scaleX: 0 });
+    if (rm) { nodes.forEach((n) => n.classList.add('is-on')); gsap.set(wires, { scaleX: 1 }); return; }
+    const tl = gsap.timeline({ delay: 0.2 });
+    nodes.forEach((n, i) => {
+      tl.add(() => { n.classList.add('is-on'); gsap.fromTo(n.firstElementChild, { scale: 0.85 }, { scale: 1, duration: 0.35, ease: 'eaOut', clearProps: 'transform' }); });
+      if (wires[i]) tl.to(wires[i], { scaleX: 1, duration: 0.3, ease: 'eaInOut' });
+    });
+  },
+  code(el, rm) {                                                  // IoT: code lines type in, then the firmware flashes
+    const lines = [...el.querySelectorAll('[data-mini-ln]')]; const bar = el.querySelector('[data-mini-bar]'); const pct = el.querySelector('[data-mini-pct]');
+    if (rm) { gsap.set(bar, { scaleX: 1 }); pct.textContent = '100%'; return; }
+    gsap.set(bar, { scaleX: 0 }); pct.textContent = '0%';
+    const o = { v: 0 };
+    gsap.timeline({ delay: 0.15 })
+      .fromTo(lines, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.28, ease: 'none', stagger: 0.16, clearProps: 'clipPath' })
+      .to(o, { v: 100, duration: 0.9, ease: 'eaInOut', onUpdate: () => { gsap.set(bar, { scaleX: o.v / 100 }); pct.textContent = `${Math.round(o.v)}%`; } }, '-=0.1');
+  },
+  scale(el, rm) {                                                 // IoT: one unit becomes a production batch
+    const units = [...el.querySelectorAll('[data-mini-unit]')]; const badge = el.querySelector('[data-mini-badge]');
+    if (rm) { gsap.set([...units, badge], { clearProps: 'all' }); return; }
+    gsap.timeline({ delay: 0.15 })
+      .fromTo(units, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'eaOut', stagger: { each: 0.05, from: 'start' }, clearProps: 'transform,opacity' })
+      .fromTo(badge, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'eaOut', clearProps: 'transform' }, '-=0.1');
+  },
   act(el, rm) {
     const toast = el.querySelector('[data-mini-toast]'); const state = el.querySelector('[data-mini-state]');
     state.classList.remove('is-done');

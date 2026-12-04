@@ -183,11 +183,43 @@
    S6 step explorer extras: short label under the title, 5-dot stage track
    ========================================================================== */
 .step-tab__label { font-size: 13px; line-height: 1.4; color: var(--text-muted, #5f5f5f); }
-.step-status--track { gap: 20px; }
-.step-track { display: flex; gap: 8px; }
-.step-track i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
-.step-track i.is-done { background: rgba(232,98,42,.45); }
-.step-track i.is-on { background: var(--orange); box-shadow: 0 0 0 4px rgba(232,98,42,.18), 0 0 12px rgba(232,98,42,.7); }
+/* S6 step mini UIs (IoT): brief → requirements, architecture, firmware, tests, production */
+.mini__field .icon { width: 14px; height: 14px; flex: none; }
+.mini__rule-ic .icon { width: 16px; height: 16px; color: var(--text-muted); display: block; }
+.mini--arch { display: grid; gap: 18px; align-content: center; }
+.mini__arch { display: grid; grid-template-columns: auto 1fr auto 1fr auto 1fr auto; align-items: center; }
+.mini__node { display: grid; justify-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); transition: color .3s var(--ease-out); }
+.mini__node b { font-weight: 600; }
+.mini__node-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #F4F1EE; border: 1px solid var(--border-soft); color: var(--text-muted); transition: background-color .3s var(--ease-out), color .3s var(--ease-out), border-color .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+.mini__node-ic .icon { width: 20px; height: 20px; }
+.mini__node.is-on { color: var(--ink); }
+.mini__node.is-on .mini__node-ic { background: var(--orange-tint); border-color: rgba(232,98,42,.4); color: var(--orange); box-shadow: 0 8px 18px -10px rgba(232,98,42,.7); }
+.mini__wire { position: relative; height: 2px; margin: 0 6px 18px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.mini__wire i { position: absolute; inset: 0; background: var(--orange); transform: scaleX(0); transform-origin: left center; }
+.mini__grid-note { display: grid; gap: 6px; justify-items: center; padding-top: 12px; border-top: 1px dashed var(--border); }
+.mini--code { display: grid; gap: 10px; align-content: start; }
+.mini__editor { display: grid; gap: 8px; padding: 12px; border-radius: 10px; background: #1B1B1B; }
+.mini__ln { display: flex; gap: 6px; }
+.mini__ln--in { padding-left: 16px; }
+.mini__editor .mini__sk { background: #3A3836; }
+.mini__editor .mini__sk--kw { background: #E8622A; }
+.mini__editor .mini__sk--fn { background: #8C8781; }
+.mini__flash { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.mini__chip { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--orange); }
+.mini__chip .icon { width: 16px; height: 16px; }
+.mini__bar { height: 6px; border-radius: 99px; background: #E7E3DF; overflow: hidden; }
+.mini__bar i { display: block; height: 100%; width: 100%; background: var(--orange); transform-origin: left center; }
+.mini__pct { min-width: 36px; text-align: right; font-size: 12px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mini__rule-ic { flex: none; }
+.mini--scale { display: grid; gap: 14px; align-content: center; }
+.mini__units { display: grid; grid-template-columns: repeat(6, minmax(0, 40px)); justify-content: center; gap: 10px; padding-block: 6px; }
+.mini__unit { display: grid; place-items: center; aspect-ratio: 1; border-radius: 9px; background: var(--ink); box-shadow: inset 0 0 0 3px #2A2A2A; }
+.mini__unit i { width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--orange); box-shadow: 0 0 6px rgba(232,98,42,.8); }
+.mini__ship { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-soft); }
+.mini__ship-ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--orange-tint); color: var(--orange); flex: none; }
+.mini__ship-ic .icon { width: 15px; height: 15px; }
+.mini--scale .mini__badge { background: #177A45; }
+@media (max-width: 479px) { .mini__node-ic { width: 34px; height: 34px; } .mini__wire { margin-inline: 3px; } .mini__units { gap: 6px; } }
 @media (max-width: 767px) { .step-tab__label { display: none; } }
 
 /* ==========================================================================
