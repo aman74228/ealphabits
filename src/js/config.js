@@ -17,6 +17,9 @@ export const CONFIG = {
     photoAlt: 'Hardik Kamothi, Founder & CEO of E-Alphabits',
   },
 
+  // TODO(client): lead webhook URL (HubSpot / Make / Zapier / own API). Empty = console stub.
+  LEAD_ENDPOINT: '',
+
   // TODO(client): Cloudflare Turnstile site key (the live site uses Turnstile). Empty = widget off.
   TURNSTILE_SITE_KEY: '',
 

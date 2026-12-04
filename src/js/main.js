@@ -54,8 +54,11 @@ function initNewsletter() {
       return;
     }
     input.removeAttribute('aria-invalid');
-    // TODO(client): connect newsletter provider (Webflow form / HubSpot / Mailchimp).
-    console.info('[newsletter] subscribe', input.value.trim());
+    // TODO(client): connect newsletter provider. With CONFIG.LEAD_ENDPOINT set, it posts there.
+    const email = input.value.trim();
+    if (CONFIG.LEAD_ENDPOINT) {
+      fetch(CONFIG.LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'newsletter', email, page: location.href }) }).catch(() => {});
+    } else console.info('[newsletter] subscribe', email);
     msg.textContent = 'Thanks. You are subscribed.';
     form.reset();
   });
